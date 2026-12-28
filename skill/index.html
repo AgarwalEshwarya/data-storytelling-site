@@ -109,11 +109,12 @@
 </section>
 <section class="install" id="install"><div class="wrap">
 <div><p class="eyebrow">Local setup</p><h2>Get the skill</h2>
-<a class="btn atlas-get" href="chart-atlas.zip" download>Download stories + charts</a>
-<p class="prereq">Includes the analyst toolkit, 54 D3 charts, 32 storytelling techniques, CSV workflows, real-world decision stories, and agent setup instructions (optional legacy exercises are also included). Unzip, then open atlas/index.html or follow the agent setup instructions. For team sharing with all four earnings stories, starter CSVs, and the full runtime tarball in one private download, ask for <code>data-storytelling-team-pack-0.1.0-alpha.10.zip</code> (built with <code>scripts/package-team-skill.mjs</code>).</p>
-<h3 style="margin:24px 0 8px">Full storytelling toolkit</h3>
-<p class="explain">Use the toolkit with your AI agent or open Studio in your browser.</p>
-<p class="prereq">Requires access to the private repository, Node.js 22+, Git and a macOS or Linux shell. Start in an empty folder.</p>
+<a class="btn atlas-get" href="data-storytelling-skill-0.1.0-alpha.10.zip" download>Download skill (429 KB ZIP)</a>
+<p class="prereq" style="margin-top:14px"><a class="text-link" href="chart-atlas.zip" download>Download Chart Atlas sub-skill only (chart-atlas.zip)</a></p>
+<p class="prereq">Includes the full <code>data-storytelling</code> <code>SKILL.md</code>, storyboard &amp; revision references, <code>earnings-model.mjs</code>, 54 D3 charts, 32 storytelling techniques, zero-install companion CSV tools (Node.js 22+), <code>QUICKSTART.md</code>, and third-party notices. No repository access or API key needed. Private preview (<code>UNLICENSED</code>)—use public or synthetic data only.</p>
+<h3 style="margin:24px 0 8px">Full engine &amp; local Studio</h3>
+<p class="explain">Want the canonical Story 0.5.0 CLI, Studio UI, XLSX reader, and PDF/PPTX/video exports?</p>
+<p class="prereq">Ask for the private Team Pack ZIP (<code>data-storytelling-team-pack-0.1.0-alpha.10.zip</code>) or clone the private repository (requires access, Node.js 22+).</p>
 <button class="text-link" data-input>Try the conversion CSV demo</button></div>
 <div class="setup"><div id="hosts" class="switch" role="group" aria-label="Choose your environment"></div>
 <div class="code"><pre id="command"></pre><button data-copy="command" class="copy"><svg><use href="#copy"/></svg>Copy commands</button></div>
@@ -123,7 +124,7 @@
 <details><summary>What data can I try here?</summary><p>Compare two periods across 2–30 groups and see how the lead changes with your decision. You can also investigate slow cases, counts versus rates or paired time series. Compare two cohorts with up to 242 rows using cohort, age, base and count. Chart Atlas accepts up to 500 rows with column mapping. The conversion demo uses four CSV rows covering two periods and the same two customer segments. Include visitors and conversions for each pair. The installed toolkit also supports trends, plan variances, paired comparisons and retention cohorts.</p><button class="text-link" data-input>Open the CSV example</button></details>
 <details><summary>Where does my data go?</summary><p>This page calculates the preview in your browser. It doesn’t send your CSV to a server or save it between visits. If you use the full skill with an AI agent, that agent’s data policies apply.</p></details>
 <details><summary>How can I check the numbers?</summary><p>Choose “View sources” in a real story for the published figures and methods. In the optional legacy exercises (“On deadline”), compare both settings, then open “Source records &amp; calculations”. The installed toolkit also records the evidence behind claims and checks saved stories before export. You still need to verify the source and any assumptions.</p></details>
-<details><summary>Can I use this without repository access?</summary><p>Yes. The standalone download, all examples, the CSV preview and the HTML briefs work without repository access. The full agent skill and local Studio currently require repository access.</p></details>
+<details><summary>Can I use this without repository access?</summary><p>Yes. Click “Download skill” above for the full lean <code>data-storytelling</code> skill ZIP—it works in Claude Code, Codex, Antigravity, Claude.ai/ChatGPT, and Node.js 22+ without repository access or an API key. All browser stories, Chart Atlas, and the four earnings stories also work without repo access. The full canonical Story 0.5.0 runtime, local Studio, and PDF/PPTX/video exports require the private Team Pack or repository access.</p></details>
 </div></section>
 <section class="wrap feedback" id="feedback" aria-labelledby="feedback-title">
 <div><p class="eyebrow">Private team review</p><h2 id="feedback-title">Share what worked.<br><em>Flag what didn’t.</em></h2><p class="explain">No tracking or backend form is wired into this preview. Copy the prompt below and send your notes in Slack, email, or the private repo—use only public or synthetic examples.</p></div>

@@ -23,11 +23,11 @@ for(const dialog of all('dialog')){
 function setup(i){
  const item=setups[i];
  [...$('hosts').children].forEach((b,index)=>b.setAttribute('aria-pressed',String(i===index)));
- $('command').textContent='git clone https://github.com/AgarwalEshwarya/data-storytelling-toolkit.git &&\ncd data-storytelling-toolkit &&\n'+item.commands;
+ $('command').textContent=item.commands;
  $('note').textContent=item.note;$('prompt').textContent=item.prompt;
- $('promptTitle').textContent=i===3?'Try in Studio':'First prompt';
+ $('promptTitle').textContent=i===3?'Try in chat':'First prompt';
  $('promptTitle').parentElement.open=false;
- document.querySelector('[data-copy="prompt"]').textContent=i===3?'Copy instructions':'Copy prompt';
+ document.querySelector('[data-copy="prompt"]').textContent='Copy prompt';
 }
 setups.forEach((item,i)=>$('hosts').append(button(item.name,()=>setup(i),'')));
 setup(0);
