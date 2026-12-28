@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>Data Storytelling Toolkit — Find the story in your data</title>
+<meta name="description" content="Explore interactive data stories, test a question with your own CSV, and set up the Data Storytelling skill in your AI agent.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff" href="fonts/Lora_400Regular.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="stories/facts.js"></script><script defer src="stories/mechanisms.js"></script><script defer src="stories/model.js"></script><script defer src="stories/population.js"></script><script defer src="stories/art.js"></script><script defer src="stories/posters.js"></script><script defer src="stories/practice.js"></script><script defer src="stories/plates.js"></script><script defer src="covers.js"></script>
+<script type="module" src="landscape.js"></script>
+<script type="module" src="app.js"></script>
+<script defer src="atlas/d3.min.js"></script><script defer src="atlas/core.js"></script><script defer src="atlas/structures.js"></script><script defer src="atlas/trends.js"></script><script defer src="featured.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 3.9a1.2 1.2 0 0 1 1.8-1l10 6.1a1.2 1.2 0 0 1 0 2l-10 6.1a1.2 1.2 0 0 1-1.8-1z"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6M8 13h8m-8 4h8m-4-4v4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a href="#top" class="brand"><img src="mark.svg" alt="" width="40" height="40"><span>Data Storytelling <span>Toolkit</span></span></a>
+<nav id="nav" aria-label="Main"><a href="#features">Stories</a><a href="#earnings">Earnings</a><a href="atlas/index.html">Chart Atlas</a><a href="#feedback">Feedback</a></nav>
+<a href="#install" class="btn ink small"><svg><use href="#terminal"/></svg>Get the skill</a>
+<button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav"><svg><path d="M2 6h16M2 13h16"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> An AI skill for analysts</p>
+<h1>Make the invisible<br><em>visible.</em></h1>
+<p class="lede">One set of airline records. Four ways into the story. Start with a traveler, follow the numbers or test your instinct before you decide.</p>
+<div class="actions"><a class="btn primary" href="stories/synthesis.html"><svg><use href="#play"/></svg>Try four openings</a><a class="btn outline" href="stories/synthesis.html?case=refunds">Test a rollout decision</a></div>
+</div>
+<div class="art" aria-hidden="true"><canvas id="mountains"></canvas></div>
+</div></section>
+<section class="wrap collection atlas-home" id="features">
+<div class="section-title"><h2>Real stories. <em>Your call.</em></h2><span class="minor">Published data · Interactive decisions</span></div>
+<div class="stories">
+<a class="tile feature real pit" href="stories/investigate.html?case=pit"><span class="tag">Formula 1 · Monza</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">Were pit stops really faster?</span><svg class="cover" id="poster-pit"></svg></a>
+<a class="tile feature real bags" href="stories/investigate.html?case=bags"><span class="tag">SkyWest · Baggage</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">More bags went astray. Did service get worse?</span><svg class="cover" id="poster-bags"></svg></a>
+<a class="tile feature real sun" href="stories/investigate.html?case=sun"><span class="tag">Edinburgh · Weather</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">When should you book the festival?</span><svg class="cover" id="poster-sun"></svg></a>
+</div>
+<div class="atlas-actions"><span class="minor"><a href="stories/investigate.html?case=flight" class="text-link">Investigate baggage rates ↗</a> &nbsp; · &nbsp; <a href="stories/synthesis.html?import=1" class="text-link">Combine two CSVs ↗</a></span><a href="stories/investigate.html?import=1" class="text-link">Find a story in your CSV ↗</a></div>
+</section>
+<section class="wrap collection atlas-home" id="decisions">
+<div class="section-title"><h2>Change <em>one rule.</em></h2><span class="minor">Strategy · Scoring · Operations</span></div>
+<div class="stories">
+<a class="tile feature real dvd" href="stories/field.html?case=dvd"><span class="tag">Netflix DVD · 2012–2018 strategy</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">When would you retire the red envelope?</span><svg class="cover" id="poster-dvd"></svg></a>
+<a class="tile feature real euro" href="stories/field.html?case=euro"><span class="tag">Eurovision · Scoring</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">The crowd picked Croatia. Who took the trophy?</span><svg class="cover" id="poster-euro"></svg></a>
+<a class="tile feature real eclipse" href="stories/field.html?case=eclipse"><span class="tag">Eclipse · Operations</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">Would you roll back the release?</span><svg class="cover" id="poster-eclipse"></svg></a>
+</div>
+<div class="atlas-actions"><span class="minor">Make a call, explore the charts and test what could change your mind. (Netflix DVD 2012–2018 strategy is distinct from the Q4 2024 KPI explorer and the Q1 2022 legacy exercise.)</span><a href="#install" class="text-link">Try your own CSV ↓</a></div>
+</section>
+<section class="wrap collection atlas-home" id="earnings">
+<div class="section-title"><h2>Four companies. <em>Four analytical traps.</em></h2><span class="minor">Verified SEC EDGAR &amp; IR filings · Offline HTML</span></div>
+<div class="earnings-grid">
+<a class="ecard duo" href="earnings/duolingo.html"><span class="etag">Duolingo · Q3 2026</span><h3>The price of a habit.</h3><p>22 quarters of bookings vs. recognised revenue timing, plus a $34.2m residual bridge.</p><span class="emeta">Timing &amp; residual ↗</span></a>
+<a class="ecard sbux" href="earnings/starbucks.html"><span class="etag">Starbucks · Q4 FY2026</span><h3>Two receipts, one quarter.</h3><p>Comp sales +7.2% vs. revenue −4% across a China JV perimeter break &amp; 40% equity stake.</p><span class="emeta">Perimeter break ↗</span></a>
+<a class="ecard abnb" href="earnings/airbnb.html"><span class="etag">Airbnb · Q3 2026</span><h3>Booking date vs. check-in.</h3><p>Why Revenue ÷ GBV swings 9.2%→17.6% seasonally with zero fee change, plus Volume × ADR.</p><span class="emeta">Window mismatch ↗</span></a>
+<a class="ecard spot" href="earnings/spotify.html"><span class="etag">Spotify · Q3 2026</span><h3>ARPU, FX, and mix.</h3><p>+17M MAU overlap, denominator drift, a Simpson’s paradox simulator &amp; €0-residual bridge.</p><span class="emeta">Mix &amp; denominator ↗</span></a>
+</div>
+<div class="atlas-actions"><span class="minor">Four distinct visual systems built on the same zero-dependency <code>earnings-model.mjs</code> helper. Reported facts, calculated residuals, and illustrations stay visibly separate.</span><a href="../index.html" class="text-link">See full toolkit showcase &amp; exports ↗</a></div>
+</section>
+<section class="wrap yearbook">
+<div><p class="eyebrow">Graduation · An interactive investigation</p>
+<h2>Give them the <em>same time.</em></h2>
+<p>A college’s newest class looks like it fell behind. Change one date and the story turns. Try the same test on your own retention data.</p>
+<div class="actions"><a class="btn primary" href="stories/compare.html">Explore graduation</a><a class="btn outline" href="stories/compare.html?import=1">Try a cohort CSV</a></div></div>
+<svg class="cover" viewBox="0 0 500 310" aria-hidden="true">
+<defs><linearGradient id="gown" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#131634"/><stop offset=".45" stop-color="#3b437b"/><stop offset="1" stop-color="#151832"/></linearGradient>
+<pattern id="gradPaper" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#6b6593" opacity=".3"/></pattern></defs>
+<circle cx="265" cy="156" r="134" fill="#c6c3f0"/><circle cx="236" cy="161" r="145" fill="url(#gradPaper)"/>
+<g transform="rotate(-12 250 155)">
+<path d="M141 133v82q101 85 209 0v-81" fill="url(#gown)"/>
+<path d="M39 123l206-90 210 90v10l-210 87-206-87Z" fill="#11132e"/>
+<path d="M39 123l206-90 210 90-210 85Z" fill="#313561"/>
+<path d="M245 122l139 35v77" fill="none" stroke="#f8bd50" stroke-width="6"/>
+<ellipse cx="245" cy="119" rx="14" ry="8" fill="#ffce67"/>
+<path d="M379 225l-10 49h30l-10-49" fill="#f48b41"/><circle cx="384" cy="225" r="9" fill="#ffc667"/>
+</g><path d="M82 36l4 21 22 4-22 4-4 21-4-21-22-4 22-4zM421 190l4 17 17 4-17 4-4 17-4-17-17-4 17-4z" fill="#e96031"/></svg>
+</section>
+<section class="wrap collection atlas-home" id="atlas">
+<div class="section-title"><h2>Chart <em>Atlas</em></h2><a href="atlas/index.html" class="text-link">Browse all 54 charts</a></div>
+<div id="atlas-strip"></div>
+<div class="atlas-actions"><span class="minor">Synthetic examples · Select any chart to explore it.</span><a href="atlas/index.html#build" class="text-link">Create a story from your CSV</a></div>
+</section>
+
+<section class="wrap collection" id="stories">
+<div class="section-title"><h2>Quick analyses</h2><span class="minor">Interactive examples · Synthetic data</span></div>
+<div class="stories">
+<button class="tile jade" data-story="0"><span class="tag">Conversion</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">Why did conversion fall?</span><svg class="cover" id="cover0" viewBox="0 0 400 146" aria-hidden="true"></svg></button>
+<button class="tile rust" data-story="1"><span class="tag">Revenue</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">What put us over plan?</span><svg class="cover" id="cover1" viewBox="0 0 400 146" aria-hidden="true"></svg></button>
+<button class="tile iris" data-story="2"><span class="tag">Retention</span><span class="round"><svg><use href="#play"/></svg></span><span class="title">Are customers staying?</span><svg class="cover" id="cover2" viewBox="0 0 400 146" aria-hidden="true"></svg></button>
+</div>
+</section>
+<section class="how wrap" id="how">
+<div><p class="eyebrow">How it works</p><h2>From a question<br>to a <em>decision.</em></h2><p class="explain">Give your agent the data, the audience and the decision at stake. The skill guides the analysis and builds the story.</p></div>
+<div class="steps">
+<details open><summary>Start with the question</summary><p>“Our conversion rate fell. Should we redesign checkout?” Tell the agent which file to use and how you define conversion. It checks the columns, time periods and denominators before comparing them.</p></details>
+<details><summary>Check what changed</summary><p>Local code calculates the result. Your agent drafts a storyboard using those figures. Review each claim, check the evidence and decide what’s still unknown.</p></details>
+<details><summary>Share the story</summary><p>Open the interactive HTML offline, take a PDF into a meeting or export a PowerPoint deck with editable text. A saved story plays without calling an AI model.</p></details>
+</div>
+</section>
+<section class="install" id="install"><div class="wrap">
+<div><p class="eyebrow">Local setup</p><h2>Get the skill</h2>
+<a class="btn atlas-get" href="chart-atlas.zip" download>Download stories + charts</a>
+<p class="prereq">Includes the analyst toolkit, 54 D3 charts, 32 storytelling techniques, CSV workflows, real-world decision stories, and agent setup instructions (optional legacy exercises are also included). Unzip, then open atlas/index.html or follow the agent setup instructions. For team sharing with all four earnings stories, starter CSVs, and the full runtime tarball in one private download, ask for <code>data-storytelling-team-pack-0.1.0-alpha.10.zip</code> (built with <code>scripts/package-team-skill.mjs</code>).</p>
+<h3 style="margin:24px 0 8px">Full storytelling toolkit</h3>
+<p class="explain">Use the toolkit with your AI agent or open Studio in your browser.</p>
+<p class="prereq">Requires access to the private repository, Node.js 22+, Git and a macOS or Linux shell. Start in an empty folder.</p>
+<button class="text-link" data-input>Try the conversion CSV demo</button></div>
+<div class="setup"><div id="hosts" class="switch" role="group" aria-label="Choose your environment"></div>
+<div class="code"><pre id="command"></pre><button data-copy="command" class="copy"><svg><use href="#copy"/></svg>Copy commands</button></div>
+<p id="note"></p><details><summary id="promptTitle">First prompt</summary><p id="prompt"></p><button data-copy="prompt" class="copy">Copy prompt</button></details>
+</div></div></section>
+<section class="wrap faq" id="faq"><h2>Common questions</h2><div class="steps">
+<details><summary>What data can I try here?</summary><p>Compare two periods across 2–30 groups and see how the lead changes with your decision. You can also investigate slow cases, counts versus rates or paired time series. Compare two cohorts with up to 242 rows using cohort, age, base and count. Chart Atlas accepts up to 500 rows with column mapping. The conversion demo uses four CSV rows covering two periods and the same two customer segments. Include visitors and conversions for each pair. The installed toolkit also supports trends, plan variances, paired comparisons and retention cohorts.</p><button class="text-link" data-input>Open the CSV example</button></details>
+<details><summary>Where does my data go?</summary><p>This page calculates the preview in your browser. It doesn’t send your CSV to a server or save it between visits. If you use the full skill with an AI agent, that agent’s data policies apply.</p></details>
+<details><summary>How can I check the numbers?</summary><p>Choose “View sources” in a real story for the published figures and methods. In the optional legacy exercises (“On deadline”), compare both settings, then open “Source records &amp; calculations”. The installed toolkit also records the evidence behind claims and checks saved stories before export. You still need to verify the source and any assumptions.</p></details>
+<details><summary>Can I use this without repository access?</summary><p>Yes. The standalone download, all examples, the CSV preview and the HTML briefs work without repository access. The full agent skill and local Studio currently require repository access.</p></details>
+</div></section>
+<section class="wrap feedback" id="feedback" aria-labelledby="feedback-title">
+<div><p class="eyebrow">Private team review</p><h2 id="feedback-title">Share what worked.<br><em>Flag what didn’t.</em></h2><p class="explain">No tracking or backend form is wired into this preview. Copy the prompt below and send your notes in Slack, email, or the private repo—use only public or synthetic examples.</p></div>
+<div class="feedback-box">
+<ol class="feedback-qs">
+<li><strong>Clarity &amp; decision:</strong> Pick one story (e.g., Duolingo, Starbucks, Airbnb, or Spotify). What did it help you decide—and what felt slow, cluttered, or overstated?</li>
+<li><strong>Skill vs. direct AI:</strong> On a small CSV of your own (public/synthetic), would this beat pasting the data straight into ChatGPT or Claude? Why or why not?</li>
+<li><strong>Friction:</strong> Where did you get stuck—finding a story, trusting a chart, running a command, or reading on mobile?</li>
+<li><strong>Keep / change / cut:</strong> One thing to definitely keep, one thing to fix before wider sharing, and anything you would remove.</li>
+</ol>
+<pre id="feedback-template" class="feedback-pre">Data Storytelling Skill — Team Feedback
+- Story/workflow tried:
+- What worked well (be specific):
+- Where I got stuck or doubted a number/claim:
+- Better than pasting straight into ChatGPT/Claude? (Yes / Tie / No + why):
+- One thing to keep / one to change / one to cut:</pre>
+<button data-copy="feedback-template" class="btn primary small feedback-copy"><svg><use href="#copy"/></svg>Copy feedback template</button>
+</div>
+</section>
+<section class="wrap legacy-archive-wrap" id="practice" aria-label="Optional legacy exercises">
+<details class="legacy-archive">
+<summary>Optional legacy exercises &amp; drills (archived; not core skill workflow)</summary>
+<p class="briefing">Archived newsroom exercises and synthetic drills retained for link compatibility and workshop reuse. Core analyst workflows live above in Stories, Chart Atlas, and Get the skill.</p>
+<div class="stories">
+<a class="issue" href="stories/practice.html?case=finish"><div id="plate-finish" aria-hidden="true"></div><span>Sports desk · Legacy exercise ↗</span><h3>Two runners. One time.</h3><p>Your alert is due. Who gets the gold?</p></a>
+<a class="issue" href="stories/practice.html?case=netflix"><div id="plate-netflix" aria-hidden="true"></div><span>Business desk · Legacy exercise ↗</span><h3>Netflix Q1 2022 guidance miss</h3><p>The number that went missing. A footnote changes the story — do you pull it? Distinct from Netflix DVD 2012–2018 strategy and Netflix Q4 2024 KPI explorer.</p></a>
+<a class="issue" href="stories/practice.html?case=berkeley"><div id="plate-berkeley" aria-hidden="true"></div><span>Campus desk · Legacy exercise ↗</span><h3>Six doors into Berkeley.</h3><p>Will one headline hold up at every door?</p></a>
+</div>
+<div class="atlas-actions"><span class="minor">Try a business decision with an incomplete month · Synthetic data</span><a class="text-link" href="stories/compare.html?case=theatre">Can the theatre expand? →</a></div>
+<details class="drills"><summary>Three more drills with synthetic data</summary>
+<div class="stories">
+<a href="stories/index.html?story=mix">Roll back checkout? <span>Restore 300 orders →</span></a>
+<a href="stories/index.html?story=pool">Renew a podcast? <span>Find the subscriber threshold →</span></a>
+<a href="stories/index.html?story=compound">Rent a second press? <span>Find the first week at capacity →</span></a>
+</div></details>
+</details>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">Data Storytelling Toolkit</a><span class="footer-links"><a href="../index.html">Full showcase ↗</a> · <a href="#feedback">Give feedback</a> · <a href="#top">Back to top</a></span></div></footer>
+<dialog id="input" aria-labelledby="inputTitle"><div class="dialog-head"><span class="tag">Conversion analysis</span><button aria-label="Close" data-close><svg><use href="#close"/></svg></button></div>
+<form id="csv-form"><h2 id="inputTitle">Use your data</h2><p>Paste a CSV or choose a file. Use two periods, earliest first, and the same two non-overlapping segments in each. Keep the header shown below.</p>
+<div class="file-line"><label class="text-link" for="file-picker">Choose CSV file<input type="file" id="file-picker" accept=".csv,text/csv"></label><button type="button" class="text-link" id="reset">Load sample</button></div>
+<textarea id="csv" spellcheck="false" aria-label="CSV input" required></textarea><div role="alert" id="error"></div>
+<div class="form-bottom"><span class="minor">Calculated in this browser</span><button class="btn primary">Build my story</button></div></form></dialog>
+<dialog id="player" aria-labelledby="scene-title">
+<div class="dialog-head"><span id="kind" class="tag"></span><button aria-label="Close" data-close><svg><use href="#close"/></svg></button></div>
+<div class="frame"><div id="scene" aria-live="polite"></div><div id="chart"></div></div>
+<div class="transport"><button class="text-link" id="proof">View evidence</button><div id="progress" role="group" aria-label="Choose scene"></div><div class="controls"><button id="back" class="btn outline small">Back</button><button id="next" class="btn primary small">Next</button></div></div>
+</dialog>
+<dialog id="evidence" aria-labelledby="proof-head"><div class="dialog-head"><span class="tag">View evidence</span><button aria-label="Close" data-close><svg><use href="#close"/></svg></button></div><div id="record"></div></dialog>
+<noscript>Enable JavaScript to play the interactive stories and try a CSV.</noscript>
+</body>
+</html>

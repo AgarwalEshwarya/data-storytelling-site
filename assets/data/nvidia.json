@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "0.5.0",
+  "id": "nvidia-q2-fy25-story",
+  "version": "1",
+  "title": "NVIDIA Q2 FY2025: Prior Guidance Delivery and Hyper-Scale Concentration",
+  "summary": "Data Center factor movement (tailwinds) contributed to the root outcome.",
+  "synthetic": false,
+  "createdAt": "2026-11-03T08:50:10.032Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "nvidia-q2-fy25-brief",
+    "audience": "Executive Leadership & Commercial Analytics",
+    "question": "What accounts for the change in Total Revenue?",
+    "decision": "Allocate diagnostic focus and commercial interventions",
+    "occasion": "Metric Tree Diagnostic Review",
+    "scope": {
+      "periods": [
+        "Q2 FY2024",
+        "Q2 FY2025"
+      ],
+      "population": "NVIDIA Worldwide Operations",
+      "filters": [
+        "Consolidated GAAP platform sales"
+      ],
+      "exclusions": [],
+      "timezone": "America/Los_Angeles",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+      "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+      "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 7000
+    }
+  },
+  "datasets": [],
+  "sourceSnapshots": [
+    {
+      "id": "nvidia-q2-fy25-snapshot",
+      "kind": "metric_model",
+      "source": {
+        "uri": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1045810/000104581024000084/nvda-20240728.htm",
+        "sha256": "676e7bb7452e8b636324ebbf700d11ca16ca804a07fba4a0022c7c6c30b485b5",
+        "snapshotTime": "2026-11-03T08:50:10.032Z"
+      },
+      "rawText": "{\"schemaVersion\":\"0.1.0\",\"id\":\"nvidia-q2-fy25\",\"kind\":\"metric_model\",\"title\":\"NVIDIA Q2 FY2025: Prior Guidance Delivery and Hyper-Scale Concentration\",\"model\":{\"schemaVersion\":\"0.1.0\",\"id\":\"model-nvda-revenue\",\"version\":\"1.0.0\",\"title\":\"NVIDIA Consolidated Revenue Platform Tree\",\"description\":\"Additive segment decomposition of NVIDIA GAAP revenue across Data Center, Gaming, ProViz, Automotive, and OEM\",\"rootMetricId\":\"total_revenue\",\"nodes\":[{\"id\":\"total_revenue\",\"label\":\"Total Revenue\",\"definition\":\"Consolidated GAAP net revenues earned across all market platforms\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"},{\"id\":\"data_center\",\"label\":\"Data Center\",\"definition\":\"AI accelerated compute architectures (Hopper, Blackwell) and high-speed networking systems\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"},{\"id\":\"gaming\",\"label\":\"Gaming\",\"definition\":\"GeForce gaming GPUs, PC platform processors, and game console SOC royalties\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"},{\"id\":\"professional_visualization\",\"label\":\"Professional Visualization\",\"definition\":\"RTX workstation graphics for generative content creation and industrial digital twins\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"},{\"id\":\"automotive\",\"label\":\"Automotive\",\"definition\":\"NVIDIA DRIVE automated driving platforms, cockpit AI systems, and electric vehicle partnerships\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"},{\"id\":\"oem_and_other\",\"label\":\"OEM & Other\",\"definition\":\"Original equipment manufacturer systems, entry-level chips, and legacy graphics IP licenses\",\"unit\":\"USD\",\"dataType\":\"currency\",\"aggregation\":\"sum\"}],\"relationships\":[{\"id\":\"rel-nvda-segment-partition\",\"outputMetricId\":\"total_revenue\",\"operator\":\"sum\",\"inputMetricIds\":[\"data_center\",\"gaming\",\"professional_visualization\",\"automotive\",\"oem_and_other\"],\"relationshipType\":\"segment_partition\",\"assumptions\":[\"Total revenue is the exact additive partition of the 5 platform reporting segments\"],\"orientation\":\"forward\"}],\"author\":\"Antigravity Technical Lead\",\"reviewer\":\"Financial Analysis Engine\",\"sourceReferences\":[\"https://www.sec.gov/ix?doc=/Archives/edgar/data/1045810/000104581024000084/nvda-20240728.htm\",\"https://nvidianews.nvidia.com/news/nvidia-reports-financial-results-for-second-quarter-fiscal-2025\"]},\"bindings\":[{\"metricId\":\"data_center\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":10323000000,\"completeness\":\"complete\"},{\"metricId\":\"gaming\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":2486000000,\"completeness\":\"complete\"},{\"metricId\":\"professional_visualization\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":379000000,\"completeness\":\"complete\"},{\"metricId\":\"automotive\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":253000000,\"completeness\":\"complete\"},{\"metricId\":\"oem_and_other\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":66000000,\"completeness\":\"complete\"},{\"metricId\":\"total_revenue\",\"period\":\"Q2 FY2024\",\"comparisonRole\":\"baseline\",\"value\":13507000000,\"completeness\":\"complete\"},{\"metricId\":\"data_center\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":26272000000,\"completeness\":\"complete\"},{\"metricId\":\"gaming\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":2880000000,\"completeness\":\"complete\"},{\"metricId\":\"professional_visualization\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":454000000,\"completeness\":\"complete\"},{\"metricId\":\"automotive\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":346000000,\"completeness\":\"complete\"},{\"metricId\":\"oem_and_other\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":88000000,\"completeness\":\"complete\"},{\"metricId\":\"total_revenue\",\"period\":\"Q2 FY2025\",\"comparisonRole\":\"current\",\"value\":30040000000,\"completeness\":\"complete\"}],\"comparison\":{\"baselinePeriod\":\"Q2 FY2024\",\"currentPeriod\":\"Q2 FY2025\",\"objectiveDirection\":\"higher_is_better\"},\"scope\":{\"periods\":[\"Q2 FY2024\",\"Q2 FY2025\"],\"population\":\"NVIDIA Worldwide Operations\",\"filters\":[\"Consolidated GAAP platform sales\"],\"exclusions\":[],\"timezone\":\"America/Los_Angeles\",\"completeness\":\"complete\"},\"source\":\"https://www.sec.gov/ix?doc=/Archives/edgar/data/1045810/000104581024000084/nvda-20240728.htm\",\"synthetic\":false,\"assumptions\":[\"Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)\",\"Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)\",\"GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp\"]}",
+      "payload": {
+        "schemaVersion": "0.1.0",
+        "id": "nvidia-q2-fy25",
+        "kind": "metric_model",
+        "title": "NVIDIA Q2 FY2025: Prior Guidance Delivery and Hyper-Scale Concentration",
+        "model": {
+          "schemaVersion": "0.1.0",
+          "id": "model-nvda-revenue",
+          "version": "1.0.0",
+          "title": "NVIDIA Consolidated Revenue Platform Tree",
+          "description": "Additive segment decomposition of NVIDIA GAAP revenue across Data Center, Gaming, ProViz, Automotive, and OEM",
+          "rootMetricId": "total_revenue",
+          "nodes": [
+            {
+              "id": "total_revenue",
+              "label": "Total Revenue",
+              "definition": "Consolidated GAAP net revenues earned across all market platforms",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            },
+            {
+              "id": "data_center",
+              "label": "Data Center",
+              "definition": "AI accelerated compute architectures (Hopper, Blackwell) and high-speed networking systems",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            },
+            {
+              "id": "gaming",
+              "label": "Gaming",
+              "definition": "GeForce gaming GPUs, PC platform processors, and game console SOC royalties",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            },
+            {
+              "id": "professional_visualization",
+              "label": "Professional Visualization",
+              "definition": "RTX workstation graphics for generative content creation and industrial digital twins",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            },
+            {
+              "id": "automotive",
+              "label": "Automotive",
+              "definition": "NVIDIA DRIVE automated driving platforms, cockpit AI systems, and electric vehicle partnerships",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            },
+            {
+              "id": "oem_and_other",
+              "label": "OEM & Other",
+              "definition": "Original equipment manufacturer systems, entry-level chips, and legacy graphics IP licenses",
+              "unit": "USD",
+              "dataType": "currency",
+              "aggregation": "sum"
+            }
+          ],
+          "relationships": [
+            {
+              "id": "rel-nvda-segment-partition",
+              "outputMetricId": "total_revenue",
+              "operator": "sum",
+              "inputMetricIds": [
+                "data_center",
+                "gaming",
+                "professional_visualization",
+                "automotive",
+                "oem_and_other"
+              ],
+              "relationshipType": "segment_partition",
+              "assumptions": [
+                "Total revenue is the exact additive partition of the 5 platform reporting segments"
+              ],
+              "orientation": "forward"
+            }
+          ],
+          "author": "Antigravity Technical Lead",
+          "reviewer": "Financial Analysis Engine",
+          "sourceReferences": [
+            "https://www.sec.gov/ix?doc=/Archives/edgar/data/1045810/000104581024000084/nvda-20240728.htm",
+            "https://nvidianews.nvidia.com/news/nvidia-reports-financial-results-for-second-quarter-fiscal-2025"
+          ]
+        },
+        "bindings": [
+          {
+            "metricId": "data_center",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 10323000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "gaming",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 2486000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "professional_visualization",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 379000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "automotive",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 253000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "oem_and_other",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 66000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "total_revenue",
+            "period": "Q2 FY2024",
+            "comparisonRole": "baseline",
+            "value": 13507000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "data_center",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 26272000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "gaming",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 2880000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "professional_visualization",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 454000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "automotive",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 346000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "oem_and_other",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 88000000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "total_revenue",
+            "period": "Q2 FY2025",
+            "comparisonRole": "current",
+            "value": 30040000000,
+            "completeness": "complete"
+          }
+        ],
+        "comparison": {
+          "baselinePeriod": "Q2 FY2024",
+          "currentPeriod": "Q2 FY2025",
+          "objectiveDirection": "higher_is_better"
+        },
+        "scope": {
+          "periods": [
+            "Q2 FY2024",
+            "Q2 FY2025"
+          ],
+          "population": "NVIDIA Worldwide Operations",
+          "filters": [
+            "Consolidated GAAP platform sales"
+          ],
+          "exclusions": [],
+          "timezone": "America/Los_Angeles",
+          "completeness": "complete"
+        },
+        "source": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1045810/000104581024000084/nvda-20240728.htm",
+        "synthetic": false,
+        "assumptions": [
+          "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+          "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+          "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+        ]
+      }
+    }
+  ],
+  "derivation": {
+    "kind": "metric_tree",
+    "sourceId": "nvidia-q2-fy25-snapshot",
+    "transformVersion": "0.1.0",
+    "status": "checked",
+    "checks": [
+      {
+        "code": "dag_validation",
+        "message": "Metric computational graph is acyclic"
+      },
+      {
+        "code": "formula_reconciliation",
+        "message": "Observed values reconcile against operators"
+      },
+      {
+        "code": "shapley_attribution",
+        "message": "Signed contributions sum to root delta within tolerance"
+      }
+    ],
+    "limitations": [
+      "Accounting identities are not causal models.",
+      "Factor changes do not imply intervention efficacy without experimental design."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "root-baseline",
+      "type": "measured",
+      "value": 13507000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ],
+      "method": {
+        "operation": "snapshot_observation",
+        "formula": "root_baseline_value",
+        "inputs": [
+          "nvidia-q2-fy25-snapshot"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_period_observation"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "root-current",
+      "type": "measured",
+      "value": 30040000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ],
+      "method": {
+        "operation": "snapshot_observation",
+        "formula": "root_current_value",
+        "inputs": [
+          "nvidia-q2-fy25-snapshot"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_period_observation"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "root-delta",
+      "type": "derived",
+      "value": 16533000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ],
+      "method": {
+        "operation": "difference",
+        "formula": "root_current - root_baseline",
+        "inputs": [
+          "root-current",
+          "root-baseline"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "signed_change"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "contrib-data_center",
+      "type": "derived",
+      "value": 15949000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(data_center)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "contrib-gaming",
+      "type": "derived",
+      "value": 394000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(gaming)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "contrib-professional_visualization",
+      "type": "derived",
+      "value": 75000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(professional_visualization)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "contrib-automotive",
+      "type": "derived",
+      "value": 93000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(automotive)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "contrib-oem_and_other",
+      "type": "derived",
+      "value": 22000000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "nvidia-q2-fy25-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(oem_and_other)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-root-movement",
+      "type": "observation",
+      "text": "Total Revenue moved from {{root-baseline|number}} to {{root-current|number}} (delta: {{root-delta|number}} USD).",
+      "evidenceIds": [
+        "root-baseline",
+        "root-current",
+        "root-delta"
+      ],
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim-driver-attribution",
+      "type": "arithmetic_contribution",
+      "text": "Driver decomposition reveals underlying movements across factors.",
+      "evidenceIds": [
+        "contrib-data_center",
+        "contrib-gaming",
+        "contrib-professional_visualization",
+        "contrib-automotive",
+        "contrib-oem_and_other"
+      ],
+      "scope": {
+        "periods": [
+          "Q2 FY2024",
+          "Q2 FY2025"
+        ],
+        "population": "NVIDIA Worldwide Operations",
+        "filters": [
+          "Consolidated GAAP platform sales"
+        ],
+        "exclusions": [],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Arithmetic identity does not estimate causal effects."
+      ],
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-metric-tree",
+      "title": "What moved Total Revenue?",
+      "question": "Which components accounted for the change?",
+      "takeaway": "Data Center factor movement (tailwinds) contributed to the root outcome.",
+      "claimIds": [
+        "claim-root-movement",
+        "claim-driver-attribution"
+      ],
+      "visual": {
+        "source": "evidence",
+        "representation": "diagram",
+        "family": "driver_tree",
+        "context": "Total Revenue · reporting periods compared",
+        "rootNodeId": "total_revenue",
+        "nodes": [
+          {
+            "id": "total_revenue",
+            "label": "Total Revenue",
+            "operator": "add",
+            "unit": "USD",
+            "baselineValue": 13507000000,
+            "currentValue": 30040000000,
+            "deltaValue": 16533000000,
+            "isHighlighted": true
+          },
+          {
+            "id": "data_center",
+            "label": "Data Center",
+            "operator": "none",
+            "unit": "USD",
+            "baselineValue": 10323000000,
+            "currentValue": 26272000000,
+            "deltaValue": 15949000000,
+            "contributionValue": 15949000000,
+            "contributionDirection": "favorable",
+            "isHighlighted": true,
+            "parentId": "total_revenue"
+          },
+          {
+            "id": "gaming",
+            "label": "Gaming",
+            "operator": "none",
+            "unit": "USD",
+            "baselineValue": 2486000000,
+            "currentValue": 2880000000,
+            "deltaValue": 394000000,
+            "contributionValue": 394000000,
+            "contributionDirection": "favorable",
+            "isHighlighted": true,
+            "parentId": "total_revenue"
+          },
+          {
+            "id": "professional_visualization",
+            "label": "Professional Visualization",
+            "operator": "none",
+            "unit": "USD",
+            "baselineValue": 379000000,
+            "currentValue": 454000000,
+            "deltaValue": 75000000,
+            "contributionValue": 75000000,
+            "contributionDirection": "favorable",
+            "isHighlighted": false,
+            "parentId": "total_revenue"
+          },
+          {
+            "id": "automotive",
+            "label": "Automotive",
+            "operator": "none",
+            "unit": "USD",
+            "baselineValue": 253000000,
+            "currentValue": 346000000,
+            "deltaValue": 93000000,
+            "contributionValue": 93000000,
+            "contributionDirection": "favorable",
+            "isHighlighted": false,
+            "parentId": "total_revenue"
+          },
+          {
+            "id": "oem_and_other",
+            "label": "OEM & Other",
+            "operator": "none",
+            "unit": "USD",
+            "baselineValue": 66000000,
+            "currentValue": 88000000,
+            "deltaValue": 22000000,
+            "contributionValue": 22000000,
+            "contributionDirection": "favorable",
+            "isHighlighted": false,
+            "parentId": "total_revenue"
+          }
+        ],
+        "metricModelId": "model-nvda-revenue",
+        "selectedPath": [
+          "total_revenue",
+          "data_center",
+          "gaming"
+        ]
+      },
+      "durationMs": 4000,
+      "alt": "Total Revenue and its components, with prior and current values and contributions where available",
+      "narration": "Data Center factor movement (tailwinds) contributed to the root outcome. Gaming factor movement (tailwinds) contributed to the root outcome.",
+      "caveats": [
+        "Prior Q2 FY25 guidance midpoint was $28.0B +/- 2%; delivered revenue $30.04B beat midpoint by +$2.04B (+7.3%)",
+        "Data Center ($26.27B) represents 87.5% of total revenue and drove 96.5% of net dollar revenue expansion ($15,949M of $16,533M)",
+        "GAAP gross margin was 75.1%, expanding +500 bps YoY alongside Hopper architecture scaling and networking ramp"
+      ]
+    },
+    {
+      "id": "scene-limitations",
+      "title": "What the figures can tell us",
+      "question": "What does this arithmetic decomposition leave unexplained?",
+      "takeaway": "Arithmetic factor attribution isolates identity components, not behavioural causation.",
+      "claimIds": [
+        "claim-driver-attribution"
+      ],
+      "visual": {
+        "source": "evidence",
+        "family": "limitation",
+        "context": "Methodological boundaries and unresolved investigation questions",
+        "rows": []
+      },
+      "durationMs": 3000,
+      "alt": "Table of model limitations and open investigation questions",
+      "narration": "Arithmetic attribution establishes mathematical accounting identities. Behavioral reasons for factor changes require empirical experimental or observational evidence.",
+      "caveats": [
+        "Do not treat arithmetic allocations as intervention estimates."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scene-metric-tree",
+      "to": "scene-limitations",
+      "relationship": "summarize",
+      "retainedEntities": [
+        "total_revenue"
+      ],
+      "populationChange": "The same period cohort remains in view",
+      "unitChange": "Inspect attribution methodology and causality boundary",
+      "durationMs": 300,
+      "description": "Examine model limitations and open questions",
+      "continuousInterpolation": false
+    }
+  ],
+  "narrative": {
+    "mainPath": [
+      "scene-metric-tree",
+      "scene-limitations"
+    ],
+    "branches": []
+  },
+  "modules": [
+    "A16"
+  ],
+  "entityColors": {
+    "total_revenue": "#1e3a8a"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "not_checked",
+    "analytical": "needs_human_review"
+  }
+}

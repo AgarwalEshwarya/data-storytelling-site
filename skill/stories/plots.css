@@ -1,0 +1,15 @@
+.plotbox{min-width:0;padding:clamp(16px,2vw,36px);border-radius:18px;background:white;border:1px solid var(--line);box-shadow:0 12px 50px #162d2006}
+.plotbox h3{font-size:1.28rem;letter-spacing:-.035em;margin:6px 0}
+.plotbox .unit,.hint,.explainer{font-size:.91rem;color:#425a51}
+.plotbox svg{display:block;width:100%;margin:14px 0 3px;overflow:visible}
+.plotbox [data-tip]{cursor:crosshair}
+.plotbox [data-tip]:focus{outline:2px solid #dd581d}
+.plotbox .hint{background:#f2f5f2;padding:8px 12px;border-radius:6px;min-height:2.35em;overflow-wrap:anywhere}
+.chartNav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:13px 0 3px}
+.chartNav button{font-size:.85rem;padding:7px 12px}
+.plotbox .chartNav button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.chartNav a{margin-left:auto;font-weight:700;font-size:.87rem;color:var(--green)}
+.explainer{margin-top:12px}.explainer summary{font-weight:700;cursor:pointer}.explainer p{margin-top:6px}
+
+#graph{max-width:785px;margin:18px auto 48px}
+@media(max-width:700px){.plotbox .scroll{overflow-x:auto}.plotbox svg{min-width:455px}.plotbox .scroll:before{content:'Scroll chart sideways for detail →';font-size:.8rem}}

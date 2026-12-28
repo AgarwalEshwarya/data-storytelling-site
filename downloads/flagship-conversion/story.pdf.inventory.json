@@ -1,0 +1,58 @@
+{
+  "storyId": "flagship-conversion-story",
+  "version": "1",
+  "schemaVersion": "0.5.0",
+  "format": "pdf",
+  "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e",
+  "pdfSha256": "a9de8e2965b3699d0cafa125b4a74b7204ec46c752c48866224aac448a13b5bd",
+  "sceneCount": 5,
+  "path": {
+    "selected": "main",
+    "sceneIds": [
+      "scene-aggregate",
+      "scene-segments",
+      "scene-composition",
+      "scene-bridge",
+      "scene-limitation"
+    ],
+    "durationMs": 40000,
+    "omittedBranches": []
+  },
+  "captureTimesMs": [
+    7999,
+    15999,
+    23999,
+    31999,
+    39999
+  ],
+  "evidenceRecords": 24,
+  "sources": [
+    {
+      "id": "showcase-funnel-mix-data",
+      "uri": "supplied://examples/showcases/subscription-funnel-mix/data.csv",
+      "sha256": "8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb",
+      "snapshotTime": "2026-11-01T00:00:00Z"
+    }
+  ],
+  "rawSourceEmbedded": false,
+  "included": [
+    "resolved scene copy",
+    "same-clock SVG visual snapshots at each scene end minus one millisecond",
+    "visible scene-specific chart identity keys",
+    "all numerical/text evidence and recipes",
+    "source hashes and caveats"
+  ],
+  "omitted": [
+    "raw input tables/JSON",
+    "interactive controls",
+    "software source code"
+  ],
+  "review": {
+    "numerical": "passed",
+    "visual": "passed",
+    "analytical": "needs_human_review"
+  },
+  "browserVersion": "156.0.8078.4",
+  "externalRequests": [],
+  "networkRequests": 0
+}

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started · Data Storytelling Toolkit</title>
+  <meta name="description" content="Verified setup instructions, host-agent authoring prompts, and local Studio workflow for the Data Storytelling Toolkit.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-link" aria-label="Data Storytelling Toolkit Home">
+        <span class="brand-badge">DST</span>
+        <span>Data Storytelling Toolkit</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="examples.html" class="nav-link">Examples</a></li>
+          <li><a href="gallery.html" class="nav-link">Chart Craft</a></li>
+          <li><a href="getting-started.html" class="nav-link active" aria-current="page">Getting Started</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#quickstart" class="btn btn-primary btn-sm">Setup Guide</a>
+        <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section-pad" style="padding-top: 3.5rem;">
+    <div class="container" style="max-width: 900px;">
+      <div class="section-header" style="text-align: left; margin-bottom: 2.5rem;">
+        <span class="section-eyebrow">Local Setup & Developer Guide</span>
+        <h1>Getting Started with the Toolkit</h1>
+        <p style="font-size: 1.15rem;">
+          The Data Storytelling Toolkit is an open-core analytical framework designed to be run locally in your terminal and paired with AI coding assistants. Follow these verified instructions to set up your environment.
+        </p>
+      </div>
+
+      <!-- Core Architecture Distinction Callout -->
+      <div class="callout-box distinction" style="margin-bottom: 3rem;">
+        <h4>Crucial Architectural Distinction</h4>
+        <p style="margin-bottom: 0.5rem;">
+          <strong>Authoring Time (Agent-Assisted):</strong> When creating or revising a story, you pair with an AI coding assistant (such as Antigravity, Claude Code, or Codex) using the provided skill. The agent inspects domain data and structures narrative scenes, but all mathematics and schema checks are executed by deterministic code.
+        </p>
+        <p style="margin: 0;">
+          <strong>Playback & Presentation Time (100% Deterministic):</strong> Saved stories run in pure TypeScript and D3. Once built, playback requires <strong>zero external model calls, zero API tokens, and zero network requests</strong>. Stories run offline on any standard browser.
+        </p>
+      </div>
+
+      <!-- Step-by-Step Setup -->
+      <section id="quickstart">
+        <h2>1. Verified Repository Setup</h2>
+        <p>
+          The toolkit requires <strong>Node.js &ge; 22</strong>. Ensure your local environment meets this engine requirement before proceeding.
+        </p>
+
+        <!-- Step 1 -->
+        <div class="guide-step">
+          <div class="step-badge">1</div>
+          <div class="step-body">
+            <h3>Clone the Repository</h3>
+            <p>Clone the private Git checkout into your local workspace:</p>
+            <pre><code>git clone https://github.com/AgarwalEshwarya/data-storytelling-toolkit.git
+cd data-storytelling-toolkit</code></pre>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="guide-step">
+          <div class="step-badge">2</div>
+          <div class="step-body">
+            <h3>Install Dependencies</h3>
+            <p>Install the required local dependencies. No global packages or privileged system permissions are needed:</p>
+            <pre><code>npm install</code></pre>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="guide-step">
+          <div class="step-badge">3</div>
+          <div class="step-body">
+            <h3>Build Distribution Assets & Schemas</h3>
+            <p>Compile the CLI, browser player bundle (<code>dist/player.js</code>), D3 renderers, and JSON Schema 0.5.0 validators:</p>
+            <pre><code>npm run build</code></pre>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="guide-step">
+          <div class="step-badge">4</div>
+          <div class="step-body">
+            <h3>Run Verification Checks</h3>
+            <p>Execute the automated test suite to verify calculation engines, contract migrations, and export generators:</p>
+            <pre><code>npm test
+# For full TypeScript check and all 387 automated tests:
+npm run check</code></pre>
+            <div class="callout-box verified" style="margin-top: 1rem; padding: 1rem 1.25rem;">
+              <p style="margin: 0; font-size: 0.88rem;">
+                <strong>Verified Result:</strong> 387/387 tests passing with 0 failures across contracts, core analytics, player timeline, and export adapters.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Host-Agent Authoring Guide -->
+      <section style="margin-top: 4rem;">
+        <h2>2. Authoring Stories with Coding Assistants</h2>
+        <p>
+          The repository includes a comprehensive coding agent skill located at <code>skills/data-storytelling/SKILL.md</code>. It equips agents like <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, or <strong>OpenAI Codex</strong> with rigorous analytical protocols.
+        </p>
+
+        <div class="callout-box" style="background: var(--bg-surface);">
+          <h4 style="color: var(--accent-cyan); margin-bottom: 0.75rem;">Example Agent Prompt</h4>
+          <pre><code>Using the data-storytelling skill:
+
+1. Analyze the conversion metrics in examples/mix-shift/data.csv.
+2. Decompose the change in trial-to-paid conversion between Period 1 and Period 2.
+3. Check for Simpson's paradox: calculate within-tier rate contributions and traffic mix shift.
+4. Build a verified 4-scene narrative story conforming to Schema 0.5.0.
+5. Export standalone HTML, PowerPoint slides, and an executive Markdown readout into artifacts/mix-shift.</code></pre>
+        </div>
+
+        <h3>How the Agent Executes the Task:</h3>
+        <ul style="color: var(--text-secondary); padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.6;">
+          <li><strong>Data Intake:</strong> Parses raw CSV or Excel tables, checking headers, numeric types, and bounding hashes.</li>
+          <li><strong>Arithmetic Verification:</strong> Uses baseline-rate decomposition to separate rate and mix effects. Supported metric models use Shapley attribution to allocate changes across their components.</li>
+          <li><strong>Contract Construction:</strong> Assembles the story JSON with formal scene timings, 4 evidence classes (<code>reported</code>, <code>calculated</code>, <code>management_claim</code>, <code>hypothesis</code>), and explicit limitations.</li>
+          <li><strong>Output Generation:</strong> Calls the export pipeline to generate standalone HTML, PowerPoint presentations (.pptx) with exact-clock raster PNG chart snapshots and native notes, and narrative text readouts.</li>
+        </ul>
+      </section>
+
+      <!-- Local Studio Server -->
+      <section id="local-studio" style="margin-top: 4rem;">
+        <h2>3. Exploring & Authoring in Local Studio</h2>
+        <p>
+          For a visual, interactive authoring environment, launch the built-in Local Studio. Studio allows you to inspect computable metric trees, preview narrative transitions, and trigger exports with one click.
+        </p>
+
+        <pre><code>npm run studio</code></pre>
+
+        <p>Once running, navigate your browser to:</p>
+        <div class="math-card" style="margin: 1rem 0;">
+          <a href="http://127.0.0.1:4173" target="_blank" style="font-size: 1.2rem; font-family: var(--font-mono); font-weight: 700;">http://127.0.0.1:4173</a>
+        </div>
+
+        <div class="audience-grid" style="margin-top: 1.5rem;">
+          <div class="audience-card">
+            <h4 style="color: var(--text-white); margin-top: 0;">Pre-Loaded Presets</h4>
+            <p style="font-size: 0.88rem; margin: 0;">
+              Instantly load Starbucks Comps, NVIDIA AI Compute, SaaS Funnel Mix Shift, or Regional Logistics presets to explore complete stories.
+            </p>
+          </div>
+          <div class="audience-card">
+            <h4 style="color: var(--text-white); margin-top: 0;">Driver Tree Builder</h4>
+            <p style="font-size: 0.88rem; margin: 0;">
+              Interactively inspect mathematical trees, toggle node contributions, and see immediate visual feedback on top-line metric impacts.
+            </p>
+          </div>
+          <div class="audience-card">
+            <h4 style="color: var(--text-white); margin-top: 0;">1-Click PPTX Export</h4>
+            <p style="font-size: 0.88rem; margin: 0;">
+              Generate high-resolution PowerPoint presentations with exact-clock raster PNG chart snapshots, editable text, and executive speaker notes in seconds.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLI Commands Reference -->
+      <section style="margin-top: 4rem;">
+        <h2>4. Production CLI Commands Reference</h2>
+        <p>
+          All operations can be automated in terminal scripts and CI pipelines using <code>npm run</code> scripts:
+        </p>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Action & Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>npm run build</code></td>
+                <td>Compiles TypeScript CLI, browser bundle, and JSON schemas into <code>dist/</code>.</td>
+              </tr>
+              <tr>
+                <td><code>npm run example</code></td>
+                <td>Builds the reference mix-shift story into <code>artifacts/mix-shift/</code>.</td>
+              </tr>
+              <tr>
+                <td><code>npm run showcases</code></td>
+                <td>Builds all 4 generic showcase stories into <code>artifacts/showcases/</code>.</td>
+              </tr>
+              <tr>
+                <td><code>npm run companies</code></td>
+                <td>Compiles the 6 public company SEC prototype stories into <code>artifacts/companies/</code>.</td>
+              </tr>
+              <tr>
+                <td><code>npm run studio</code></td>
+                <td>Starts the local visual Studio server on default port 4173.</td>
+              </tr>
+              <tr>
+                <td><code>npm run eval:cdo</code></td>
+                <td>Executes the 18-point CDO/CAO executive acceptance audit framework.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Explicit Boundaries & Non-Claims -->
+      <section style="margin-top: 4rem;">
+        <div class="callout-box boundary">
+          <h4>Honest Product Boundaries & Verification Disclosures</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">
+            To ensure complete truth in advertising and technical integrity:
+          </p>
+          <ul style="font-size: 0.88rem; color: #fde68a; margin: 0; padding-left: 1.25rem;">
+            <li><strong>No Public NPM Package Yet:</strong> This project is currently maintained as a local repository checkout. Do not execute <code>npm install -g data-storytelling-toolkit</code> as it has not been published to public registries.</li>
+            <li><strong>No Cloud Accounts or Paid APIs:</strong> The runtime requires zero paid API subscriptions, cloud database accounts, or external services. All execution is strictly local.</li>
+            <li><strong>Pilot Metrics Labelled Synthetic:</strong> Cohort benchmark results reported in audit documentation represent simulated analytical personas (16 authors / 24 readers). Live human stakeholder evaluations remain pending recruitment.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Deeper Documentation Links -->
+      <section style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle);">
+        <h2>Deeper Technical Documentation</h2>
+        <p>
+          Dive deeper into schemas, visual taxonomy, and governance rules inside the repository:
+        </p>
+
+        <div class="outputs-grid">
+          <div class="output-card">
+            <h4>Story Contract 0.5.0</h4>
+            <p class="output-desc">Specification of datasets, evidence bindings, scenes, transitions, and diagram visual descriptors.</p>
+            <code>docs/contracts.md</code>
+          </div>
+
+          <div class="output-card">
+            <h4>Visual Families Catalog</h4>
+            <p class="output-desc">Taxonomy of D3 quantitative charts, process diagrams, driver trees, and Three.js spatial models.</p>
+            <code>docs/visual-families.md</code>
+          </div>
+
+          <div class="output-card">
+            <h4>Evidence Governance</h4>
+            <p class="output-desc">Mathematical rules for Shapley allocation, Simpson's paradox tests, and caveat disclosures.</p>
+            <code>docs/governance.md</code>
+          </div>
+
+          <div class="output-card">
+            <h4>Master Plan & Coverage</h4>
+            <p class="output-desc">Complete 176-requirement product specification and automated verification traceability matrix.</p>
+            <code>MASTER_PLAN.md</code>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <span class="brand-badge" style="width: 1.5rem; height: 1.5rem; font-size: 0.75rem;">DST</span>
+            <span style="font-weight: 700; color: #ffffff;">Data Storytelling Toolkit</span>
+          </div>
+          <p style="font-size: 0.82rem; line-height: 1.5;">
+            An open-core analytical framework and coding agent skill for creating provable, evidence-backed data stories. Zero runtime API calls, zero telemetry.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="examples.html">Showcase Examples</a></li>
+            <li><a href="gallery.html">Chart Craft Gallery</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Documentation</h5>
+          <ul class="footer-links">
+            <li><a href="examples/subscription-funnel-mix-readout.md">Sample Readout</a></li>
+            <li><a href="assets/data/subscription-funnel-mix.json">Story Contract Schema</a></li>
+            <li><a href="getting-started.html#local-studio">Local Studio Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Integrity Notice</h5>
+          <ul class="footer-links">
+            <li><span class="pill pill-cyan" style="font-size: 0.7rem;">Contract Schema 0.5.0</span></li>
+            <li style="margin-top: 0.5rem;"><span class="pill pill-emerald" style="font-size: 0.7rem;">Zero Model Calls</span></li>
+            <li style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">Local Repository Execution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Data Storytelling Toolkit Contributors. All rights reserved.</div>
+        <div>Designed for technical leaders and commercial executives.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

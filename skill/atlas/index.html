@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart Atlas · Data Storytelling Toolkit</title>
+<meta name="description" content="Pick a D3 chart for your question. Compare views, explore the evidence and turn your CSV into an offline visual story.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="atlas.css">
+<script defer src="d3.min.js"></script><script defer src="core.js"></script><script defer src="world.js"></script>
+<script defer src="business.js"></script><script defer src="statistics.js"></script><script defer src="geography.js"></script><script defer src="structures.js"></script><script defer src="trends.js"></script><script defer src="../stories/dvd.js"></script><script defer src="../stories/euro.js"></script><script defer src="../stories/cases.js"></script><script defer src="gallery.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><a id="home" class="brand" href="../index.html"><img alt="" width="37" height="37" src="mark.svg">Data Storytelling <span>Toolkit</span></a><div class="links"><a href="guide.html">Chart guide</a><button class="primary" id="build">Use your CSV</button></div></div></header>
+<main class="wrap">
+<section class="intro">
+<div><p class="tag">D3 visualisation library</p><h1>Chart <em>Atlas</em></h1></div>
+<p>Start with the question you need to answer. Compare charts on the same data or try a real case.<br><a href="../stories/synthesis.html">Combine evidence</a> &nbsp; <a href="../stories/investigate.html?case=flight">US airlines</a> &nbsp; <a href="../stories/field.html?case=dvd">Netflix ↗</a> &nbsp; <a href="../stories/field.html?case=euro">Eurovision ↗</a> &nbsp; <a href="../stories/field.html?case=eclipse">Eclipse ↗</a> &nbsp; <a href="../stories/investigate.html?case=pit">Monza ↗</a> &nbsp; <a href="../stories/investigate.html?case=bags">SkyWest ↗</a> &nbsp; <a href="../stories/investigate.html?case=sun">Edinburgh ↗</a></p>
+</section>
+<div class="tools"><label class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="Search charts or ask a question…" aria-label="Search charts or ask a question"></label>
+<label class="choice">I want to <select id="intent" aria-label="What do you want to do?"><option value="">Explore all questions</option></select></label>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="Chart families"></div>
+<div class="row count"><span id="count" role="status"></span><span>Interactive previews · Synthetic data</span></div>
+<section id="grid" aria-label="Chart collection"></section>
+<div id="empty" hidden><h2>No matching charts</h2><button id="clear">Show all charts</button></div>
+<footer class="row"><a href="https://observablehq.com/@d3/gallery">Inspired by the Observable D3 gallery</a><a href="D3-LICENSE.txt">D3 v7.9.0 licence</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="chart-name">
+<div class="row top"><span class="tag" id="family"></span><button class="close" aria-label="Close">×</button></div>
+<div class="mainview"><div class="plot">
+<div class="row"><h2 id="chart-name"></h2><button id="source">Edit data</button></div>
+<p id="question"></p>
+<div class="transform" role="group" aria-label="Compare input and output"><button id="before">Raw data</button><button id="after" aria-pressed="true">Visual story</button></div><div id="raw" hidden></div>
+<div id="canvas"><svg id="live"></svg></div>
+<div id="tip" role="status"></div>
+<div class="row compare"><label>Same data, different view<select id="alternate"></select></label><button id="original">Original chart</button></div>
+</div>
+<aside>
+<div class="rail" role="group" aria-label="Chart details"><button id="guide" aria-pressed="true">When to use</button><button id="story" aria-pressed="false">Build story</button></div>
+<section id="advice">
+<h3>Best for</h3><p id="when"></p>
+<h3>How to read it</h3><p id="read"></p>
+<h3 class="warn">Watch out for</h3><p id="avoid"></p>
+<h3>Required columns</h3><code id="fields"></code>
+<p id="other"></p>
+<button class="primary wide" id="try">Try your data</button>
+<button class="wide" id="prompt">Copy skill prompt</button>
+</section>
+<section id="narrative" hidden>
+<label>Question<input id="headline" maxlength="160"></label>
+<label>Measure and unit<input id="unit" maxlength="80" placeholder="e.g. Orders per week"></label>
+<label>Audience<select id="audience"><option>Executive</option><option>Analyst</option><option>Presenter</option></select></label>
+<h3 id="basis">Calculated observation</h3><p id="answer"></p>
+<label>Decision or next step<textarea id="decision" rows="2" maxlength="500" placeholder="What should the reader do next?"></textarea></label>
+<button class="primary wide" id="save">Download HTML story</button>
+<button class="wide" id="vector">Save chart as SVG</button>
+<small>Includes the plotted data. Review the figures before sharing.</small>
+</section>
+</aside></div>
+</dialog>
+<dialog id="data" aria-labelledby="dataTitle">
+<div class="row top"><span class="tag">Local data · Up to 500 rows</span><button class="close" aria-label="Close data">×</button></div>
+<div class="body">
+<h2 id="dataTitle">Build with your CSV</h2>
+<p>Paste or select a file. Map your columns to the chosen chart. Values stay in this browser. Keep periods in order and use plain numbers.</p>
+<div class="row data-line"><label class="file">Choose CSV<input type="file" id="picker" accept=".csv,text/csv"></label><button id="sample">Load sample</button><button id="template">Save template</button></div>
+<textarea id="csv" aria-label="CSV data" spellcheck="false" rows="6"></textarea>
+<label>Question<input id="query" maxlength="160" placeholder="What should the reader learn?"></label>
+<div class="row data-line"><label>Chart<select id="chartChoice"></select></label><button id="suggest">Find compatible charts</button></div>
+<div id="mapping"></div>
+<p role="status" id="matches"></p>
+<p role="alert" id="error"></p>
+<button id="apply" class="primary wide">Show my story</button>
+</div>
+</dialog>
+<noscript>Enable JavaScript to render the catalogue or use the chart guide.</noscript>
+</body></html>

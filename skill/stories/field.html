@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case stories · Data Storytelling Toolkit</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="plots.css"><link rel="stylesheet" href="field.css">
+</head><body>
+<header><div class="wrap head"><a href="../index.html" id="home" class="brand"><img src="mark.svg" width="35" height="35" alt="">Data Storytelling <span>Toolkit</span></a>
+<nav id="editions" aria-label="Case stories"><a href="field.html?case=dvd">Netflix</a><a href="field.html?case=euro">Eurovision</a><a href="field.html?case=eclipse">Eclipse</a></nav>
+<a href="#sources" class="pill">View sources</a></div></header>
+<main>
+<section class="cover"><div class="wrap coverGrid">
+<div><p id="date" class="eyeline"></p><h1 id="headline"></h1><p id="lead"></p>
+<div class="links"><a class="pill" href="#call">Make the call ↓</a><a href="#decision" class="jump">Skip to the brief</a></div></div>
+<svg id="art" viewBox="0 0 640 420"></svg></div></section>
+<section class="wrap vote" id="call"><div><p class="kicker">Before the reveal</p><h2 id="ask"></h2></div><div><div class="choices" id="answers"></div><div role="status" id="reply">Choose a starting position or scroll to explore.</div></div></section>
+<div id="chapters" class="wrap"></div>
+<section class="experiment"><div class="wrap chapter"><article><p class="eyeline">03 / Test an assumption</p><h2 id="labhead"></h2><p id="instruction"></p><p id="caution"></p></article>
+<div class="calculator"><div class="row"><label id="controlName" for="input"></label><output id="inputValue" for="input"></output></div><input type="range" id="input"><div id="quick" class="links"></div><div role="status"><strong id="metric"></strong><p id="meaning"></p></div><div id="items"></div></div></div></section>
+<section class="wrap end" id="decision"><p class="kicker">The decision brief</p><h2 id="conclusion"></h2><p id="takeaway"></p><p id="action"></p><blockquote id="after"></blockquote>
+<div class="links" id="downloads"><button class="primary pill" id="memo">Download brief ↓</button><button class="pill" id="print">Print story</button><button id="csv" class="plain">Get source rows ↓</button></div></section>
+<section class="wrap evidence" id="sources"><h2>Check the evidence</h2><p id="method"></p><div id="refs"></div>
+<details id="data"><summary>See the numbers</summary><div id="table"></div></details>
+</section></main>
+<footer><div class="wrap row"><a href="compare.html">Compare two classes</a><a id="next"></a><a href="index.html">Practice stories ↗</a><a href="../atlas/index.html">Chart Atlas ↗</a><a href="#home">Back to top ↑</a></div></footer>
+<script src="../atlas/d3.min.js"></script><script src="../atlas/core.js"></script><script src="../atlas/business.js"></script><script src="../atlas/trends.js"></script>
+<script src="dvd.js"></script><script src="euro.js"></script><script src="cases.js"></script><script src="art.js"></script><script src="charts.js"></script><script src="field.js"></script>
+</body></html>

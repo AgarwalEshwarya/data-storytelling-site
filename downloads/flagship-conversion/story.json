@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": "0.5.0",
+  "id": "flagship-conversion-story",
+  "version": "1",
+  "title": "Conversion fell even though both segment rates held steady",
+  "summary": "Overall conversion moved from {{baseline.rate|percent}} to {{comparison.rate|percent}} as the visitor mix shifted toward the lower-converting {{segment1.baseline.rate|percent}} self-serve segment, while conversion rates within both segments remained completely unchanged.",
+  "synthetic": true,
+  "createdAt": "2026-11-01T00:00:00Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "flagship-conversion-brief",
+    "audience": "Product and Growth Analytics Leadership",
+    "question": "How did conversion drop from {{baseline.rate|percent}} to {{comparison.rate|percent}} when neither segment’s conversion rate changed?",
+    "decision": "Direct analytics investigation to acquisition channel mix rather than onboarding checkout redesign",
+    "occasion": "Comparison of 2026-01 and 2026-02",
+    "scope": {
+      "periods": [
+        "2026-01",
+        "2026-02"
+      ],
+      "population": "Visitors partitioned by segment",
+      "filters": [],
+      "exclusions": [],
+      "timezone": "UTC",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "Synthetic example; these are not company results.",
+      "Decomposition is arithmetic and does not establish causality."
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 40000
+    }
+  },
+  "datasets": [
+    {
+      "schemaVersion": "0.5.0",
+      "id": "showcase-funnel-mix-data",
+      "version": "1",
+      "synthetic": true,
+      "source": {
+        "uri": "supplied://examples/showcases/subscription-funnel-mix/data.csv",
+        "sha256": "8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb",
+        "snapshotTime": "2026-11-01T00:00:00Z"
+      },
+      "columns": [
+        {
+          "name": "period",
+          "type": "string",
+          "unit": "calendar_period",
+          "definition": "period"
+        },
+        {
+          "name": "segment",
+          "type": "string",
+          "unit": "category",
+          "definition": "segment"
+        },
+        {
+          "name": "visitors",
+          "type": "number",
+          "unit": "count",
+          "definition": "Eligible visitors aligned to each observation period"
+        },
+        {
+          "name": "conversions",
+          "type": "number",
+          "unit": "count",
+          "definition": "Converted visitors within the same population and period"
+        }
+      ],
+      "grain": [
+        "period",
+        "segment"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "metric": {
+        "id": "conversion-rate",
+        "definition": "Conversions divided by visitors; aggregate uses ratio of sums",
+        "numerator": "conversions",
+        "denominator": "visitors",
+        "unit": "fraction",
+        "aggregation": "ratio_of_sums"
+      },
+      "rows": [
+        {
+          "period": "2026-01",
+          "segment": "Enterprise",
+          "visitors": 20000,
+          "conversions": 1600
+        },
+        {
+          "period": "2026-01",
+          "segment": "SelfServe",
+          "visitors": 80000,
+          "conversions": 4000
+        },
+        {
+          "period": "2026-02",
+          "segment": "Enterprise",
+          "visitors": 10000,
+          "conversions": 800
+        },
+        {
+          "period": "2026-02",
+          "segment": "SelfServe",
+          "visitors": 90000,
+          "conversions": 4500
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "baseline.visitors",
+      "value": 100000,
+      "unit": "count",
+      "type": "measured",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum",
+        "formula": "sum(visitors) where period=2026-01",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "baseline.conversions",
+      "value": 5600,
+      "unit": "count",
+      "type": "measured",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum",
+        "formula": "sum(conversions) where period=2026-01",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "baseline.rate",
+      "value": 0.056,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "ratio_of_sums",
+        "formula": "sum(conversions) / sum(visitors)",
+        "inputs": [
+          "baseline.conversions",
+          "baseline.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "comparison.visitors",
+      "value": 100000,
+      "unit": "count",
+      "type": "measured",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum",
+        "formula": "sum(visitors) where period=2026-02",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "comparison.conversions",
+      "value": 5300,
+      "unit": "count",
+      "type": "measured",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum",
+        "formula": "sum(conversions) where period=2026-02",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "comparison.rate",
+      "value": 0.053,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "ratio_of_sums",
+        "formula": "sum(conversions) / sum(visitors)",
+        "inputs": [
+          "comparison.conversions",
+          "comparison.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.baseline.rate",
+      "value": 0.08,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "segment_rate",
+        "formula": "conversions / visitors where period=2026-01 and segment=\"Enterprise\"",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.baseline.share",
+      "value": 0.2,
+      "unit": "share",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "visitor_share",
+        "formula": "segment visitors / period visitors where period=2026-01 and segment=\"Enterprise\"",
+        "inputs": [
+          "showcase-funnel-mix-data",
+          "baseline.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.comparison.rate",
+      "value": 0.08,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "segment_rate",
+        "formula": "conversions / visitors where period=2026-02 and segment=\"Enterprise\"",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.comparison.share",
+      "value": 0.1,
+      "unit": "share",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "visitor_share",
+        "formula": "segment visitors / period visitors where period=2026-02 and segment=\"Enterprise\"",
+        "inputs": [
+          "showcase-funnel-mix-data",
+          "comparison.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.mix",
+      "value": -0.008,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "mix_contribution",
+        "formula": "(comparison share - baseline share) * baseline rate",
+        "inputs": [
+          "segment0.baseline.share",
+          "segment0.comparison.share",
+          "segment0.baseline.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Baseline-rate mix effect; rate/mix interaction allocated to within effect"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment0.within",
+      "value": 0,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"Enterprise\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "within_contribution",
+        "formula": "comparison share * (comparison rate - baseline rate)",
+        "inputs": [
+          "segment0.comparison.share",
+          "segment0.baseline.rate",
+          "segment0.comparison.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Comparison-share within effect; includes rate/mix interaction"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.baseline.rate",
+      "value": 0.05,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "segment_rate",
+        "formula": "conversions / visitors where period=2026-01 and segment=\"SelfServe\"",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.baseline.share",
+      "value": 0.8,
+      "unit": "share",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "visitor_share",
+        "formula": "segment visitors / period visitors where period=2026-01 and segment=\"SelfServe\"",
+        "inputs": [
+          "showcase-funnel-mix-data",
+          "baseline.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.comparison.rate",
+      "value": 0.05,
+      "unit": "rate",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "segment_rate",
+        "formula": "conversions / visitors where period=2026-02 and segment=\"SelfServe\"",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.comparison.share",
+      "value": 0.9,
+      "unit": "share",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "visitor_share",
+        "formula": "segment visitors / period visitors where period=2026-02 and segment=\"SelfServe\"",
+        "inputs": [
+          "showcase-funnel-mix-data",
+          "comparison.visitors"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.mix",
+      "value": 0.004999999999999999,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "mix_contribution",
+        "formula": "(comparison share - baseline share) * baseline rate",
+        "inputs": [
+          "segment1.baseline.share",
+          "segment1.comparison.share",
+          "segment1.baseline.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Baseline-rate mix effect; rate/mix interaction allocated to within effect"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "segment1.within",
+      "value": 0,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [
+          "segment=\"SelfServe\""
+        ],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "within_contribution",
+        "formula": "comparison share * (comparison rate - baseline rate)",
+        "inputs": [
+          "segment1.comparison.share",
+          "segment1.baseline.rate",
+          "segment1.comparison.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Comparison-share within effect; includes rate/mix interaction"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "change.rate",
+      "value": -0.0030000000000000027,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "difference",
+        "formula": "comparison rate - baseline rate",
+        "inputs": [
+          "baseline.rate",
+          "comparison.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "change.relative",
+      "value": -0.05357142857142862,
+      "unit": "relative_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "relative_change",
+        "formula": "(comparison rate - baseline rate) / baseline rate",
+        "inputs": [
+          "baseline.rate",
+          "comparison.rate"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "change.mix",
+      "value": -0.003000000000000001,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum_contributions",
+        "formula": "sum(segment mix contributions)",
+        "inputs": [
+          "segment0.mix",
+          "segment1.mix"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Baseline rates; interaction allocated to within effect"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "change.within",
+      "value": 0,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "sum_contributions",
+        "formula": "sum(segment within contributions)",
+        "inputs": [
+          "segment0.within",
+          "segment1.within"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Comparison shares; includes interaction"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "change.residual",
+      "value": -1.734723475976807e-18,
+      "unit": "rate_change",
+      "type": "derived",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "reconciliation",
+        "formula": "observed change - mix contribution - within contribution",
+        "inputs": [
+          "change.rate",
+          "change.mix",
+          "change.within"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    },
+    {
+      "id": "evidence.limit",
+      "value": "Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.",
+      "unit": "text",
+      "type": "conceptual",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "showcase-funnel-mix-data"
+      ],
+      "caveats": [
+        "Synthetic data"
+      ],
+      "method": {
+        "operation": "evidence_limit",
+        "formula": "No causal design supplied",
+        "inputs": [
+          "showcase-funnel-mix-data"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 1e-12,
+        "convention": "Counts are aligned; segments partition each period"
+      },
+      "assumptions": [
+        "Period definitions and segment partition are comparable"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "aggregate-change",
+      "type": "observation",
+      "text": "Aggregate conversion moved from {{baseline.rate|percent}} in 2026-01 to {{comparison.rate|percent}} in 2026-02, a change of {{change.rate|pp}}.",
+      "evidenceIds": [
+        "baseline.rate",
+        "comparison.rate",
+        "change.rate"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ],
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "segment-rates",
+      "type": "observation",
+      "text": "Neither segment’s conversion rate changed: Enterprise remained at {{segment0.baseline.rate|percent}} and Self-serve remained at {{segment1.baseline.rate|percent}}.",
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ],
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "composition-effect",
+      "type": "arithmetic_contribution",
+      "text": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.",
+      "evidenceIds": [
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ],
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "limit",
+      "type": "contextual_fact",
+      "text": "{{evidence.limit|text}}",
+      "evidenceIds": [
+        "evidence.limit"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "id": "investigate-before-intervening",
+      "type": "recommendation",
+      "text": "Investigate acquisition channels, eligibility rules, and marketing context before choosing an intervention. {{evidence.limit|text}}",
+      "evidenceIds": [
+        "evidence.limit"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02"
+        ],
+        "population": "Visitors partitioned by segment",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-aggregate",
+      "title": "Overall conversion fell {{change.rate|pp}}",
+      "question": "How did overall conversion change between January and February?",
+      "takeaway": "Aggregate conversion moved from {{baseline.rate|percent}} in 2026-01 to {{comparison.rate|percent}} in 2026-02, a change of {{change.rate|pp}}.",
+      "claimIds": [
+        "aggregate-change"
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "annotated_hero",
+        "panels": [
+          {
+            "role": "hero",
+            "label": "Overall conversion rate",
+            "visual": {
+              "family": "aggregate",
+              "datasetId": "showcase-funnel-mix-data",
+              "evidenceIds": [
+                "baseline.rate",
+                "comparison.rate",
+                "change.rate",
+                "baseline.visitors"
+              ],
+              "metricId": "conversion-rate",
+              "entityField": "segment",
+              "periodField": "period",
+              "numeratorField": "conversions",
+              "denominatorField": "visitors"
+            },
+            "annotations": [
+              {
+                "id": "ann-drop-badge",
+                "text": "{{change.rate|pp}}",
+                "placement": "badge",
+                "targetEvidenceId": "change.rate",
+                "targetPeriod": "2026-02"
+              },
+              {
+                "id": "ann-context-callout",
+                "text": "Equal {{baseline.visitors|number}} visitor snapshots in each period",
+                "placement": "callout",
+                "targetEvidenceId": "baseline.visitors"
+              }
+            ]
+          }
+        ]
+      },
+      "durationMs": 8000,
+      "alt": "Aggregate conversion moved from {{baseline.rate|percent}} in 2026-01 to {{comparison.rate|percent}} in 2026-02, a change of {{change.rate|pp}}.",
+      "narration": "Aggregate conversion moved from {{baseline.rate|percent}} in 2026-01 to {{comparison.rate|percent}} in 2026-02, a change of {{change.rate|pp}}.",
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ]
+    },
+    {
+      "id": "scene-segments",
+      "title": "Both segment conversion rates held steady",
+      "question": "Did conversion deteriorate within the observed segments?",
+      "takeaway": "Neither segment’s conversion rate changed: Enterprise remained at {{segment0.baseline.rate|percent}} and Self-serve remained at {{segment1.baseline.rate|percent}}.",
+      "claimIds": [
+        "segment-rates"
+      ],
+      "visual": {
+        "family": "segments",
+        "datasetId": "showcase-funnel-mix-data",
+        "evidenceIds": [
+          "segment0.baseline.rate",
+          "segment0.comparison.rate",
+          "segment1.baseline.rate",
+          "segment1.comparison.rate"
+        ],
+        "metricId": "conversion-rate",
+        "entityField": "segment",
+        "periodField": "period",
+        "numeratorField": "conversions",
+        "denominatorField": "visitors"
+      },
+      "durationMs": 8000,
+      "alt": "Neither segment’s conversion rate changed: Enterprise remained at {{segment0.baseline.rate|percent}} and Self-serve remained at {{segment1.baseline.rate|percent}}.",
+      "narration": "Neither segment’s conversion rate changed: Enterprise remained at {{segment0.baseline.rate|percent}} and Self-serve remained at {{segment1.baseline.rate|percent}}.",
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ]
+    },
+    {
+      "id": "scene-composition",
+      "title": "The lower-rate segment became a larger share",
+      "question": "What reconciles the aggregate drop with flat segment rates?",
+      "takeaway": "Self-serve visitors expanded from {{segment1.baseline.share|percent}} to {{segment1.comparison.share|percent}} of total traffic, shifting weight into the lower-converting {{segment1.baseline.rate|percent}} segment.",
+      "claimIds": [
+        "composition-effect",
+        "segment-rates"
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "hero_with_panel",
+        "panels": [
+          {
+            "role": "hero",
+            "label": "Visitor composition by segment",
+            "visual": {
+              "family": "composition",
+              "datasetId": "showcase-funnel-mix-data",
+              "evidenceIds": [
+                "segment0.baseline.share",
+                "segment0.comparison.share",
+                "segment1.baseline.share",
+                "segment1.comparison.share",
+                "segment1.baseline.rate"
+              ],
+              "metricId": "conversion-rate",
+              "entityField": "segment",
+              "periodField": "period",
+              "numeratorField": "conversions",
+              "denominatorField": "visitors"
+            },
+            "annotations": [
+              {
+                "id": "ann-shift-callout",
+                "text": "More of the visitors are in the {{segment1.baseline.rate|percent}} segment (expanded from {{segment1.baseline.share|percent}} to {{segment1.comparison.share|percent}})",
+                "placement": "callout",
+                "targetEntityId": "SelfServe",
+                "targetPeriod": "2026-02",
+                "targetEvidenceId": "segment1.comparison.share"
+              }
+            ]
+          },
+          {
+            "role": "supporting",
+            "label": "Segment conversion rates · fixed",
+            "visual": {
+              "source": "evidence",
+              "family": "scorecard",
+              "context": "Segment conversion rates remained identical across both months",
+              "rows": [
+                {
+                  "entityId": "Enterprise",
+                  "label": "Enterprise",
+                  "valueId": "segment0.baseline.rate",
+                  "baselineId": "segment0.comparison.rate",
+                  "role": "value"
+                },
+                {
+                  "entityId": "SelfServe",
+                  "label": "SelfServe",
+                  "valueId": "segment1.baseline.rate",
+                  "baselineId": "segment1.comparison.rate",
+                  "role": "value"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "durationMs": 8000,
+      "alt": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.",
+      "narration": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.\n\nSegment conversion: Enterprise: {{segment0.baseline.rate|percent}} to {{segment0.comparison.rate|percent}}; Self-serve: {{segment1.baseline.rate|percent}} to {{segment1.comparison.rate|percent}}.",
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ]
+    },
+    {
+      "id": "scene-bridge",
+      "title": "Mix shift accounts for the full {{change.rate|pp}} decline",
+      "question": "How much did each component contribute to the change?",
+      "takeaway": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.",
+      "claimIds": [
+        "composition-effect"
+      ],
+      "visual": {
+        "source": "evidence",
+        "family": "scorecard",
+        "context": "Decomposition of conversion rate change into mix and within effects",
+        "rows": [
+          {
+            "entityId": "mix",
+            "label": "Visitor mix shift contribution",
+            "valueId": "change.mix",
+            "role": "value"
+          },
+          {
+            "entityId": "within",
+            "label": "Segment rate changes contribution",
+            "valueId": "change.within",
+            "role": "value"
+          },
+          {
+            "entityId": "total",
+            "label": "Total aggregate change",
+            "valueId": "change.rate",
+            "role": "value"
+          }
+        ]
+      },
+      "durationMs": 8000,
+      "alt": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.",
+      "narration": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for {{change.mix|pp}}. Changes in segment rates account for {{change.within|pp}}, weighted by the later visitor mix. Together, the change is {{change.rate|pp}}.",
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality."
+      ]
+    },
+    {
+      "id": "scene-limitation",
+      "title": "Investigate mix drivers before choosing an intervention",
+      "question": "What action does this evidence support?",
+      "takeaway": "Arithmetic explanation is established: the visitor mix shifted toward self-serve. The underlying cause of the traffic shift and the impact of checkout interventions remain unobserved.",
+      "claimIds": [
+        "limit",
+        "investigate-before-intervening"
+      ],
+      "visual": {
+        "family": "limitation",
+        "datasetId": "showcase-funnel-mix-data",
+        "evidenceIds": [
+          "evidence.limit"
+        ],
+        "metricId": "conversion-rate",
+        "entityField": "segment",
+        "periodField": "period",
+        "numeratorField": "conversions",
+        "denominatorField": "visitors"
+      },
+      "durationMs": 8000,
+      "alt": "Investigate acquisition channels, eligibility rules, and marketing context before choosing an intervention. {{evidence.limit|text}}",
+      "narration": "Investigate acquisition channels, eligibility rules, and marketing context before choosing an intervention. {{evidence.limit|text}}",
+      "caveats": [
+        "Synthetic example; these are not company results.",
+        "Decomposition is arithmetic and does not establish causality.",
+        "Arithmetic decomposition does not establish causality or intervention impact."
+      ]
+    }
+  ],
+  "narrative": {
+    "mainPath": [
+      "scene-aggregate",
+      "scene-segments",
+      "scene-composition",
+      "scene-bridge",
+      "scene-limitation"
+    ],
+    "branches": []
+  },
+  "transitions": [
+    {
+      "from": "scene-aggregate",
+      "to": "scene-segments",
+      "relationship": "split",
+      "retainedEntities": [
+        "Enterprise",
+        "SelfServe"
+      ],
+      "populationChange": "Look at the same visitors partitioned into observed segments",
+      "unitChange": "Continue comparing conversion rates",
+      "durationMs": 700,
+      "description": "See whether conversion changed within either segment",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "scene-segments",
+      "to": "scene-composition",
+      "relationship": "cut",
+      "retainedEntities": [
+        "Enterprise",
+        "SelfServe"
+      ],
+      "populationChange": "The visitors and comparison periods stay identical",
+      "unitChange": "Compare visitor shares alongside conversion rates",
+      "durationMs": 500,
+      "description": "Observe how visitor shares changed while segment rates stayed flat",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "scene-composition",
+      "to": "scene-bridge",
+      "relationship": "reweight",
+      "retainedEntities": [
+        "Enterprise",
+        "SelfServe"
+      ],
+      "populationChange": "Consider the full observed population",
+      "unitChange": "Measure percentage point contributions to total change",
+      "durationMs": 500,
+      "description": "Reconcile the change mathematically through mix and within contributions",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "scene-bridge",
+      "to": "scene-limitation",
+      "relationship": "summarize",
+      "retainedEntities": [
+        "Enterprise",
+        "SelfServe"
+      ],
+      "populationChange": "Consider the same comparison",
+      "unitChange": "Move from the arithmetic decomposition to decision boundaries",
+      "durationMs": 300,
+      "description": "Determine what next investigation is justified before intervening",
+      "continuousInterpolation": false
+    }
+  ],
+  "modules": [
+    "A07",
+    "CONCEPT01",
+    "COMPOSITE01"
+  ],
+  "entityColors": {
+    "Enterprise": "#2563eb",
+    "SelfServe": "#e87924",
+    "baseline_total": "#006454",
+    "comparison_total": "#006454",
+    "mix": "#a05109",
+    "within": "#78968a"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "passed",
+    "analytical": "needs_human_review"
+  }
+}

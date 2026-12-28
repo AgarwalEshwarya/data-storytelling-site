@@ -1,0 +1,42 @@
+{
+  "storyId": "flagship-conversion-story",
+  "storyVersion": "1",
+  "schemaVersion": "0.5.0",
+  "synthetic": true,
+  "granularity": [
+    {
+      "id": "showcase-funnel-mix-data",
+      "grain": [
+        "period",
+        "segment"
+      ],
+      "rows": 4,
+      "columns": [
+        "period",
+        "segment",
+        "visitors",
+        "conversions"
+      ],
+      "sourceUri": "supplied://examples/showcases/subscription-funnel-mix/data.csv",
+      "sha256": "8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb",
+      "snapshotTime": "2026-11-01T00:00:00Z"
+    }
+  ],
+  "sourceSnapshots": [],
+  "evidenceRecords": 24,
+  "included": [
+    "all story datasets, raw source snapshots, parsed inputs, claims, evidence, source references and caveats"
+  ],
+  "defaultMainPathSceneIds": [
+    "scene-aggregate",
+    "scene-segments",
+    "scene-composition",
+    "scene-bridge",
+    "scene-limitation"
+  ],
+  "availableBranches": [],
+  "externalAssets": [],
+  "omittedBranches": [],
+  "redactions": [],
+  "warning": "Full embedded payload. Hidden data remains readable in the HTML source. Summary-only allowlists are not implemented in this alpha."
+}

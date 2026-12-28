@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curated Showcase Stories · Data Storytelling Toolkit</title>
+  <meta name="description" content="Explore Starbucks, Netflix and NVIDIA through historical public disclosures, alongside four analytical deep dives with evidence and source inspection.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/player.css">
+  <link rel="stylesheet" href="assets/css/company-examples.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-link" aria-label="Data Storytelling Toolkit Home">
+        <span class="brand-badge">DST</span>
+        <span>Data Storytelling Toolkit</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="examples.html" class="nav-link active" aria-current="page">Examples</a></li>
+          <li><a href="gallery.html" class="nav-link">Chart Craft</a></li>
+          <li><a href="getting-started.html" class="nav-link">Getting Started</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="getting-started.html" class="btn btn-primary btn-sm">Run Locally</a>
+        <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section-pad" style="padding-top: 3.5rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Proven Analytical Stories</span>
+        <h1>Curated Working Demonstrations</h1>
+        <p>
+          Start with three public-company explorations, then go deeper into four analytical demonstrations. Follow a business question across connected views, inspect the evidence, and keep the limits of the analysis in sight.
+        </p>
+      </div>
+
+      <section class="company-collection" aria-labelledby="company-collection-title" id="company-stories">
+        <div class="company-collection-heading">
+          <div>
+            <p class="company-eyebrow">From public disclosures to a connected explanation</p>
+            <h2 id="company-collection-title">Three businesses. Three questions worth following.</h2>
+          </div>
+          <p>Open a story and follow its connected metrics. These are historical, independent illustrations using company disclosures—not current results or company endorsements.</p>
+        </div>
+        <div class="company-story-grid">
+          <article class="company-story-card" data-company="starbucks">
+            <div class="company-card-meta"><span>01 / Consumer</span><span>Q4 FY2024</span></div>
+            <h3>Starbucks</h3>
+            <p class="company-question">When ticket size rises, why can sales still fall?</p>
+            <p class="company-scope">Follow consolidated revenue into the context of U.S. comparable sales. Keep the company-wide and comparable-store populations distinct.</p>
+            <ol class="company-path" aria-label="Starbucks exploration"><li>Revenue</li><li>Comparable sales</li><li>Transactions &amp; ticket</li></ol>
+            <a class="company-story-open" href="examples/company-kpi-explorer.html?company=starbucks">Explore Starbucks <span aria-hidden="true">↗</span></a>
+            <a class="company-story-source" href="https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/">Source: Q4 FY2024 earnings release ↗</a>
+          </article>
+          <article class="company-story-card" data-company="netflix">
+            <div class="company-card-meta"><span>02 / Subscription</span><span>Q4 2024</span></div>
+            <h3>Netflix</h3>
+            <p class="company-question">What sits behind a change in operating margin?</p>
+            <p class="company-scope">Connect margin with revenue, operating costs and membership. Compare year over year and quarter over quarter without confusing the two.</p>
+            <ol class="company-path" aria-label="Netflix exploration"><li>Margin</li><li>Revenue &amp; costs</li><li>Membership</li></ol>
+            <a class="company-story-open" href="examples/company-kpi-explorer.html?company=netflix">Explore Netflix <span aria-hidden="true">↗</span></a>
+            <a class="company-story-source" href="https://s22.q4cdn.com/959853165/files/doc_financials/2024/q4/FINAL-Q4-24-Shareholder-Letter.pdf">Source: Q4 2024 shareholder letter ↗</a>
+          </article>
+          <article class="company-story-card" data-company="nvidia">
+            <div class="company-card-meta"><span>03 / Technology</span><span>Q2 FY2025</span></div>
+            <h3>NVIDIA</h3>
+            <p class="company-question">Which part of the business accounts for growth?</p>
+            <p class="company-scope">Break revenue into reported markets, then explore Data Center's Compute and Networking contributions. Contribution arithmetic does not establish cause.</p>
+            <ol class="company-path" aria-label="NVIDIA exploration"><li>Revenue</li><li>Data Center</li><li>Compute &amp; Networking</li></ol>
+            <a class="company-story-open" href="examples/company-kpi-explorer.html?company=nvidia">Explore NVIDIA <span aria-hidden="true">↗</span></a>
+            <a class="company-story-source" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm">Source: Q2 FY2025 Form 10-Q ↗</a>
+          </article>
+        </div>
+        <p class="company-collection-note">The explorer distinguishes arithmetic relationships from contextual comparisons. Source links open external disclosures; the stories themselves run locally. Company explorations are separate from the saved-story deep dives below.</p>
+      </section>
+
+      <div class="deep-dive-heading">
+        <h2>Four analytical deep dives</h2>
+        <p>Inspect the story, readout and saved evidence. <a href="examples/sales-breakdown.html">Or try the synthetic sales breakdown ↗</a></p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filters-bar" role="group" aria-label="Filter showcase stories">
+        <button class="filter-btn active" data-filter="all">All Stories (4)</button>
+        <button class="filter-btn" data-filter="company">Company Primary Sources</button>
+        <button class="filter-btn" data-filter="synthetic">Synthetic Benchmarks</button>
+      </div>
+
+      <!-- STORY 1: STARBUCKS -->
+      <article class="example-card" data-category="company" id="story-starbucks">
+        <div>
+          <div class="example-meta-bar">
+            <div>
+              <span class="pill pill-cyan">Company Primary Source · Earnings Release</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem;">NASDAQ: SBUX · Retail & Consumer</span>
+            </div>
+            <span class="pill pill-slate">2 Scenes · U.S. Comparable Sales</span>
+          </div>
+
+          <h2 class="example-title">Starbucks Corporation: Offsetting Drivers & Margin Compression</h2>
+
+          <div class="example-inquiry-box">
+            <p><strong>Core Business Inquiry:</strong> How did changes in U.S. comparable transactions and average ticket affect comparable sales?</p>
+          </div>
+
+          <div class="example-grid-details">
+            <div class="detail-block">
+              <h4>Key Analytical Finding</h4>
+              <p>
+                Starbucks reported a <strong>6% decline in U.S. comparable sales</strong>, with <strong>10% fewer transactions</strong> and a <strong>4% higher average ticket</strong>. Consolidated revenue fell 3.2% to $9,074.0M, and GAAP operating margin fell from 18.2% to 14.4%.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Interactive Capability</h4>
+              <p>
+                Open the breakdown to inspect the transaction and ticket inputs. The model applies the published rounded changes to a 1,000-point starting index, yielding 936 points.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Source Provenance</h4>
+              <p>
+                The <a href="https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/">Starbucks Q4 FY2024 release</a> reports comparable-store figures in the U.S. supplemental table and consolidated revenue and margin in the earnings statement.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Available Export Channels</h4>
+              <p>
+                Standalone offline HTML player, editable 16:9 executive PowerPoint presentation (.pptx), narrative markdown readout, storyboard outline, and machine-checkable audit JSON.
+              </p>
+            </div>
+          </div>
+
+          <div class="limitations-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Analytical Boundaries & Limitations
+            </h4>
+            <p>
+              Comparable sales cover eligible U.S. company-operated stores. The modeled index uses rounded inputs, and consolidated revenue and margin cover the whole company.
+            </p>
+          </div>
+
+          <!-- Embedded Player Drawer (Initially Hidden) -->
+          <div id="preview-starbucks" class="preview-drawer" hidden style="margin: 1.5rem 0;">
+            <div class="preview-frame-container"></div>
+          </div>
+
+          <div class="example-footer-actions">
+            <div class="action-links">
+              <a href="examples/starbucks.html" target="_blank" class="btn btn-primary btn-sm">Launch Fullscreen Story &rarr;</a>
+              <button class="btn btn-secondary btn-sm" data-preview-story="starbucks">Open Embedded Player</button>
+            </div>
+            <div class="action-links">
+              <a href="examples/starbucks-readout.md" target="_blank" class="btn btn-outline btn-sm">Readout.md</a>
+              <a href="assets/data/starbucks.json" target="_blank" class="btn btn-outline btn-sm">Story JSON</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STORY 2: NVIDIA -->
+      <article class="example-card" data-category="company" id="story-nvidia">
+        <div>
+          <div class="example-meta-bar">
+            <div>
+              <span class="pill pill-cyan">Company Primary Source · SEC Form 10-Q</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem;">NASDAQ: NVDA · Semiconductor & AI</span>
+            </div>
+            <span class="pill pill-slate">4 Scenes · Computable Driver Tree</span>
+          </div>
+
+          <h2 class="example-title">NVIDIA Corporation: Prior Guidance Delivery & Hyper-Scale Concentration</h2>
+
+          <div class="example-inquiry-box">
+            <p><strong>Core Business Inquiry:</strong> How did NVIDIA deliver $30.04B in Q2 FY2025 revenue to beat its prior $28.0B guidance midpoint by +$2.04B (+7.3%), and what are the strategic implications of Data Center generating 87.5% of total corporate revenue ($26.27B) and 96.5% of net dollar growth?</p>
+          </div>
+
+          <div class="example-grid-details">
+            <div class="detail-block">
+              <h4>Key Analytical Finding</h4>
+              <p>
+                A computable driver tree calculation proves that delivered revenue reached <strong>$30,040M (+122.4% YoY)</strong>, beating the prior $28.0B guidance midpoint by <strong>+$2.04B (+7.29%)</strong>. Data Center platform revenue reached <strong>$26,272M (+154.5% YoY)</strong>, accounting for <strong>87.5% of total revenue</strong> and driving <strong>96.5% of net dollar expansion</strong> ($15,949M of $16,533M net delta) at a 75.1% GAAP gross margin.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Interactive Capability</h4>
+              <p>
+                See how Data Center, Gaming, Professional Visualization, Automotive, and OEM add up to total revenue. Compare the result with the company’s prior guidance.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Source Provenance</h4>
+              <p>
+                SEC Form 10-Q (accession <code>0001045810-24-000084</code>, filed 2024-08-28) Note 14 (Segment Information) and Q2 FY25 Press Release. Verified against statutory GAAP tables with zero rounding error. Labelled <code>synthetic: false</code>.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Available Export Channels</h4>
+              <p>
+                Standalone interactive HTML, PowerPoint presentation (.pptx) with exact-clock raster PNG chart snapshots, native editable typography, speaker notes, and evidence tables, Markdown executive summary, and machine-auditable JSON contract.
+              </p>
+            </div>
+          </div>
+
+          <div class="limitations-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Analytical Boundaries & Limitations
+            </h4>
+            <p>
+              Advanced packaging (CoWoS) supply constraints and single-supplier exposure are disclosed as qualitative risks in 10-K Item 1A. Hyperscaler capex digestion represents an external cyclicality risk not captured in backward-looking financial figures.
+            </p>
+          </div>
+
+          <!-- Embedded Player Drawer (Initially Hidden) -->
+          <div id="preview-nvidia" class="preview-drawer" hidden style="margin: 1.5rem 0;">
+            <div class="preview-frame-container"></div>
+          </div>
+
+          <div class="example-footer-actions">
+            <div class="action-links">
+              <a href="examples/nvidia.html" target="_blank" class="btn btn-primary btn-sm">Launch Fullscreen Story &rarr;</a>
+              <button class="btn btn-secondary btn-sm" data-preview-story="nvidia">Open Embedded Player</button>
+            </div>
+            <div class="action-links">
+              <a href="examples/nvidia-readout.md" target="_blank" class="btn btn-outline btn-sm">Readout.md</a>
+              <a href="assets/data/nvidia.json" target="_blank" class="btn btn-outline btn-sm">Story JSON</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STORY 3: SUBSCRIPTION FUNNEL MIX SHIFT -->
+      <article class="example-card" data-category="synthetic" id="story-funnel-mix">
+        <div>
+          <div class="example-meta-bar">
+            <div>
+              <span class="pill pill-amber">Synthetic Benchmark Fixture</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem;">B2B SaaS Growth Operations</span>
+            </div>
+            <span class="pill pill-slate">4 Scenes · Baseline-Rate Mix Decomposition</span>
+          </div>
+
+          <h2 class="example-title">Subscription Funnel Mix Shift: Simpson's Paradox Investigation</h2>
+
+          <div class="example-inquiry-box">
+            <p><strong>Core Business Inquiry:</strong> Why did aggregate conversion fall from 5.6% to 5.3% (a change of -0.3 pp) when neither customer segment's conversion rate fell?</p>
+          </div>
+
+          <div class="example-grid-details">
+            <div class="detail-block">
+              <h4>Key Analytical Finding</h4>
+              <p>
+                Neither segment's conversion rate fell: Enterprise held constant at <strong>8.0%</strong> and SelfServe held constant at <strong>5.0%</strong> (within-rate effect: <strong>0.0 pp</strong>). However, visitor composition shifted heavily from 80% to 90% SelfServe traffic, producing an exact <strong>-0.3 pp (-30 bps)</strong> negative mix drag that accounted for 100% of the aggregate decline. Unexplained residual: <strong>0.00 pp</strong>.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Interactive Capability</h4>
+              <p>
+                Dynamic toggle between aggregated rates and normalized segment rates; inspect counterfactual reweighting where population shares are held constant.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Source Provenance</h4>
+              <p>
+                Synthetic benchmark dataset generated specifically to validate numerical decomposition oracles against Simpson's paradox. Explicitly labelled <code>synthetic: true</code>.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Available Export Channels</h4>
+              <p>
+                Interactive standalone HTML, executive PowerPoint deck, synchronized narration MP4 video with WebVTT subtitles, Markdown readout, and audit contract.
+              </p>
+            </div>
+          </div>
+
+          <div class="limitations-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Analytical Boundaries & Limitations
+            </h4>
+            <p>
+              Attribution assumes independent channel conversion without accounting for multi-touch cross-channel nurture paths. 30-day cohort maturation cutoff excludes late enterprise sales pipeline conversions.
+            </p>
+          </div>
+
+          <!-- Embedded Player Drawer (Initially Hidden) -->
+          <div id="preview-subscription-funnel-mix" class="preview-drawer" hidden style="margin: 1.5rem 0;">
+            <div class="preview-frame-container"></div>
+          </div>
+
+          <div class="example-footer-actions">
+            <div class="action-links">
+              <a href="examples/subscription-funnel-mix.html" target="_blank" class="btn btn-primary btn-sm">Launch Fullscreen Story &rarr;</a>
+              <button class="btn btn-secondary btn-sm" data-preview-story="subscription-funnel-mix">Open Embedded Player</button>
+            </div>
+            <div class="action-links">
+              <a href="examples/subscription-funnel-mix-readout.md" target="_blank" class="btn btn-outline btn-sm">Readout.md</a>
+              <a href="assets/data/subscription-funnel-mix.json" target="_blank" class="btn btn-outline btn-sm">Story JSON</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STORY 4: OPERATIONAL BOTTLENECK -->
+      <article class="example-card" data-category="synthetic" id="story-bottleneck">
+        <div>
+          <div class="example-meta-bar">
+            <div>
+              <span class="pill pill-amber">Synthetic Benchmark Fixture</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem;">Supply Chain Logistics & Fulfillment</span>
+            </div>
+            <span class="pill pill-slate">4 Scenes · Capacity Assembly & Ceilings</span>
+          </div>
+
+          <h2 class="example-title">Fulfillment Center Throughput: Operational Bottleneck Explainer</h2>
+
+          <div class="example-inquiry-box">
+            <p><strong>Core Business Inquiry:</strong> Where is the physical capacity ceiling in the regional logistics network preventing the facility from achieving its 10,000 units/hour target?</p>
+          </div>
+
+          <div class="example-grid-details">
+            <div class="detail-block">
+              <h4>Key Analytical Finding</h4>
+              <p>
+                Upstream induction (14,000 u/hr) and high-speed sortation (11,500 u/hr) have ample headroom. However, the secondary manual packing cluster caps sustainable throughput at <strong>8,200 units/hr</strong>. Capital expenditure on upstream sortation provides 0% throughput uplift until packing capacity is expanded.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Interactive Capability</h4>
+              <p>
+                Visual capacity assembly: watch individual station capacities combine into total process throughput; inspect station ceiling markers and queue accumulation points in 2D SVG and 3D spatial readiness.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Source Provenance</h4>
+              <p>
+                Synthetic logistics benchmark fixture calibrated against industrial engineering time-study models. Labelled <code>synthetic: true</code>.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Available Export Channels</h4>
+              <p>
+                Standalone offline HTML player, executive slide deck, narrative markdown brief, and reproducible story contract JSON.
+              </p>
+            </div>
+          </div>
+
+          <div class="limitations-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Analytical Boundaries & Limitations
+            </h4>
+            <p>
+              Model assumes uniform parcel dimension distributions and constant worker pacing. It does not simulate stochastic mechanical jam rates (MTBF) or shift changeover downtime.
+            </p>
+          </div>
+
+          <!-- Embedded Player Drawer (Initially Hidden) -->
+          <div id="preview-operational-bottleneck" class="preview-drawer" hidden style="margin: 1.5rem 0;">
+            <div class="preview-frame-container"></div>
+          </div>
+
+          <div class="example-footer-actions">
+            <div class="action-links">
+              <a href="examples/operational-bottleneck.html" target="_blank" class="btn btn-primary btn-sm">Launch Fullscreen Story &rarr;</a>
+              <button class="btn btn-secondary btn-sm" data-preview-story="operational-bottleneck">Open Embedded Player</button>
+            </div>
+            <div class="action-links">
+              <a href="examples/operational-bottleneck-readout.md" target="_blank" class="btn btn-outline btn-sm">Readout.md</a>
+              <a href="assets/data/operational-bottleneck.json" target="_blank" class="btn btn-outline btn-sm">Story JSON</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <span class="brand-badge" style="width: 1.5rem; height: 1.5rem; font-size: 0.75rem;">DST</span>
+            <span style="font-weight: 700; color: #ffffff;">Data Storytelling Toolkit</span>
+          </div>
+          <p style="font-size: 0.82rem; line-height: 1.5;">
+            An open-core analytical framework and coding agent skill for creating provable, evidence-backed data stories. Zero runtime API calls, zero telemetry.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="examples.html">Showcase Examples</a></li>
+            <li><a href="gallery.html">Chart Craft Gallery</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Documentation</h5>
+          <ul class="footer-links">
+            <li><a href="examples/subscription-funnel-mix-readout.md">Sample Readout</a></li>
+            <li><a href="assets/data/subscription-funnel-mix.json">Story Contract Schema</a></li>
+            <li><a href="getting-started.html#local-studio">Local Studio Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Integrity Notice</h5>
+          <ul class="footer-links">
+            <li><span class="pill pill-cyan" style="font-size: 0.7rem;">Contract Schema 0.5.0</span></li>
+            <li style="margin-top: 0.5rem;"><span class="pill pill-emerald" style="font-size: 0.7rem;">Zero Model Calls</span></li>
+            <li style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">Primary Filings Audited</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Data Storytelling Toolkit Contributors. All rights reserved.</div>
+        <div>Designed for technical leaders and commercial executives.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/player.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

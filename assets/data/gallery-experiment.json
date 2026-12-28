@@ -1,0 +1,2142 @@
+{
+  "schemaVersion": "0.5.0",
+  "narrative": {
+    "mainPath": [
+      "analytical-interval",
+      "analytical-effect",
+      "analytical-limits"
+    ],
+    "branches": []
+  },
+  "id": "showcase-resource-uncertainty-story",
+  "version": "1",
+  "title": "Experimental design and effect estimates",
+  "summary": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.",
+  "synthetic": true,
+  "createdAt": "2026-11-01T00:00:00Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "analytical-brief",
+    "audience": "A reader examining descriptive source evidence",
+    "question": "What are the estimated treatment effects and uncertainty intervals?",
+    "decision": "Inspect the descriptive evidence and resolve missingness before interpreting or choosing an intervention",
+    "occasion": "experiment descriptive readout",
+    "scope": {
+      "periods": [
+        "2026-03"
+      ],
+      "population": "Eligible adult program participants in regional health literacy initiative",
+      "filters": [
+        "enrolled_active"
+      ],
+      "exclusions": [
+        "staff_evaluators"
+      ],
+      "timezone": "UTC",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+      "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+      "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+      "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+      "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+      "Synthetic teaching data; not actual business results.",
+      "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 30000
+    }
+  },
+  "datasets": [],
+  "sourceSnapshots": [
+    {
+      "id": "analytical-source",
+      "kind": "analytical_case",
+      "source": {
+        "uri": "supplied://examples/showcases/resource-allocation-uncertainty/input.json",
+        "sha256": "4533da1bc532ca505f2cae01a833540c983a440aad358d26ffcfb85c072d7585",
+        "snapshotTime": "2026-11-01T00:00:00Z"
+      },
+      "rawText": "{\n  \"schemaVersion\": \"0.1.0\",\n  \"synthetic\": true,\n  \"scope\": {\n    \"periods\": [\"2026-03\"],\n    \"population\": \"Eligible adult program participants in regional health literacy initiative\",\n    \"filters\": [\"enrolled_active\"],\n    \"exclusions\": [\"staff_evaluators\"],\n    \"timezone\": \"UTC\",\n    \"completeness\": \"complete\"\n  },\n  \"source\": \"synthetic://resource-allocation-trial\",\n  \"limitations\": [\n    \"Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.\",\n    \"Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.\"\n  ],\n  \"id\": \"showcase-resource-uncertainty\",\n  \"kind\": \"experiment\",\n  \"metric\": {\n    \"label\": \"Screening completion rate\",\n    \"unit\": \"rate\",\n    \"definition\": \"Verified preventive screening visits completed within 90 days of program enrollment\"\n  },\n  \"design\": {\n    \"type\": \"randomized_trial\",\n    \"randomizationUnit\": \"participant\",\n    \"confidenceLevel\": 0.95,\n    \"method\": \"difference_in_means\"\n  },\n  \"baselineVariantId\": \"control\",\n  \"variants\": [\n    {\n      \"id\": \"control\",\n      \"label\": \"Control (Standard Direct Mail)\",\n      \"sampleSize\": 5000,\n      \"mean\": 0.22,\n      \"estimate\": 0,\n      \"standardError\": null,\n      \"ciLower\": 0,\n      \"ciUpper\": 0,\n      \"pValue\": null,\n      \"isBaseline\": true\n    },\n    {\n      \"id\": \"mobile_prompts\",\n      \"label\": \"Option A: Mobile SMS & App Prompts\",\n      \"sampleSize\": 5200,\n      \"mean\": 0.31,\n      \"estimate\": 0.09,\n      \"standardError\": 0.012,\n      \"ciLower\": 0.066,\n      \"ciUpper\": 0.114,\n      \"pValue\": 0.0001,\n      \"isBaseline\": false\n    },\n    {\n      \"id\": \"peer_workshops\",\n      \"label\": \"Option B: Community Peer Workshops\",\n      \"sampleSize\": 4900,\n      \"mean\": 0.24,\n      \"estimate\": 0.02,\n      \"standardError\": 0.015,\n      \"ciLower\": -0.009,\n      \"ciUpper\": 0.049,\n      \"pValue\": 0.18,\n      \"isBaseline\": false\n    }\n  ]\n}\n",
+      "payload": {
+        "schemaVersion": "0.1.0",
+        "synthetic": true,
+        "scope": {
+          "periods": [
+            "2026-03"
+          ],
+          "population": "Eligible adult program participants in regional health literacy initiative",
+          "filters": [
+            "enrolled_active"
+          ],
+          "exclusions": [
+            "staff_evaluators"
+          ],
+          "timezone": "UTC",
+          "completeness": "complete"
+        },
+        "source": "synthetic://resource-allocation-trial",
+        "limitations": [
+          "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+          "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume."
+        ],
+        "id": "showcase-resource-uncertainty",
+        "kind": "experiment",
+        "metric": {
+          "label": "Screening completion rate",
+          "unit": "rate",
+          "definition": "Verified preventive screening visits completed within 90 days of program enrollment"
+        },
+        "design": {
+          "type": "randomized_trial",
+          "randomizationUnit": "participant",
+          "confidenceLevel": 0.95,
+          "method": "difference_in_means"
+        },
+        "baselineVariantId": "control",
+        "variants": [
+          {
+            "id": "control",
+            "label": "Control (Standard Direct Mail)",
+            "sampleSize": 5000,
+            "mean": 0.22,
+            "estimate": 0,
+            "standardError": null,
+            "ciLower": 0,
+            "ciUpper": 0,
+            "pValue": null,
+            "isBaseline": true
+          },
+          {
+            "id": "mobile_prompts",
+            "label": "Option A: Mobile SMS & App Prompts",
+            "sampleSize": 5200,
+            "mean": 0.31,
+            "estimate": 0.09,
+            "standardError": 0.012,
+            "ciLower": 0.066,
+            "ciUpper": 0.114,
+            "pValue": 0.0001,
+            "isBaseline": false
+          },
+          {
+            "id": "peer_workshops",
+            "label": "Option B: Community Peer Workshops",
+            "sampleSize": 4900,
+            "mean": 0.24,
+            "estimate": 0.02,
+            "standardError": 0.015,
+            "ciLower": -0.009,
+            "ciUpper": 0.049,
+            "pValue": 0.18,
+            "isBaseline": false
+          }
+        ]
+      }
+    }
+  ],
+  "derivation": {
+    "kind": "analytical",
+    "sourceId": "analytical-source",
+    "transformVersion": "0.1.0",
+    "status": "checked",
+    "checks": [],
+    "limitations": [
+      "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+      "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+      "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+      "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+      "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+      "Synthetic teaching data; not actual business results.",
+      "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU",
+      "type": "measured",
+      "value": 5000,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.sampleSize\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLm1lYW4",
+      "type": "measured",
+      "value": 0.22,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.mean\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmVzdGltYXRl",
+      "type": "measured",
+      "value": 0,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.estimate\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnN0YW5kYXJkRXJyb3I",
+      "type": "derived",
+      "value": null,
+      "unit": "rate",
+      "status": "missing",
+      "reason": "baseline: reference variant has no comparative standard error",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.standardError\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpTG93ZXI",
+      "type": "derived",
+      "value": 0,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.ciLower\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpVXBwZXI",
+      "type": "derived",
+      "value": 0,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.ciUpper\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnBWYWx1ZQ",
+      "type": "derived",
+      "value": null,
+      "unit": "fraction",
+      "status": "missing",
+      "reason": "baseline: reference variant has no comparative p-value",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.control.pValue\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl",
+      "type": "measured",
+      "value": 5200,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.sampleSize\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5tZWFu",
+      "type": "measured",
+      "value": 0.31,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.mean\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ",
+      "type": "measured",
+      "value": 0.09,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.estimate\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zdGFuZGFyZEVycm9y",
+      "type": "derived",
+      "value": 0.012,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.standardError\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy",
+      "type": "derived",
+      "value": 0.066,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.ciLower\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy",
+      "type": "derived",
+      "value": 0.114,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.ciUpper\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU",
+      "type": "derived",
+      "value": 0.0001,
+      "unit": "fraction",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.mobile_prompts.pValue\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl",
+      "type": "measured",
+      "value": 4900,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.sampleSize\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5tZWFu",
+      "type": "measured",
+      "value": 0.24,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.mean\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ",
+      "type": "measured",
+      "value": 0.02,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_snapshot_value",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.estimate\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zdGFuZGFyZEVycm9y",
+      "type": "derived",
+      "value": 0.015,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.standardError\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy",
+      "type": "derived",
+      "value": -0.009,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.ciLower\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy",
+      "type": "derived",
+      "value": 0.049,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.ciUpper\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU",
+      "type": "derived",
+      "value": 0.18,
+      "unit": "fraction",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"variant.peer_workshops.pValue\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ",
+      "type": "derived",
+      "value": 1,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "descriptive_arithmetic",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"detail.significantCount\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS52YXJpYW50Q291bnQ",
+      "type": "derived",
+      "value": 3,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.variantCount\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA",
+      "type": "derived",
+      "value": 2,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.treatmentCount\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl",
+      "type": "supplied",
+      "value": "randomized_trial",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.designType\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA",
+      "type": "supplied",
+      "value": "participant",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.randomizationUnit\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw",
+      "type": "supplied",
+      "value": "95%",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.confidenceLevel\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5tZXRob2Q",
+      "type": "supplied",
+      "value": "difference_in_means",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.method\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs",
+      "type": "supplied",
+      "value": "Control (Standard Direct Mail)",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.baselineLabel\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw",
+      "type": "supplied",
+      "value": "Control (Standard Direct Mail)",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.variant.control.label\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs",
+      "type": "supplied",
+      "value": "Option A: Mobile SMS & App Prompts",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.variant.mobile_prompts.label\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs",
+      "type": "supplied",
+      "value": "Option B: Community Peer Workshops",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.variant.peer_workshops.label\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA",
+      "type": "supplied",
+      "value": "Screening completion rate",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.metricLabel\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5tZXRyaWNVbml0",
+      "type": "supplied",
+      "value": "rate",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.metricUnit\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5saW1pdGF0aW9ucw",
+      "type": "supplied",
+      "value": "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts. Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume. Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established. Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations. Supplied statistical estimates include declared uncertainty and experimental design metadata. Synthetic teaching data; not actual business results. Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover.",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "Metric definitions, source identity, completeness and comparability are supplied declarations. Verification checks source-binding consistency, not external measurement authenticity."
+      ],
+      "method": {
+        "operation": "source_metadata",
+        "formula": "evaluateAnalyticalCase(snapshot).quantities[\"meta.limitations\"]",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Supplied experimental design and uncertainty estimates; normal/t sampling distribution assumed by source. Rational decisions precede finite IEEE 754 Number output/display rounding; tolerance zero checks deterministic stored outputs, not exact-real equality."
+      }
+    },
+    {
+      "id": "analysis.analytical-source.bWV0YS5ib3VuZGFyeQ",
+      "type": "supplied",
+      "value": "Point estimates, standard errors, and confidence intervals are supplied from experimental design metadata under declared randomization. External validity, unobserved confounding, and spillover remain unadjusted.",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "analytical-source"
+      ],
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "assumptions": [
+        "This is the declared boundary of the descriptive method."
+      ],
+      "method": {
+        "operation": "analytical_boundary",
+        "formula": "Declared supported descriptive-method boundary",
+        "inputs": [
+          "analytical-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "No causal or inferential analysis"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "analytical-finding",
+      "type": "observation",
+      "text": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.",
+      "evidenceIds": [
+        "analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ",
+        "analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA",
+        "analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl",
+        "analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA",
+        "analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw",
+        "analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs",
+        "analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA"
+      ],
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "analytical-source-detail",
+      "type": "observation",
+      "text": "Variants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "evidenceIds": [
+        "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU",
+        "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl",
+        "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ",
+        "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy",
+        "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy",
+        "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU",
+        "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl",
+        "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ",
+        "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy",
+        "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy",
+        "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU",
+        "analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw",
+        "analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs",
+        "analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs",
+        "analysis.analytical-source.bWV0YS5tZXRyaWNVbml0"
+      ],
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "analytical-boundary",
+      "type": "contextual_fact",
+      "text": "{{analysis.analytical-source.bWV0YS5ib3VuZGFyeQ|text}} {{analysis.analytical-source.bWV0YS5saW1pdGF0aW9ucw|text}}",
+      "evidenceIds": [
+        "analysis.analytical-source.bWV0YS5ib3VuZGFyeQ",
+        "analysis.analytical-source.bWV0YS5saW1pdGF0aW9ucw"
+      ],
+      "scope": {
+        "periods": [
+          "2026-03"
+        ],
+        "population": "Eligible adult program participants in regional health literacy initiative",
+        "filters": [
+          "enrolled_active"
+        ],
+        "exclusions": [
+          "staff_evaluators"
+        ],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "analytical-interval",
+      "title": "Point estimates and confidence intervals",
+      "question": "What are the estimated treatment effects and uncertainty intervals?",
+      "takeaway": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "claimIds": [
+        "analytical-finding",
+        "analytical-source-detail"
+      ],
+      "visual": {
+        "source": "evidence",
+        "representation": "analytical",
+        "sourceId": "analytical-source",
+        "context": "SYNTHETIC; Eligible adult program participants in regional health literacy initiative; 2026-03; source definitions supplied",
+        "metricLabel": "Screening completion rate",
+        "unit": "rate",
+        "confidenceLevel": 0.95,
+        "baselineId": "control",
+        "baselineLabel": "Control (Standard Direct Mail)",
+        "rows": [
+          {
+            "entityId": "control",
+            "label": "Control (Standard Direct Mail)",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmVzdGltYXRl",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpTG93ZXI",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpVXBwZXI",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnBWYWx1ZQ",
+            "isBaseline": true
+          },
+          {
+            "entityId": "mobile_prompts",
+            "label": "Option A: Mobile SMS & App Prompts",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU",
+            "isBaseline": false
+          },
+          {
+            "entityId": "peer_workshops",
+            "label": "Option B: Community Peer Workshops",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU",
+            "isBaseline": false
+          }
+        ],
+        "family": "interval"
+      },
+      "durationMs": 10000,
+      "alt": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "narration": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ]
+    },
+    {
+      "id": "analytical-effect",
+      "title": "Treatment effects relative to baseline",
+      "question": "What are the estimated treatment effects and uncertainty intervals?",
+      "takeaway": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "claimIds": [
+        "analytical-finding",
+        "analytical-source-detail"
+      ],
+      "visual": {
+        "source": "evidence",
+        "representation": "analytical",
+        "sourceId": "analytical-source",
+        "context": "SYNTHETIC; Eligible adult program participants in regional health literacy initiative; 2026-03; source definitions supplied",
+        "metricLabel": "Screening completion rate",
+        "unit": "rate",
+        "confidenceLevel": 0.95,
+        "baselineId": "control",
+        "baselineLabel": "Control (Standard Direct Mail)",
+        "rows": [
+          {
+            "entityId": "control",
+            "label": "Control (Standard Direct Mail)",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmVzdGltYXRl",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpTG93ZXI",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLmNpVXBwZXI",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5jb250cm9sLnBWYWx1ZQ",
+            "isBaseline": true
+          },
+          {
+            "entityId": "mobile_prompts",
+            "label": "Option A: Mobile SMS & App Prompts",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU",
+            "isBaseline": false
+          },
+          {
+            "entityId": "peer_workshops",
+            "label": "Option B: Community Peer Workshops",
+            "sampleSizeId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl",
+            "estimateId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ",
+            "ciLowerId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy",
+            "ciUpperId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy",
+            "pValueId": "analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU",
+            "isBaseline": false
+          }
+        ],
+        "family": "effect"
+      },
+      "durationMs": 10000,
+      "alt": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "narration": "{{analysis.analytical-source.bWV0YS5tZXRyaWNMYWJlbA|text}} experiment ({{analysis.analytical-source.bWV0YS5kZXNpZ25UeXBl|text}}, randomization unit: {{analysis.analytical-source.bWV0YS5yYW5kb21pemF0aW9uVW5pdA|text}}): {{analysis.analytical-source.bWV0YS50cmVhdG1lbnRDb3VudA|number}} treatment variants evaluated against baseline {{analysis.analytical-source.bWV0YS5iYXNlbGluZUxhYmVs|text}} at {{analysis.analytical-source.bWV0YS5jb25maWRlbmNlTGV2ZWw|text}} confidence. {{analysis.analytical-source.ZGV0YWlsLnNpZ25pZmljYW50Q291bnQ|number}} treatment variant(s) show a statistically distinguishable effect.\n\nVariants in source order: {{analysis.analytical-source.bWV0YS52YXJpYW50LmNvbnRyb2wubGFiZWw|text}} (baseline): n = {{analysis.analytical-source.dmFyaWFudC5jb250cm9sLnNhbXBsZVNpemU|number}}; reference effect 0. {{analysis.analytical-source.bWV0YS52YXJpYW50Lm1vYmlsZV9wcm9tcHRzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5tb2JpbGVfcHJvbXB0cy5zYW1wbGVTaXpl|number}}. {{analysis.analytical-source.bWV0YS52YXJpYW50LnBlZXJfd29ya3Nob3BzLmxhYmVs|text}}: estimate {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5lc3RpbWF0ZQ|number}} {{analysis.analytical-source.bWV0YS5tZXRyaWNVbml0|text}}; [{{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaUxvd2Vy|number}}, {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5jaVVwcGVy|number}}]; p = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5wVmFsdWU|number}}; n = {{analysis.analytical-source.dmFyaWFudC5wZWVyX3dvcmtzaG9wcy5zYW1wbGVTaXpl|number}}.",
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ]
+    },
+    {
+      "id": "analytical-limits",
+      "title": "Scope and evidence boundaries",
+      "question": "What does this descriptive view leave unresolved?",
+      "takeaway": "{{analysis.analytical-source.bWV0YS5ib3VuZGFyeQ|text}}",
+      "claimIds": [
+        "analytical-boundary"
+      ],
+      "visual": {
+        "source": "evidence",
+        "family": "limitation",
+        "context": "Descriptive source scope and unresolved interpretation",
+        "rows": []
+      },
+      "durationMs": 10000,
+      "alt": "{{analysis.analytical-source.bWV0YS5ib3VuZGFyeQ|text}} {{analysis.analytical-source.bWV0YS5saW1pdGF0aW9ucw|text}}",
+      "narration": "{{analysis.analytical-source.bWV0YS5ib3VuZGFyeQ|text}} {{analysis.analytical-source.bWV0YS5saW1pdGF0aW9ucw|text}}",
+      "caveats": [
+        "Synthetic randomized trial on preventive screening completion; results represent intention-to-treat across enrolled cohorts.",
+        "Cost-effectiveness trade-offs assume current vendor contract terms and steady participant volume.",
+        "Descriptive arithmetic for the supplied records only; source authenticity and declared comparability are not established.",
+        "Canonical-decimal rational decisions are followed by finite IEEE 754 Number output and display rounding; stored means, ratios and quartiles are not guaranteed exact rational representations.",
+        "Supplied statistical estimates include declared uncertainty and experimental design metadata.",
+        "Synthetic teaching data; not actual business results.",
+        "Statistical estimates, standard errors, and confidence intervals are supplied from experimental design metadata. They reflect sampling variability under the declared randomization design, not external validity, unobserved confounding, or spillover."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "analytical-interval",
+      "to": "analytical-effect",
+      "relationship": "cut",
+      "retainedEntities": [
+        "control",
+        "mobile_prompts",
+        "peer_workshops"
+      ],
+      "populationChange": "The same supplied source records remain in scope",
+      "unitChange": "Keep source quantities distinct from their interpretation",
+      "durationMs": 300,
+      "description": "Inspect another descriptive view of the same source",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "analytical-effect",
+      "to": "analytical-limits",
+      "relationship": "summarize",
+      "retainedEntities": [
+        "control",
+        "mobile_prompts",
+        "peer_workshops"
+      ],
+      "populationChange": "The same supplied source records remain in scope",
+      "unitChange": "Keep source quantities distinct from their interpretation",
+      "durationMs": 300,
+      "description": "Read the method and source limitations",
+      "continuousInterpolation": false
+    }
+  ],
+  "modules": [
+    "A09",
+    "CONCEPT09"
+  ],
+  "entityColors": {
+    "control": "#2563eb",
+    "mobile_prompts": "#e87924",
+    "peer_workshops": "#0f766e"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "not_checked",
+    "analytical": "needs_human_review"
+  }
+}

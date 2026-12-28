@@ -1,0 +1,649 @@
+{
+  "schemaVersion": "0.5.0",
+  "id": "starbucks-q4-fy24-story",
+  "version": "2",
+  "title": "Starbucks Q4 FY2024: A higher ticket only partly offset fewer U.S. comparable transactions",
+  "summary": "Modeled U.S. comparable sales index moved from {{root-baseline|number}} index points in Q4 FY2023 to {{root-current|number}} index points in Q4 FY2024.",
+  "synthetic": false,
+  "createdAt": "2026-11-10T00:00:00.000Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "starbucks-q4-fy24-brief",
+    "audience": "Executive Leadership & Commercial Analytics",
+    "question": "What accounts for the change in Modeled U.S. comparable sales index?",
+    "decision": "Decide which components warrant follow-up",
+    "occasion": "Performance review",
+    "scope": {
+      "periods": [
+        "Q4 FY2023",
+        "Q4 FY2024"
+      ],
+      "population": "Starbucks U.S. comparable company-operated stores",
+      "filters": [
+        "U.S. company-operated stores open for at least 13 months",
+        "Temporarily closed stores and stores operating at reduced hours remain eligible"
+      ],
+      "exclusions": [
+        "Licensed stores",
+        "Siren Retail stores",
+        "Stores identified for permanent closure"
+      ],
+      "timezone": "America/Los_Angeles",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+      "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+      "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 7000
+    }
+  },
+  "datasets": [],
+  "sourceSnapshots": [
+    {
+      "id": "starbucks-q4-fy24-snapshot",
+      "kind": "metric_model",
+      "source": {
+        "uri": "supplied://examples/starbucks/input.json",
+        "sha256": "d20e9e305d2a0404c34eb3a3603be0653486d1d05fa0a0e45e4219907187bf0c",
+        "snapshotTime": "2026-11-10T00:00:00.000Z"
+      },
+      "rawText": "{\"schemaVersion\":\"0.1.0\",\"id\":\"starbucks-q4-fy24\",\"kind\":\"metric_model\",\"title\":\"Starbucks Q4 FY2024: A higher ticket only partly offset fewer U.S. comparable transactions\",\"model\":{\"schemaVersion\":\"0.1.0\",\"id\":\"model-sbux-comps\",\"version\":\"1.1.0\",\"title\":\"Modeled Starbucks U.S. comparable sales index\",\"description\":\"Illustrative index based on Starbucks’ rounded year-over-year changes in comparable U.S. transactions and average ticket.\",\"rootMetricId\":\"us_comp_retail_sales\",\"nodes\":[{\"id\":\"us_comp_retail_sales\",\"label\":\"Modeled U.S. comparable sales index\",\"definition\":\"Index with the FY2023 comparison set to 1,000 and the FY2024 value calculated using published, rounded transactions and ticket changes.\",\"unit\":\"index points\",\"dataType\":\"number\",\"aggregation\":\"product\"},{\"id\":\"comp_transactions\",\"label\":\"Comparable transactions index\",\"definition\":\"U.S. comparable transactions scaled to a base of 1,000. A reported 10% decline sets the current index to 900.\",\"unit\":\"index points\",\"dataType\":\"number\",\"aggregation\":\"none\"},{\"id\":\"average_ticket\",\"label\":\"Average ticket multiplier\",\"definition\":\"Average spending per transaction relative to the prior-year ticket. A reported 4% increase sets the multiplier to 1.04.\",\"unit\":\"multiplier\",\"dataType\":\"ratio\",\"aggregation\":\"none\"}],\"relationships\":[{\"id\":\"rel-comp-sales-identity\",\"outputMetricId\":\"us_comp_retail_sales\",\"operator\":\"product\",\"inputMetricIds\":[\"comp_transactions\",\"average_ticket\"],\"relationshipType\":\"arithmetic_identity\",\"assumptions\":[\"Multiply the transactions index by the average ticket multiplier to obtain the modeled comparable sales index.\"],\"orientation\":\"forward\"}],\"author\":\"Antigravity Technical Lead\",\"sourceReferences\":[\"https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/\",\"https://investor.starbucks.com/news/financial-releases/news-details/2023/Starbucks-Reports-Q4-and-Full-Year-Fiscal-2023-Results/\"]},\"bindings\":[{\"metricId\":\"comp_transactions\",\"period\":\"Q4 FY2023\",\"comparisonRole\":\"baseline\",\"value\":1000,\"completeness\":\"complete\"},{\"metricId\":\"average_ticket\",\"period\":\"Q4 FY2023\",\"comparisonRole\":\"baseline\",\"value\":1,\"completeness\":\"complete\"},{\"metricId\":\"us_comp_retail_sales\",\"period\":\"Q4 FY2023\",\"comparisonRole\":\"baseline\",\"value\":1000,\"completeness\":\"complete\"},{\"metricId\":\"comp_transactions\",\"period\":\"Q4 FY2024\",\"comparisonRole\":\"current\",\"value\":900,\"completeness\":\"complete\"},{\"metricId\":\"average_ticket\",\"period\":\"Q4 FY2024\",\"comparisonRole\":\"current\",\"value\":1.04,\"completeness\":\"complete\"},{\"metricId\":\"us_comp_retail_sales\",\"period\":\"Q4 FY2024\",\"comparisonRole\":\"current\",\"value\":936,\"completeness\":\"complete\"}],\"comparison\":{\"baselinePeriod\":\"Q4 FY2023\",\"currentPeriod\":\"Q4 FY2024\",\"objectiveDirection\":\"higher_is_better\"},\"scope\":{\"periods\":[\"Q4 FY2023\",\"Q4 FY2024\"],\"population\":\"Starbucks U.S. comparable company-operated stores\",\"filters\":[\"U.S. company-operated stores open for at least 13 months\",\"Temporarily closed stores and stores operating at reduced hours remain eligible\"],\"exclusions\":[\"Licensed stores\",\"Siren Retail stores\",\"Stores identified for permanent closure\"],\"timezone\":\"America/Los_Angeles\",\"completeness\":\"complete\"},\"source\":\"https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/\",\"synthetic\":false,\"assumptions\":[\"Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.\",\"The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.\",\"Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores.\"]}",
+      "payload": {
+        "schemaVersion": "0.1.0",
+        "id": "starbucks-q4-fy24",
+        "kind": "metric_model",
+        "title": "Starbucks Q4 FY2024: A higher ticket only partly offset fewer U.S. comparable transactions",
+        "model": {
+          "schemaVersion": "0.1.0",
+          "id": "model-sbux-comps",
+          "version": "1.1.0",
+          "title": "Modeled Starbucks U.S. comparable sales index",
+          "description": "Illustrative index based on Starbucks’ rounded year-over-year changes in comparable U.S. transactions and average ticket.",
+          "rootMetricId": "us_comp_retail_sales",
+          "nodes": [
+            {
+              "id": "us_comp_retail_sales",
+              "label": "Modeled U.S. comparable sales index",
+              "definition": "Index with the FY2023 comparison set to 1,000 and the FY2024 value calculated using published, rounded transactions and ticket changes.",
+              "unit": "index points",
+              "dataType": "number",
+              "aggregation": "product"
+            },
+            {
+              "id": "comp_transactions",
+              "label": "Comparable transactions index",
+              "definition": "U.S. comparable transactions scaled to a base of 1,000. A reported 10% decline sets the current index to 900.",
+              "unit": "index points",
+              "dataType": "number",
+              "aggregation": "none"
+            },
+            {
+              "id": "average_ticket",
+              "label": "Average ticket multiplier",
+              "definition": "Average spending per transaction relative to the prior-year ticket. A reported 4% increase sets the multiplier to 1.04.",
+              "unit": "multiplier",
+              "dataType": "ratio",
+              "aggregation": "none"
+            }
+          ],
+          "relationships": [
+            {
+              "id": "rel-comp-sales-identity",
+              "outputMetricId": "us_comp_retail_sales",
+              "operator": "product",
+              "inputMetricIds": [
+                "comp_transactions",
+                "average_ticket"
+              ],
+              "relationshipType": "arithmetic_identity",
+              "assumptions": [
+                "Multiply the transactions index by the average ticket multiplier to obtain the modeled comparable sales index."
+              ],
+              "orientation": "forward"
+            }
+          ],
+          "author": "Antigravity Technical Lead",
+          "sourceReferences": [
+            "https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/",
+            "https://investor.starbucks.com/news/financial-releases/news-details/2023/Starbucks-Reports-Q4-and-Full-Year-Fiscal-2023-Results/"
+          ]
+        },
+        "bindings": [
+          {
+            "metricId": "comp_transactions",
+            "period": "Q4 FY2023",
+            "comparisonRole": "baseline",
+            "value": 1000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "average_ticket",
+            "period": "Q4 FY2023",
+            "comparisonRole": "baseline",
+            "value": 1,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "us_comp_retail_sales",
+            "period": "Q4 FY2023",
+            "comparisonRole": "baseline",
+            "value": 1000,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "comp_transactions",
+            "period": "Q4 FY2024",
+            "comparisonRole": "current",
+            "value": 900,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "average_ticket",
+            "period": "Q4 FY2024",
+            "comparisonRole": "current",
+            "value": 1.04,
+            "completeness": "complete"
+          },
+          {
+            "metricId": "us_comp_retail_sales",
+            "period": "Q4 FY2024",
+            "comparisonRole": "current",
+            "value": 936,
+            "completeness": "complete"
+          }
+        ],
+        "comparison": {
+          "baselinePeriod": "Q4 FY2023",
+          "currentPeriod": "Q4 FY2024",
+          "objectiveDirection": "higher_is_better"
+        },
+        "scope": {
+          "periods": [
+            "Q4 FY2023",
+            "Q4 FY2024"
+          ],
+          "population": "Starbucks U.S. comparable company-operated stores",
+          "filters": [
+            "U.S. company-operated stores open for at least 13 months",
+            "Temporarily closed stores and stores operating at reduced hours remain eligible"
+          ],
+          "exclusions": [
+            "Licensed stores",
+            "Siren Retail stores",
+            "Stores identified for permanent closure"
+          ],
+          "timezone": "America/Los_Angeles",
+          "completeness": "complete"
+        },
+        "source": "https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/",
+        "synthetic": false,
+        "assumptions": [
+          "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+          "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+          "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+        ]
+      }
+    }
+  ],
+  "derivation": {
+    "kind": "metric_tree",
+    "sourceId": "starbucks-q4-fy24-snapshot",
+    "transformVersion": "0.1.0",
+    "status": "checked",
+    "checks": [
+      {
+        "code": "dag_validation",
+        "message": "Metric computational graph is acyclic"
+      },
+      {
+        "code": "formula_reconciliation",
+        "message": "Modeled index values reconcile against the transaction and ticket inputs"
+      },
+      {
+        "code": "shapley_attribution",
+        "message": "Signed contributions sum to root delta within tolerance"
+      }
+    ],
+    "limitations": [
+      "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+      "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores.",
+      "Accounting identities are not causal models.",
+      "Factor changes do not imply intervention efficacy without experimental design."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "root-baseline",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "index points",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "starbucks-q4-fy24-snapshot"
+      ],
+      "caveats": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ],
+      "method": {
+        "operation": "normalization",
+        "formula": "Illustrative comparison base set to 1,000",
+        "inputs": [
+          "starbucks-q4-fy24-snapshot"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "index_normalization"
+      },
+      "assumptions": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    },
+    {
+      "id": "root-current",
+      "type": "derived",
+      "value": 936,
+      "unit": "index points",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "starbucks-q4-fy24-snapshot"
+      ],
+      "caveats": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ],
+      "method": {
+        "operation": "product",
+        "formula": "1,000 × 0.90 × 1.04",
+        "inputs": [
+          "starbucks-q4-fy24-snapshot"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "rounded_rate_index"
+      },
+      "assumptions": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    },
+    {
+      "id": "root-delta",
+      "type": "derived",
+      "value": -64,
+      "unit": "index points",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "starbucks-q4-fy24-snapshot"
+      ],
+      "caveats": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ],
+      "method": {
+        "operation": "difference",
+        "formula": "root_current - root_baseline",
+        "inputs": [
+          "root-current",
+          "root-baseline"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "signed_change"
+      },
+      "assumptions": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    },
+    {
+      "id": "contrib-comp_transactions",
+      "type": "derived",
+      "value": -102,
+      "unit": "index points",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "starbucks-q4-fy24-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(comp_transactions)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    },
+    {
+      "id": "contrib-average_ticket",
+      "type": "derived",
+      "value": 38,
+      "unit": "index points",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "starbucks-q4-fy24-snapshot"
+      ],
+      "caveats": [
+        "Shapley value arithmetic allocation; does not establish causality"
+      ],
+      "method": {
+        "operation": "shapley_decomposition",
+        "formula": "shapley_factor_attribution(average_ticket)",
+        "inputs": [
+          "root-delta"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "exact_permutation_average"
+      },
+      "assumptions": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-root-movement",
+      "type": "observation",
+      "text": "Modeled U.S. comparable sales index moved from {{root-baseline|number}} index points in Q4 FY2023 to {{root-current|number}} index points in Q4 FY2024.",
+      "evidenceIds": [
+        "root-baseline",
+        "root-current",
+        "root-delta"
+      ],
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim-driver-attribution",
+      "type": "arithmetic_contribution",
+      "text": "Comparable transactions index made the largest contribution by magnitude ({{contrib-comp_transactions|number}} index points).",
+      "evidenceIds": [
+        "contrib-comp_transactions",
+        "contrib-average_ticket"
+      ],
+      "scope": {
+        "periods": [
+          "Q4 FY2023",
+          "Q4 FY2024"
+        ],
+        "population": "Starbucks U.S. comparable company-operated stores",
+        "filters": [
+          "U.S. company-operated stores open for at least 13 months",
+          "Temporarily closed stores and stores operating at reduced hours remain eligible"
+        ],
+        "exclusions": [
+          "Licensed stores",
+          "Siren Retail stores",
+          "Stores identified for permanent closure"
+        ],
+        "timezone": "America/Los_Angeles",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "Arithmetic identity does not estimate causal effects."
+      ],
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-metric-tree",
+      "title": "Modeled U.S. comparable sales index across reporting periods",
+      "question": "Which components accounted for the change?",
+      "takeaway": "Comparable transactions index made the largest contribution by magnitude ({{contrib-comp_transactions|number}} index points).",
+      "claimIds": [
+        "claim-root-movement",
+        "claim-driver-attribution"
+      ],
+      "visual": {
+        "source": "evidence",
+        "representation": "diagram",
+        "family": "driver_tree",
+        "context": "Modeled U.S. comparable sales index · reporting periods compared",
+        "rootNodeId": "us_comp_retail_sales",
+        "nodes": [
+          {
+            "id": "us_comp_retail_sales",
+            "label": "Modeled U.S. comparable sales index",
+            "operator": "multiply",
+            "unit": "index points",
+            "baselineValue": 1000,
+            "currentValue": 936,
+            "deltaValue": -64,
+            "isHighlighted": true
+          },
+          {
+            "id": "comp_transactions",
+            "label": "Comparable transactions index",
+            "parentId": "us_comp_retail_sales",
+            "operator": "none",
+            "unit": "index points",
+            "baselineValue": 1000,
+            "currentValue": 900,
+            "deltaValue": -100,
+            "contributionValue": -102,
+            "contributionDirection": "unfavorable",
+            "isHighlighted": true
+          },
+          {
+            "id": "average_ticket",
+            "label": "Average ticket multiplier",
+            "parentId": "us_comp_retail_sales",
+            "operator": "none",
+            "unit": "multiplier",
+            "baselineValue": 1,
+            "currentValue": 1.04,
+            "deltaValue": 0.04,
+            "contributionValue": 38,
+            "contributionDirection": "favorable",
+            "isHighlighted": true
+          }
+        ],
+        "metricModelId": "model-sbux-comps",
+        "selectedPath": [
+          "us_comp_retail_sales",
+          "comp_transactions",
+          "average_ticket"
+        ]
+      },
+      "durationMs": 4000,
+      "alt": "Modeled U.S. comparable sales index and its components, with prior and current values and contributions where available",
+      "narration": "Modeled U.S. comparable sales index moved from {{root-baseline|number}} index points in Q4 FY2023 to {{root-current|number}} index points in Q4 FY2024. Comparable transactions index made the largest contribution by magnitude ({{contrib-comp_transactions|number}} index points).",
+      "caveats": [
+        "Starbucks reported U.S. comparable sales down 6% year over year, comparable transactions down 10%, and average ticket up 4% for Q4 FY2024.",
+        "The baseline of 1,000 is an illustrative scale. Applying the rounded transaction and ticket changes gives a modeled decline of 6.4%, distinct from the reported comparable sales figure.",
+        "Companywide net revenue declined 3.2% to $9,074.0 million from $9,373.6 million. Companywide GAAP operating margin fell to 14.4% from 18.2%. These cover a broader population than U.S. comparable stores."
+      ]
+    },
+    {
+      "id": "scene-limitations",
+      "title": "What the figures can tell us",
+      "question": "What does this arithmetic decomposition leave unexplained?",
+      "takeaway": "What behavioral or operational driver caused the decline in Comparable transactions index? Arithmetic attribution shows impact, not behavioral cause.",
+      "claimIds": [
+        "claim-driver-attribution"
+      ],
+      "visual": {
+        "source": "evidence",
+        "family": "limitation",
+        "context": "Methodological boundaries and unresolved investigation questions",
+        "rows": []
+      },
+      "durationMs": 3000,
+      "alt": "Table of model limitations and open investigation questions",
+      "narration": "Arithmetic attribution establishes mathematical accounting identities. Behavioral reasons for factor changes require empirical experimental or observational evidence.",
+      "caveats": [
+        "Do not treat arithmetic allocations as intervention estimates."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scene-metric-tree",
+      "to": "scene-limitations",
+      "relationship": "summarize",
+      "retainedEntities": [
+        "us_comp_retail_sales"
+      ],
+      "populationChange": "The same period cohort remains in view",
+      "unitChange": "Inspect attribution methodology and causality boundary",
+      "durationMs": 300,
+      "description": "Examine model limitations and open questions",
+      "continuousInterpolation": false
+    }
+  ],
+  "narrative": {
+    "mainPath": [
+      "scene-metric-tree",
+      "scene-limitations"
+    ],
+    "branches": []
+  },
+  "modules": [
+    "A16"
+  ],
+  "entityColors": {
+    "us_comp_retail_sales": "#1e3a8a"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "not_checked",
+    "analytical": "needs_human_review"
+  }
+}

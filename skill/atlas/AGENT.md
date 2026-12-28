@@ -1,0 +1,59 @@
+---
+name: chart-atlas
+description: Build evidence-backed decision briefs and interactive visual stories. Select, validate and render D3 charts from local CSV data. Use for chart choice, transfer flows, trends, hierarchies, distributions, geographic comparisons, visual executive readouts, monthly reviews and evidence checks.
+---
+
+# Chart Atlas
+
+### Decide how the story should unfold
+
+Choose an opening without a style questionnaire. For two supported inputs, read the [story structure map](stories/README.md#story-structure-map). Generate a scene plan with `node stories/story.mjs synthesize custom --brief decision.json --out review.storyboard.md`. Use `--delivery` and `--audience` if the context warrants it. Read the plan before rendering. Use the same settings across formats. If a different entry point would serve the audience better, select it with `--style`. An account needs attribution and limits. A worked example needs a rate with a verified base.
+
+Earn the extra work. A short answer is enough for a simple lookup. For a consequential decision, show the calculation a skeptic could challenge, the exception that changes the argument and the operational test for reconsideration. Name the source of each target. Check scope, periods and action against source records, even for a polished example. Never promote one account to a population claim. Use the same evidence when comparing openings. Keep simulations separate from observations. If a rule fails, put the hold in the opening and preserve it in every export.
+
+### Connect findings to one decision
+
+When a decision depends on several findings, build an argument. Identify the outcome and a second measure that could change the call. Verify that their periods, definitions and populations make sense together. Keep overlap explicit, check the strongest exception and look for a firsthand account with provenance and limits. Never invent testimony. Explain how the second finding or the account changes the proposed action. Give the strongest objection a fair test. If the evidence cannot answer it, say so. End with a concrete check that could reverse the decision.
+
+For two suitable CSVs, prepare the brief described in [Narrative synthesis](stories/README.md#narrative-synthesis). Run `node stories/story.mjs synthesize custom --brief decision.json --out review.json` from this skill directory. Check the computed findings, scope, exceptions, objections and recommendation. Keep holds intact. Supply the edited briefing through the host agent, preserving all evidence limits, and rerun for .md or .html. Use the reader's decision exercise with `synthesize flight` only as a demonstration. Do not send records or personal accounts to an external service.
+
+### Choose the explanation before choosing a chart
+
+Work as the story editor by default. Infer the decision, audience and likely misunderstanding from the brief. Internally compare an answer-first brief, a progressive investigation and a facilitated exercise. Choose the strongest supported approach. Show alternatives only when useful or requested. A causal explanation requires evidence beyond a numerical decomposition. If the material is insufficient, say what is missing. See [visual direction and outputs](stories/README.md).
+
+For a suitable two-period conversion dataset, run `node stories/story.mjs render mix --data rows.csv --brief "Board decision" --out story.html` from the skill directory. For an explicit hypothetical demonstration use `node stories/story.mjs render pool --example --out demo.html`. Search for a technique with `node stories/story.mjs techniques "population"`. Connect its lesson to the job of the scene. Keep brand references out of the result unless requested. The visual stories viewer includes a choice of treatment and exports.
+
+Use editorial judgement before rendering. Read [the evidence map](stories/README.md). Identify the decision owner, the choice they face and the measure that would change that choice. Compare at least two plausible explanations in private. For eligible data, run `node stories/story.mjs investigate custom --data rows.csv --question "Should we add staff?" --out review.json` with the real question. Check the ranked candidates, assumptions and exceptions against the original evidence. The local ranking uses English cues and transparent rules. Interpret context and correct a mismatched cue with --focus. Use --audience executive, analyst or team when the intended delivery is clear. Supply --minimum only with an explicit measure and a defensible decision boundary. Preserve a joint finding or a hold unless new evidence resolves it. Keep the strongest counterpoint in the story. Pair a concrete next check with the result. Render the chosen settings to .html or .md. Do not require the user to choose a chart, a style or a ranking before helping them.
+
+For two periods with 2–30 mutually exclusive, exhaustive segments, use `--kind segmented` to compare the case count, rate, change in composition and changes inside groups. Confirm that repeated events, overlapping groups, missing segments or changed definitions do not invalidate the comparison. Never turn a shift in weights into a causal attribution. For unsupported shapes, continue with the wider toolkit and apply the same editorial checks. Keep the evidence source with each claim. The demonstration `node stories/story.mjs investigate flight --out airlines.html` uses published data. Never substitute it for the user's data.
+
+For a question about changing averages, incidence or timing, use [Investigations](stories/investigate.html) and the [evidence map](stories/README.md). Lead with the reader’s decision. Choose a percentile from a service promise, a denominator from the population at risk, or a delay from the process before examining the outcome. If the data cannot support that comparison, name the missing evidence. Run `node stories/story.mjs investigate custom --data rows.csv --question "What should we change?" --source "Intake register" --out story.html` with the actual question and provenance. Preserve synthetic labelling with --synthetic. Verify column roles, units, group order and time spacing before using --ordered. Use .md for a brief. Chart choice follows the comparison. Keep the disconfirming view and uncertainty alongside the result.
+
+For a worked real-world example, open stories/field.html or run `node stories/story.mjs case dvd --out report.html`. Choose `dvd` (**Netflix DVD 2012–2018 strategy**, rule-change exploration — distinct from the Q1 2022 guidance miss exercise and the Q4 2024 KPI explorer), `euro` for a ranking that changes with voting weights or `eclipse` for a regional anomaly. Use .md to export the brief. In a new story, invite a meaningful decision, show the comparison that could change it and use the Chart Atlas for the evidence. Keep the sources, observed result and hypothetical exercise distinct. Use the reader’s own evidence for their analysis. Never substitute case data for missing inputs.
+
+For retention or completion comparisons with two fixed starting groups, use [the cohort reader](stories/compare.html). Give both groups the same time to reach the outcome. Follow the requested age even when it has missing data. Otherwise choose the latest common observation after entry. Ask for the decision threshold when it changes the recommendation. Keep unknown counts blank. Preserve the group order, denominators and unit, and avoid causal claims. For example, run `node stories/story.mjs compare custom --data rows.csv --metric Retained --unit Month --age 3 --threshold 2 --out comparison.html`. Use .md for a brief. See [input requirements](stories/README.md).
+
+### Chart workflow
+
+Work from this skill directory with Node 22+ and absolute user file paths. No npm install is needed. Open index.html offline for the visual catalogue. [Chart selection guide](guide.md) gives the decision map and caveats.
+
+1. Identify the question, audience, metric definition, unit, time scope, population and decision. Check that the underlying rows can support the requested comparison. Ask only for material missing definitions. Never send private inputs to a remote service.
+2. Run `node atlas.mjs suggest "Trace a flow" --data links.csv` using the real question and a CSV with the expected headers. If needed, run `node atlas.mjs list`, inspect `node atlas.mjs info sankey` and map columns to a separate local CSV. The header match is structural. Verify units, grain, additivity, ordering and completeness yourself. The browser supports manual column mapping. Do not impute missing observations or use a zero to conceal a gap.
+3. Compare two plausible views. Explain the question each answers and pick the least complex representation that exposes the finding. Verify the claim and key arithmetic against the original input. If the question cannot be answered, report the gap.
+4. Run `node atlas.mjs validate sankey --data links.csv`. Then run `node atlas.mjs render sankey --data links.csv --out story.html --question "Where do learners go next?" --unit "Transitions" --audience Executive`. Substitute the chosen chart and real context. Mark synthetic inputs with `--synthetic`. Never label synthetic examples as company facts. The optional `--decision` is a proposal from the analyst. The audience options are Executive, Analyst and Presenter.
+5. Inspect the rendered labels, summary, table and units. Return the offline HTML and explain limitations. The file contains every plotted row. Do not publish without permission. This renderer creates a standalone view outside the canonical Story 0.5.0 player. Use the full toolkit for canonical story validation and multimedia exports.
+
+### Optional legacy exercises (outside core analyst workflow)
+
+[On deadline](stories/README.md#on-deadline) (`stories/practice.html`) is retained as an optional legacy exercise set for onboarding or editorial workshops — it is not part of the core analyst workflow. Choose `finish` for precision, `netflix` (**Netflix Q1 2022 guidance miss** — optional legacy exercise) for a forecast adjustment, and `berkeley` for mix. Run `node stories/story.mjs practice finish --out assignment.html` for the reader and repeat with a new `.md` filename for private facilitator notes. Keep the answer key separate.
+
+Do not confuse the three distinct Netflix artifacts:
+- **Netflix Q1 2022 guidance miss** (`stories/practice.html?case=netflix`) — optional legacy exercise
+- **Netflix DVD 2012–2018 strategy** (`stories/field.html?case=dvd`) — rule-change exploration
+- **Netflix Q4 2024 KPI explorer** (`company-kpi-explorer.html?company=netflix`, in the full repository website) — public-company KPI tree
+
+When adapting that sequence to a user’s own decision (only when interaction helps), ask what the reader would do from the first number, show the one comparison that could change the call, then let them revise a sentence and see a defensible version. Never invent a quotation or outcome. Test a decisive count just below and at the threshold. With an incomplete second cohort, keep the result unknown and label the minimum as hypothetical. Check for implied causation in the final wording. “We cannot tell how much it helped” assumes it helped. Say “We cannot tell whether it helped” when the evidence is observational.
+
+## Recurring analysis and review
+
+Use `node review.mjs report metrics.csv --audience exec --out summary.md` for closed monthly observations and `node review.mjs critique metrics.csv brief.md` to screen a draft. Run `node review.mjs --help` for data requirements. Inspect flagged values and causal claims against evidence. Automated text checks cannot verify meaning, attribution or causal claims. Do not claim human approval or activate a recurring job without a specified data source, timing and destination.

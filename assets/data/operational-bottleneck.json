@@ -1,0 +1,1644 @@
+{
+  "schemaVersion": "0.5.0",
+  "narrative": {
+    "mainPath": [
+      "conceptual-model",
+      "conceptual-limits"
+    ],
+    "branches": []
+  },
+  "id": "showcase-operational-bottleneck-story",
+  "version": "1",
+  "title": "Conditional capacity model",
+  "summary": "Synthetic {{concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24|text}} model: the serial capacity ceiling is {{concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}; demand is {{concept.conceptual-source.ZGVtYW5k|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}, giving a demand-limited ceiling of {{concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}. Limiting stages: {{concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA|text}}. {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+  "synthetic": true,
+  "createdAt": "2026-11-01T00:00:00Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "conceptual-brief",
+    "audience": "A reader exploring a conditional model",
+    "question": "What ceiling follows from these resource and demand assumptions?",
+    "decision": "Understand the conditional mechanism and validate assumptions before applying it",
+    "occasion": "Synthetic capacity explanation",
+    "scope": {
+      "periods": [
+        "2026-04"
+      ],
+      "population": "Synthetic warehouse fulfillment operational flow",
+      "filters": [],
+      "exclusions": [],
+      "timezone": "UTC",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+      "Human analytical review is required before committing capital expenditure to line expansion.",
+      "Synthetic conditional model, not observed business data. Human analytical review is required.",
+      "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+      "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+      "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 20000
+    }
+  },
+  "datasets": [],
+  "sourceSnapshots": [
+    {
+      "id": "conceptual-source",
+      "kind": "conceptual_model",
+      "source": {
+        "uri": "supplied://examples/showcases/operational-bottleneck/input.json",
+        "sha256": "caf2d1f2225a99c73fd02afac88077fde685d3bb84e3bc2dd02258706654ad91",
+        "snapshotTime": "2026-11-01T00:00:00Z"
+      },
+      "rawText": "{\n  \"schemaVersion\": \"0.1.0\",\n  \"modelVersion\": \"1\",\n  \"synthetic\": true,\n  \"interpretation\": \"conceptual\",\n  \"scope\": {\n    \"periods\": [\"2026-04\"],\n    \"population\": \"Synthetic warehouse fulfillment operational flow\",\n    \"filters\": [],\n    \"exclusions\": [],\n    \"timezone\": \"UTC\",\n    \"completeness\": \"complete\"\n  },\n  \"source\": \"synthetic://fulfillment-network-model\",\n  \"assumptions\": [\n    \"All stages share the standard order-per-hour unit and steady-state basis.\",\n    \"Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.\",\n    \"Parallel resources within a stage sum additively under uniform routing.\"\n  ],\n  \"limitations\": [\n    \"The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.\",\n    \"Human analytical review is required before committing capital expenditure to line expansion.\"\n  ],\n  \"id\": \"showcase-operational-bottleneck\",\n  \"kind\": \"capacity\",\n  \"capacityUnit\": \"orders/hour\",\n  \"demand\": 1800,\n  \"stages\": [\n    {\n      \"id\": \"intake\",\n      \"label\": \"Order Intake\",\n      \"resources\": [\n        { \"id\": \"intake_cluster\", \"label\": \"API Intake Queue\", \"capacity\": 2500 }\n      ]\n    },\n    {\n      \"id\": \"picking\",\n      \"label\": \"Automated Picking\",\n      \"resources\": [\n        { \"id\": \"pick_zone_a\", \"label\": \"Robotic Pick Zone A\", \"capacity\": 1000 },\n        { \"id\": \"pick_zone_b\", \"label\": \"Robotic Pick Zone B\", \"capacity\": 1000 }\n      ]\n    },\n    {\n      \"id\": \"packing\",\n      \"label\": \"Manual Packing & QC\",\n      \"resources\": [\n        { \"id\": \"pack_line_1\", \"label\": \"Packing Station 1\", \"capacity\": 600 },\n        { \"id\": \"pack_line_2\", \"label\": \"Packing Station 2\", \"capacity\": 600 }\n      ]\n    },\n    {\n      \"id\": \"dispatch\",\n      \"label\": \"Cross-Dock Dispatch\",\n      \"resources\": [\n        { \"id\": \"dispatch_staging\", \"label\": \"Outbound Carrier Docks\", \"capacity\": 2200 }\n      ]\n    }\n  ]\n}\n",
+      "payload": {
+        "schemaVersion": "0.1.0",
+        "modelVersion": "1",
+        "synthetic": true,
+        "interpretation": "conceptual",
+        "scope": {
+          "periods": [
+            "2026-04"
+          ],
+          "population": "Synthetic warehouse fulfillment operational flow",
+          "filters": [],
+          "exclusions": [],
+          "timezone": "UTC",
+          "completeness": "complete"
+        },
+        "source": "synthetic://fulfillment-network-model",
+        "assumptions": [
+          "All stages share the standard order-per-hour unit and steady-state basis.",
+          "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+          "Parallel resources within a stage sum additively under uniform routing."
+        ],
+        "limitations": [
+          "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+          "Human analytical review is required before committing capital expenditure to line expansion."
+        ],
+        "id": "showcase-operational-bottleneck",
+        "kind": "capacity",
+        "capacityUnit": "orders/hour",
+        "demand": 1800,
+        "stages": [
+          {
+            "id": "intake",
+            "label": "Order Intake",
+            "resources": [
+              {
+                "id": "intake_cluster",
+                "label": "API Intake Queue",
+                "capacity": 2500
+              }
+            ]
+          },
+          {
+            "id": "picking",
+            "label": "Automated Picking",
+            "resources": [
+              {
+                "id": "pick_zone_a",
+                "label": "Robotic Pick Zone A",
+                "capacity": 1000
+              },
+              {
+                "id": "pick_zone_b",
+                "label": "Robotic Pick Zone B",
+                "capacity": 1000
+              }
+            ]
+          },
+          {
+            "id": "packing",
+            "label": "Manual Packing & QC",
+            "resources": [
+              {
+                "id": "pack_line_1",
+                "label": "Packing Station 1",
+                "capacity": 600
+              },
+              {
+                "id": "pack_line_2",
+                "label": "Packing Station 2",
+                "capacity": 600
+              }
+            ]
+          },
+          {
+            "id": "dispatch",
+            "label": "Cross-Dock Dispatch",
+            "resources": [
+              {
+                "id": "dispatch_staging",
+                "label": "Outbound Carrier Docks",
+                "capacity": 2200
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "derivation": {
+    "kind": "conceptual",
+    "sourceId": "conceptual-source",
+    "transformVersion": "0.1.0",
+    "interpretation": "conceptual",
+    "status": "checked",
+    "checks": [],
+    "limitations": [
+      "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+      "Human analytical review is required before committing capital expenditure to line expansion.",
+      "Synthetic conditional model, not observed business data. Human analytical review is required.",
+      "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+      "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+      "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UuaW50YWtlX2NsdXN0ZXIuY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 2500,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.intake_cluster.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UuaW50YWtlLmNhcGFjaXR5",
+      "type": "conceptual",
+      "value": 2500,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"stage.intake.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2EuY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 1000,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.pick_zone_a.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2IuY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 1000,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.pick_zone_b.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UucGlja2luZy5jYXBhY2l0eQ",
+      "type": "conceptual",
+      "value": 2000,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"stage.picking.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzEuY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 600,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.pack_line_1.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzIuY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 600,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.pack_line_2.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UucGFja2luZy5jYXBhY2l0eQ",
+      "type": "conceptual",
+      "value": 1200,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"stage.packing.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UuZGlzcGF0Y2hfc3RhZ2luZy5jYXBhY2l0eQ",
+      "type": "conceptual",
+      "value": 2200,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"resource.dispatch_staging.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UuZGlzcGF0Y2guY2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 2200,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"stage.dispatch.capacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.ZGVtYW5k",
+      "type": "conceptual",
+      "value": 1800,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"demand\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk",
+      "type": "conceptual",
+      "value": 1200,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"systemCapacity\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc",
+      "type": "conceptual",
+      "value": 1200,
+      "unit": "orders/hour",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"demandLimitedCeiling\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bGltaXRpbmdTdGFnZXM",
+      "type": "conceptual",
+      "value": "packing",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_equation",
+        "formula": "evaluateConceptualCase(snapshot).values[\"limitingStages\"]",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bW9kZWwudW5pdA",
+      "type": "conceptual",
+      "value": "orders/hour",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata model.unit",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24",
+      "type": "conceptual",
+      "value": "conceptual",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata model.interpretation",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM",
+      "type": "conceptual",
+      "value": "All stages share the standard order-per-hour unit and steady-state basis. Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling. Parallel resources within a stage sum additively under uniform routing.",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata model.assumptions",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bW9kZWwubGltaXRhdGlvbnM",
+      "type": "conceptual",
+      "value": "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes. Human analytical review is required before committing capital expenditure to line expansion. Synthetic conditional model, not observed business data. Human analytical review is required. Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions. No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied. Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit.",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata model.limitations",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.bW9kZWwuYm91bmRhcnk",
+      "type": "conceptual",
+      "value": "A conditional steady-state ceiling, not observed throughput or an estimated intervention effect. Resource layout has no physical meaning.",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata model.boundary",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UuaW50YWtlLmxhYmVs",
+      "type": "conceptual",
+      "value": "Order Intake",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata stage.intake.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UuaW50YWtlX2NsdXN0ZXIubGFiZWw",
+      "type": "conceptual",
+      "value": "API Intake Queue",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.intake_cluster.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UucGlja2luZy5sYWJlbA",
+      "type": "conceptual",
+      "value": "Automated Picking",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata stage.picking.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2EubGFiZWw",
+      "type": "conceptual",
+      "value": "Robotic Pick Zone A",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.pick_zone_a.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2IubGFiZWw",
+      "type": "conceptual",
+      "value": "Robotic Pick Zone B",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.pick_zone_b.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA",
+      "type": "conceptual",
+      "value": "Manual Packing & QC",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata stage.packing.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzEubGFiZWw",
+      "type": "conceptual",
+      "value": "Packing Station 1",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.pack_line_1.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzIubGFiZWw",
+      "type": "conceptual",
+      "value": "Packing Station 2",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.pack_line_2.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.c3RhZ2UuZGlzcGF0Y2gubGFiZWw",
+      "type": "conceptual",
+      "value": "Cross-Dock Dispatch",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata stage.dispatch.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    },
+    {
+      "id": "concept.conceptual-source.cmVzb3VyY2UuZGlzcGF0Y2hfc3RhZ2luZy5sYWJlbA",
+      "type": "conceptual",
+      "value": "Outbound Carrier Docks",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "conceptual-source"
+      ],
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "method": {
+        "operation": "conceptual_metadata",
+        "formula": "Supplied model metadata resource.dispatch_staging.label",
+        "inputs": [
+          "conceptual-source"
+        ],
+        "transformVersion": "0.1.0",
+        "tolerance": 0,
+        "convention": "Exact canonical decimal equations under common supplied units; illustrative conditional model, no observed data or causal estimate"
+      },
+      "assumptions": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "conceptual-finding",
+      "type": "scenario",
+      "text": "Synthetic {{concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24|text}} model: the serial capacity ceiling is {{concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}; demand is {{concept.conceptual-source.ZGVtYW5k|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}, giving a demand-limited ceiling of {{concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}. Limiting stages: {{concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA|text}}. {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "evidenceIds": [
+        "concept.conceptual-source.ZGVtYW5k",
+        "concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk",
+        "concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc",
+        "concept.conceptual-source.bW9kZWwudW5pdA",
+        "concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24",
+        "concept.conceptual-source.bW9kZWwuYm91bmRhcnk",
+        "concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA"
+      ],
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "id": "conceptual-boundary",
+      "type": "contextual_fact",
+      "text": "Assumptions: {{concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM|text}} {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "evidenceIds": [
+        "concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM",
+        "concept.conceptual-source.bW9kZWwuYm91bmRhcnk"
+      ],
+      "scope": {
+        "periods": [
+          "2026-04"
+        ],
+        "population": "Synthetic warehouse fulfillment operational flow",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "conceptual-model",
+      "title": "Parallel resources and serial stages",
+      "question": "What ceiling follows from these resource and demand assumptions?",
+      "takeaway": "Synthetic {{concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24|text}} model: the serial capacity ceiling is {{concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}; demand is {{concept.conceptual-source.ZGVtYW5k|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}, giving a demand-limited ceiling of {{concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}. Limiting stages: {{concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA|text}}. {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "claimIds": [
+        "conceptual-finding",
+        "conceptual-boundary"
+      ],
+      "visual": {
+        "source": "evidence",
+        "representation": "conceptual_model",
+        "family": "capacity",
+        "sourceId": "conceptual-source",
+        "context": "SYNTHETIC CONCEPTUAL MODEL; Synthetic warehouse fulfillment operational flow; 2026-04; orders/hour",
+        "model": {
+          "stages": [
+            {
+              "entityId": "intake",
+              "label": "Order Intake",
+              "totalCapacityId": "concept.conceptual-source.c3RhZ2UuaW50YWtlLmNhcGFjaXR5",
+              "resources": [
+                {
+                  "entityId": "intake_cluster",
+                  "label": "API Intake Queue",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UuaW50YWtlX2NsdXN0ZXIuY2FwYWNpdHk"
+                }
+              ]
+            },
+            {
+              "entityId": "picking",
+              "label": "Automated Picking",
+              "totalCapacityId": "concept.conceptual-source.c3RhZ2UucGlja2luZy5jYXBhY2l0eQ",
+              "resources": [
+                {
+                  "entityId": "pick_zone_a",
+                  "label": "Robotic Pick Zone A",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2EuY2FwYWNpdHk"
+                },
+                {
+                  "entityId": "pick_zone_b",
+                  "label": "Robotic Pick Zone B",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UucGlja196b25lX2IuY2FwYWNpdHk"
+                }
+              ]
+            },
+            {
+              "entityId": "packing",
+              "label": "Manual Packing & QC",
+              "totalCapacityId": "concept.conceptual-source.c3RhZ2UucGFja2luZy5jYXBhY2l0eQ",
+              "resources": [
+                {
+                  "entityId": "pack_line_1",
+                  "label": "Packing Station 1",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzEuY2FwYWNpdHk"
+                },
+                {
+                  "entityId": "pack_line_2",
+                  "label": "Packing Station 2",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UucGFja19saW5lXzIuY2FwYWNpdHk"
+                }
+              ]
+            },
+            {
+              "entityId": "dispatch",
+              "label": "Cross-Dock Dispatch",
+              "totalCapacityId": "concept.conceptual-source.c3RhZ2UuZGlzcGF0Y2guY2FwYWNpdHk",
+              "resources": [
+                {
+                  "entityId": "dispatch_staging",
+                  "label": "Outbound Carrier Docks",
+                  "capacityId": "concept.conceptual-source.cmVzb3VyY2UuZGlzcGF0Y2hfc3RhZ2luZy5jYXBhY2l0eQ"
+                }
+              ]
+            }
+          ],
+          "demandId": "concept.conceptual-source.ZGVtYW5k",
+          "systemCapacityId": "concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk",
+          "demandLimitedCeilingId": "concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc",
+          "limitingStageIds": [
+            "packing"
+          ]
+        }
+      },
+      "durationMs": 10000,
+      "narration": "Synthetic {{concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24|text}} model: the serial capacity ceiling is {{concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}; demand is {{concept.conceptual-source.ZGVtYW5k|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}, giving a demand-limited ceiling of {{concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}. Limiting stages: {{concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA|text}}. {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "alt": "Synthetic {{concept.conceptual-source.bW9kZWwuaW50ZXJwcmV0YXRpb24|text}} model: the serial capacity ceiling is {{concept.conceptual-source.c3lzdGVtQ2FwYWNpdHk|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}; demand is {{concept.conceptual-source.ZGVtYW5k|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}, giving a demand-limited ceiling of {{concept.conceptual-source.ZGVtYW5kTGltaXRlZENlaWxpbmc|number}} {{concept.conceptual-source.bW9kZWwudW5pdA|text}}. Limiting stages: {{concept.conceptual-source.c3RhZ2UucGFja2luZy5sYWJlbA|text}}. {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "caveats": [
+        "All stages share the standard order-per-hour unit and steady-state basis.",
+        "Serial stages are dependent; total network throughput is bounded by the minimum stage ceiling.",
+        "Parallel resources within a stage sum additively under uniform routing.",
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ]
+    },
+    {
+      "id": "conceptual-limits",
+      "title": "Assumptions and boundaries",
+      "question": "What does this model leave out?",
+      "takeaway": "Assumptions: {{concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM|text}} {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "claimIds": [
+        "conceptual-boundary"
+      ],
+      "visual": {
+        "source": "evidence",
+        "family": "limitation",
+        "context": "Synthetic model assumptions and evidence boundaries",
+        "rows": []
+      },
+      "durationMs": 10000,
+      "narration": "Assumptions: {{concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM|text}} {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "alt": "Assumptions: {{concept.conceptual-source.bW9kZWwuYXNzdW1wdGlvbnM|text}} {{concept.conceptual-source.bW9kZWwuYm91bmRhcnk|text}}",
+      "caveats": [
+        "The model represents steady-state throughput ceilings, not dynamic stochastic queue lengths or transient surge spikes.",
+        "Human analytical review is required before committing capital expenditure to line expansion.",
+        "Synthetic conditional model, not observed business data. Human analytical review is required.",
+        "Exact bounded decimal equations are conditional on supplied common units, completeness and model assumptions.",
+        "No causal effect estimate, measured throughput, individual trajectory, queue, stochastic or physics simulation is supplied.",
+        "Parallel resources add within each stage; serial stage capacity is the minimum. Demand-limited ceiling is the minimum of demand and serial capacity, not a throughput prediction. Tied limiting stages all remain explicit."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "conceptual-model",
+      "to": "conceptual-limits",
+      "relationship": "summarize",
+      "retainedEntities": [
+        "intake",
+        "intake_cluster",
+        "picking",
+        "pick_zone_a",
+        "pick_zone_b",
+        "packing",
+        "pack_line_1",
+        "pack_line_2",
+        "dispatch",
+        "dispatch_staging"
+      ],
+      "populationChange": "The same synthetic model remains in view",
+      "unitChange": "Review the supplied assumptions",
+      "durationMs": 300,
+      "description": "Read the model boundary before applying its equations",
+      "continuousInterpolation": false
+    }
+  ],
+  "modules": [
+    "CONCEPT10"
+  ],
+  "entityColors": {
+    "intake": "#2563eb",
+    "intake_cluster": "#e87924",
+    "picking": "#0f766e",
+    "pick_zone_a": "#9333ea",
+    "pick_zone_b": "#64748b",
+    "packing": "#2563eb",
+    "pack_line_1": "#e87924",
+    "pack_line_2": "#0f766e",
+    "dispatch": "#9333ea",
+    "dispatch_staging": "#64748b"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "not_checked",
+    "analytical": "needs_human_review"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrative synthesis · Data Storytelling Toolkit</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="plots.css"><link rel="stylesheet" href="synthesis.css"><link rel="stylesheet" href="direction.css">
+</head><body>
+<header><div class="wrap head">
+<a class="brand" id="home" href="../index.html"><img src="mark.svg" alt="" width="35" height="35">Data Storytelling <span>Toolkit</span></a>
+<nav aria-label="Story"><a href="#evidence">Evidence</a><a href="#call">Decision</a><button id="create" class="pill primary">Try two CSVs</button></nav>
+</div></header>
+<main>
+<div class="direction"><div class="wrap"><div class="row"><span class="label">Tell it as</span><div id="styles" role="group" aria-label="Story treatment"></div><select id="other" aria-label="More structures"></select><button id="why" aria-expanded="false" aria-controls="plan">Why this order?</button></div>
+<div id="plan" hidden><p id="reason"></p><div id="sequence"></div><a id="technique">Storytelling Atlas ↗</a></div></div></div>
+<div class="hero"><div class="wrap pair">
+<article><p class="kicker" id="mode"></p><h1 id="question"></h1><p id="opening"></p>
+<div class="links"><a class="pill" id="start" href="#evidence">Follow the evidence ↓</a><a id="short" href="#call">Read the brief</a></div></article>
+<figure id="jacket"><svg id="plane"></svg><figcaption id="tag"></figcaption></figure><aside id="artifact"></aside>
+</div></div>
+<div id="scenes"><section id="evidence" class="wrap segment">
+<div class="intro"><p class="kicker">01 &nbsp; The first reading</p><h2 id="first"></h2><p id="context"></p></div>
+<div id="findings" class="pair"></div>
+</section>
+<section id="exceptions" class="wrap segment">
+<div class="intro"><p class="kicker">02 &nbsp; Look closer</p><h2 id="turn"></h2><p id="bridge"></p></div>
+<div id="rule"></div><div id="matrix"><div class="row"><span id="guide"></span><button class="pill" id="filter" aria-pressed="false">Opposite directions only</button></div>
+<div id="keys"></div><div id="lens" aria-live="polite"></div></div>
+</section>
+<section id="life"><div class="wrap pair segment"><article><p class="kicker" id="role"></p><h2 id="human"></h2><p id="impact"></p></article>
+<div class="paper"><div id="stamp" aria-hidden="true">JUL 04 &nbsp; 2023</div><p id="account"></p><ol id="timeline"></ol><div id="credit"></div><p id="scope"></p></div></div></section>
+<section id="objection" class="wrap segment"><div class="intro"><p class="kicker">Objection</p><h2 id="doubt"></h2></div><div class="pair debate"><article><h3>Proposal under review</h3><p id="proposal"></p><h3>The objection</h3><p id="concern"></p></article><article><h3>What the evidence can answer</h3><p id="reply"></p></article></div></section>
+<section id="call" class="wrap segment">
+<div class="intro"><p class="kicker">04 &nbsp; The decision brief</p><h2 id="verdict"></h2><p id="argument"></p></div>
+<div class="debate"><article class="decision"><h3>Recommendation</h3><p id="decision"></p><h3>When to reconsider</h3><p id="test"></p></article></div>
+</section></div><section class="wrap" id="exports">
+<div class="links"><button class="pill" id="board">Save storyboard</button><button class="pill primary" id="snapshot">Save HTML brief</button><button class="pill" id="memo">Save Markdown</button><button class="pill" id="json">Save evidence JSON</button><button class="pill" id="print">Print brief</button><a id="again" href="synthesis.html">Return to airline story ↗</a><a id="lesson" href="investigate.html?case=flight">Investigate baggage rates ↗</a></div>
+<p class="fine">Exports include mapped evidence and any supplied account. Check permissions and remove identifying details before sharing.</p>
+</section></main>
+<dialog id="composer" aria-labelledby="composeTitle"><form id="form">
+<div class="row"><h2 id="composeTitle">Bring two findings together</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<p>Use two CSVs and, optionally, an account you have permission to share. Data stays in this tab. Try the sample in an empty form or paste your own data.</p>
+<button type="button" class="pill" id="sample">Load a synthetic example</button>
+<label>Decision question<input required maxlength="140" name="question"></label>
+<label>Proposed action<input required maxlength="360" name="proposal"></label>
+<p>Use matching period labels in reference order. Headers for counts are period, count, base with optional segment. Use period, value for distributions or period, x, y for paired observations.</p>
+<fieldset><legend>Evidence 1</legend><label>CSV 1<textarea name="csv1" rows="4" required placeholder="period,count,base"></textarea></label>
+<div class="pair"><label>Measure<input required name="metric1" maxlength="50"></label><label>Base or unit<input required name="unit1" maxlength="50"></label>
+<label>Measure to compare<select name="focus1"><option value="auto">Editorial choice</option><option value="rate">Rate per 1,000</option><option value="workload">Count</option><option value="mean">Mean</option><option value="median">Median</option><option value="tail">90th percentile</option><option value="timing">Correlation</option><option value="peaks">Peaks</option><option value="mix">Mix</option><option value="within">Within groups</option></select></label>
+<label>Goal<select name="goal1"><option value="observe">Context only</option><option value="lower">Lower is better</option><option value="higher">Higher is better</option></select></label></div>
+<label>Source and coverage<input required name="source1" maxlength="140"></label>
+<label><input type="checkbox" name="ordered1"> For paired observations I verified equally spaced, consecutive rows.</label>
+<label><input type="checkbox" name="synthetic1"> Synthetic data</label></fieldset><fieldset><legend>Evidence 2</legend><label>CSV 2<textarea name="csv2" rows="4" required placeholder="period,count,base"></textarea></label>
+<div class="pair"><label>Measure<input required name="metric2" maxlength="50"></label><label>Base or unit<input required name="unit2" maxlength="50"></label>
+<label>Measure to compare<select name="focus2"><option value="auto">Editorial choice</option><option value="rate">Rate per 1,000</option><option value="workload">Count</option><option value="mean">Mean</option><option value="median">Median</option><option value="tail">90th percentile</option><option value="timing">Correlation</option><option value="peaks">Peaks</option><option value="mix">Mix</option><option value="within">Within groups</option></select></label>
+<label>Goal<select name="goal2"><option value="observe">Context only</option><option value="lower">Lower is better</option><option value="higher">Higher is better</option></select></label></div>
+<label>Source and coverage<input required name="source2" maxlength="140"></label>
+<label><input type="checkbox" name="ordered2"> For paired observations I verified equally spaced, consecutive rows.</label>
+<label><input type="checkbox" name="synthetic2"> Synthetic data</label></fieldset>
+<label>Do the populations overlap?<select name="relationship"><option value="unknown">Unsure</option><option value="overlap">Yes, some or all</option><option value="distinct">They are distinct</option></select></label>
+<fieldset><legend>Optional account</legend><label>Paraphrase a relevant experience<textarea rows="2" name="account" maxlength="600"></textarea></label>
+<label>Source and date<input name="credit" maxlength="360"></label><label>Who does it cover? What can’t it establish?<input name="scope" maxlength="360"></label>
+<label>Role in the story<select name="role"><option value="context">Adds context</option><option value="challenge">Challenges the proposal</option><option value="support">Illustrates the proposal</option></select></label></fieldset>
+<label>Strongest objection (optional)<input name="objection" maxlength="360"></label>
+<label>What would change the decision?<input required name="test" maxlength="360"></label>
+<fieldset><legend>Optional two-period rule</legend><p>For two rates with higher or lower goals, enter both percentage targets. Use consecutive periods with complete follow-up. The rule checks each measure in both periods.</p><div class="pair"><label>Target 1 (%)<input type="number" min="0" max="100" step="0.01" name="target1"></label><label>Target 2 (%)<input type="number" min="0" max="100" step="0.01" name="target2"></label></div></fieldset>
+<label>Audience<select name="audience"><option value="auto">Choose from my findings</option><option value="executive">Executive</option><option value="analyst">Analyst</option><option value="team">Workshop team</option><option value="public">Public</option></select></label>
+<p role="alert" id="error"></p><button class="pill primary">Build my story</button></form></dialog>
+<script src="../atlas/d3.min.js"></script><script src="../atlas/core.js"></script><script src="../atlas/business.js"></script><script src="../atlas/trends.js"></script><script src="../atlas/statistics.js"></script>
+<script src="charts.js"></script><script src="metrics.js"></script><script src="flight.js"></script><script src="split.js"></script><script src="observations.js"></script><script src="desk.js"></script><script src="plane.js"></script><script src="editor.js"></script><script src="mobility.js"></script><script src="synthesis.js"></script><script src="direction.js"></script><script src="weave.js"></script>
+</body></html>

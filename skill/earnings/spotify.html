@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify Q3 2026 — Pricing Power, FX, or Mix?</title>
+<meta name="description" content="Eight-quarter SEC EDGAR analysis of Spotify Technology S.A. (Q4 2024 – Q3 2026): ARPU denominator audit, MAU overlap, FX vs pricing vs mix, and interactive Simpson's paradox mix simulator.">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-alt: #eef1f5;
+    --rule: #d4dae4;
+    --rule-strong: #9aa4b4;
+    --ink: #14181f;
+    --ink-muted: #4b5563;
+    --cobalt: #1d4ed8;
+    --cobalt-soft: #eff6ff;
+    --cobalt-border: #bfdbfe;
+    --amber-ink: #9a4208;
+    --amber: #b45309;
+    --amber-soft: #fff7ed;
+    --amber-border: #fed7aa;
+    --steel: #334155;
+    --steel-soft: #f1f5f9;
+    --crimson: #991b1b;
+    --crimson-soft: #fef2f2;
+    --crimson-border: #fecaca;
+    --font-sans: "Helvetica Neue", Helvetica, "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --maxw: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background:
+      linear-gradient(to right, rgba(212, 218, 228, 0.25) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Top Specification Bar ── */
+  nav.scene-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 246, 248, 0.96);
+    border-bottom: 1px solid var(--rule-strong);
+    backdrop-filter: blur(6px);
+  }
+  .nav-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--cobalt);
+    border-color: var(--cobalt-border);
+    background: var(--cobalt-soft);
+    outline: none;
+  }
+
+  /* ── Shared Section Rhythm ── */
+  section.scene {
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .scene-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .scene-num {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    padding: 2px 7px;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  h2.scene-title {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+  p.scene-lead {
+    margin: 0 0 24px;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+    max-width: 78ch;
+  }
+
+  /* ── Provenance Chips ── */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 14px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--steel);
+  }
+  .chip.fact { color: var(--cobalt); border-color: var(--cobalt-border); background: var(--cobalt-soft); }
+  .chip.fxn { color: var(--steel); border-color: #cbd5e1; background: var(--steel-soft); }
+  .chip.illus { color: var(--amber-ink); border-color: var(--amber-border); background: var(--amber-soft); }
+  .chip.flag { color: var(--crimson); border-color: var(--crimson-border); background: var(--crimson-soft); }
+
+  /* ── Panels / Cards ── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 18px 20px;
+    min-width: 0;
+  }
+  .panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .panel-title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .panel-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  /* ── Scene 1: Console Telemetry Hero ── */
+  section.hero {
+    padding: 36px 0 38px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--surface);
+  }
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .masthead strong { color: var(--ink); }
+  h1.hero-headline {
+    margin: 0 0 14px;
+    font-size: clamp(1.95rem, 4.1vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    color: var(--ink);
+    max-width: 24ch;
+  }
+  .hero-deck {
+    margin: 0 0 22px;
+    font-size: 1.06rem;
+    color: var(--ink-muted);
+    max-width: 74ch;
+  }
+
+  /* 5-Unit Telemetry Strip */
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--surface);
+    margin-bottom: 18px;
+  }
+  .tele-cell {
+    padding: 12px 14px;
+    border-right: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .tele-cell:last-child { border-right: none; }
+  .tele-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .tele-val {
+    font-family: var(--font-mono);
+    font-size: clamp(1.22rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .tele-val.accent { color: var(--cobalt); }
+  .tele-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Contrast Strip: 2025 Drag vs 2026 Rebound */
+  .inflection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .inflection-card {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--steel);
+    border-radius: 2px;
+    background: var(--bg);
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .inflection-card.drag { border-left-color: var(--crimson); }
+  .inflection-card.rebound { border-left-color: var(--cobalt); background: var(--cobalt-soft); border-color: var(--cobalt-border); border-left-width: 4px; }
+  .inf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .inf-period {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .inf-stat {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .inf-stat.neg { color: var(--crimson); }
+  .inf-stat.pos { color: var(--cobalt); }
+  .inf-detail {
+    font-size: 0.87rem;
+    color: var(--ink);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Controls & Buttons ── */
+  .ctrl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ctrl-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  button.btn, select.ctrl-select {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  button.btn:hover, select.ctrl-select:hover { border-color: var(--ink); }
+  button.btn:focus-visible, select.ctrl-select:focus-visible, input[type="range"]:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+  button.btn.is-active, button.btn[aria-pressed="true"] {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #ffffff;
+  }
+  button.btn.amber-active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #ffffff;
+  }
+  button.btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+  button.btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+
+  /* ── Two-Column Grids ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .two-col-asym {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* ── SVG Containers ── */
+  .svg-frame {
+    width: 100%;
+    overflow: hidden;
+  }
+  .svg-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .small-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 10px 0 0;
+  }
+
+  /* ── Semantic Guardrail Banner ── */
+  .guardrail {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--crimson-border);
+    border-left: 4px solid var(--crimson);
+    background: var(--crimson-soft);
+    border-radius: 2px;
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .guardrail > strong:first-child { color: var(--crimson); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .callout-amber {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--amber-border);
+    border-left: 4px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 2px;
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .callout-amber strong { color: var(--amber-ink); }
+
+  /* ── Mix Simulator Controls ── */
+  .sim-control {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sim-control:last-of-type { border-bottom: none; }
+  .sim-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+  }
+  .sim-row output {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cobalt);
+    cursor: pointer;
+    height: 22px;
+  }
+  .sim-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .sim-box {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 2px;
+    min-width: 0;
+  }
+  .sim-box-k {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .sim-box-v {
+    font-family: var(--font-mono);
+    font-size: 1.18rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    color: var(--ink);
+  }
+  .sim-box-v.neg { color: var(--crimson); }
+  .sim-box-v.pos { color: var(--cobalt); }
+  .sim-verdict {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--rule);
+    background: var(--surface-alt);
+    font-size: 0.86rem;
+    border-radius: 2px;
+  }
+  .sim-verdict.paradox {
+    border-color: var(--amber-border);
+    border-left: 4px solid var(--amber);
+    background: var(--amber-soft);
+  }
+
+  /* ── Telemetry Readout Bar (Scene 4) ── */
+  .readout-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.05fr) minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .rb-k {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .rb-v {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ── Tables (Matrix & Watchlist) ── */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--surface);
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  table.matrix th,
+  table.matrix td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.matrix th:last-child,
+  table.matrix td:last-child { border-right: none; }
+  table.matrix th:first-child,
+  table.matrix td:first-child { text-align: left; }
+  table.matrix thead th {
+    background: var(--surface-alt);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+  table.matrix tbody tr:hover { background: var(--cobalt-soft); }
+  table.matrix td.left { text-align: left; white-space: normal; }
+  table.matrix td.mono-cell { font-family: var(--font-mono); }
+  table.matrix td.neg { color: var(--crimson); font-weight: 600; }
+  table.matrix td.pos { color: var(--cobalt); font-weight: 600; }
+  table.matrix td.blank { color: var(--ink-muted); font-style: italic; }
+  table.matrix a { color: var(--cobalt); text-decoration: none; font-family: var(--font-mono); font-size: 0.72rem; }
+  table.matrix a:hover { text-decoration: underline; }
+
+  /* ── Decision / Guidance Cards ── */
+  .guidance-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .g-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--cobalt);
+    border-radius: 2px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .g-card .g-k {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .g-card .g-v {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin: 3px 0 2px;
+  }
+  .g-card .g-n {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  .verdict-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+  }
+  .verdict-list li { margin-bottom: 6px; }
+
+  /* ── Definition Quotes ── */
+  .def-block {
+    margin-top: 12px;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    border-radius: 2px;
+  }
+  .def-block dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cobalt);
+    margin-top: 8px;
+  }
+  .def-block dt:first-child { margin-top: 0; }
+  .def-block dd { margin: 2px 0 0; color: var(--ink); }
+
+  /* ── Footer ── */
+  footer.site-footer {
+    padding: 24px 0 36px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  footer.site-footer a { color: var(--cobalt); }
+
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    .telemetry-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tele-cell:nth-child(3) { border-right: none; }
+    .tele-cell:nth-child(1), .tele-cell:nth-child(2), .tele-cell:nth-child(3) { border-bottom: 1px solid var(--rule); }
+    .two-col, .two-col-asym, .inflection-grid { grid-template-columns: minmax(0, 1fr); }
+    .guidance-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 14px; }
+    .nav-inner { padding: 8px 14px; }
+    section.hero { padding: 22px 0 26px; }
+    section.scene { padding: 30px 0 28px; }
+    .panel { padding: 14px; }
+    .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tele-cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 10px 11px; }
+    .tele-cell:nth-child(even) { border-right: none; }
+    .tele-cell:last-child { grid-column: 1 / -1; border-right: none; border-bottom: none; }
+    .sim-readout { grid-template-columns: minmax(0, 1fr); }
+    .readout-bar { grid-template-columns: minmax(0, 1fr); }
+    .rb-v { white-space: normal; }
+    .guidance-strip { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ── Print Stylesheet ── */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #ffffff !important; font-size: 8.5pt; }
+    nav.scene-nav, #download-csv, .ctrl-bar, input[type="range"] { display: none !important; }
+    section.hero, section.scene { padding: 12px 0 !important; break-inside: avoid; }
+    .panel { break-inside: avoid; border-color: #999999; }
+    .table-scroll { overflow: visible !important; border: none; }
+    table.matrix { font-size: 5.1pt; width: 100%; table-layout: auto; }
+    table.matrix th, table.matrix td { padding: 2.5px 2.5px; }
+    table.matrix thead th { font-size: 4.8pt; white-space: normal; }
+    table.matrix a { font-size: 4.8pt; }
+    a[href]::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="scene-nav" aria-label="Story sections">
+  <div class="nav-inner">
+    <span class="nav-brand">SPOT · Q3 2026 · Telemetry Matrix</span>
+    <div class="nav-links">
+      <a href="#scene-1">01 Telemetry</a>
+      <a href="#scene-2">02 Denominator</a>
+      <a href="#scene-3">03 Mix Lab</a>
+      <a href="#scene-4">04 History &amp; Bridge</a>
+      <a href="#scene-5">05 Watchlist</a>
+      <a href="#scene-6">06 Filings</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ═══════════════════ SCENE 1 — CONSOLE TELEMETRY OPENING ═══════════════════ -->
+  <section class="hero" id="scene-1">
+    <div class="wrap">
+      <div class="masthead">
+        <span><strong>Spotify Technology S.A.</strong> · NYSE: SPOT · SEC CIK 0001639920</span>
+        <span>Period ended 30 Sep 2026 · Released 22 Oct 2026 · Currency: EUR (€)</span>
+      </div>
+
+      <h1 class="hero-headline">Subscribers kept growing. ARPU swung from −4% to +9.3% — how much is pricing, FX, or mix?</h1>
+      <p class="hero-deck">
+        Across all eight quarters from Q4 2024 to Q3 2026, Spotify raised prices every single quarter. Yet reported monthly Premium ARPU spent half of 2025 <em>falling</em> before rebounding to <strong>€4.95</strong> in Q3 2026. Aggregate ARPU never isolates pricing power on its own: you have to strip out foreign exchange, plan and geography mix, and a subtle denominator trap.
+      </p>
+
+      <div class="telemetry-strip" role="region" aria-label="Q3 2026 headline telemetry">
+        <div class="tele-cell">
+          <div class="tele-label">Total MAUs</div>
+          <div class="tele-val" id="hero-mau">788M</div>
+          <div class="tele-sub">+11% YoY · +11M QoQ</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Premium Subs</div>
+          <div class="tele-val" id="hero-subs">306M</div>
+          <div class="tele-sub">+9% YoY · +6M QoQ</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Premium ARPU</div>
+          <div class="tele-val accent" id="hero-arpu">€4.95</div>
+          <div class="tele-sub">+9.3% YoY · +7.5% FXN</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Total Revenue</div>
+          <div class="tele-val" id="hero-rev">€4,969M</div>
+          <div class="tele-sub">+16% YoY · +14% FXN</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Gross Margin</div>
+          <div class="tele-val" id="hero-gm">33.0%</div>
+          <div class="tele-sub">+136 bps YoY · OpInc €672M</div>
+        </div>
+      </div>
+
+      <div class="inflection-grid">
+        <div class="inflection-card drag">
+          <div class="inf-head">
+            <span class="inf-period">Q3 2025 · Headline Drag</span>
+            <span class="inf-stat neg">€4.53 (−4% YoY)</span>
+          </div>
+          <p class="inf-detail">
+            Price hikes still added <strong>+€0.14</strong> — but FX stripped <strong>−€0.18</strong> and product/market mix pulled <strong>−€0.14</strong> (net <strong>−€0.18</strong> YoY; flat <strong>0% FXN</strong>).
+          </p>
+        </div>
+        <div class="inflection-card rebound">
+          <div class="inf-head">
+            <span class="inf-period">Q3 2026 · Headline Rebound</span>
+            <span class="inf-stat pos">€4.95 (+9.3% YoY)</span>
+          </div>
+          <p class="inf-detail">
+            Verbatim Q3 2026 Form 6-K bridge: price increases <strong>+€0.48</strong> + favorable FX <strong>+€0.08</strong> − product/market mix <strong>−€0.14</strong> = <strong>+€0.42</strong> net YoY (<strong>+7.5% FXN</strong>). Notice mix was still negative.
+          </p>
+        </div>
+      </div>
+
+      <div class="chip-row" aria-label="Provenance legend">
+        <span class="chip fact">Reported fact · SEC 6-K / 20-F</span>
+        <span class="chip fxn">Constant-currency (non-IFRS FXN)</span>
+        <span class="chip">Calculated residual (€0 drift)</span>
+        <span class="chip illus">Illustration only · hypothetical model</span>
+        <span class="chip flag">Semantic guardrail · denominator check</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SCENE 2 — DENOMINATOR & MAU OVERLAP LAB ═══════════════════ -->
+  <section class="scene" id="scene-2">
+    <div class="wrap">
+      <div class="scene-kicker">
+        <span class="scene-num">02</span>
+        <span>Denominator &amp; Stock/Flow Audit</span>
+        <span class="chip fact">Reported fact</span>
+        <span class="chip flag">checkMetricSemantics</span>
+      </div>
+      <h2 class="scene-title">Two traps hidden inside Spotify’s user and ARPU ratios</h2>
+      <p class="scene-lead">
+        First, <strong>Ad-Supported MAUs + Premium Subscribers exceed Total MAUs in every single quarter</strong> — proving you cannot divide period-end subscribers by MAUs to claim an individual upgrade rate. Second, Spotify’s ARPU divides <strong>monthly subscription revenue</strong> by <strong>average daily Premium Subscribers</strong>, not quarter-end headcount.
+      </p>
+
+      <div class="two-col">
+        <!-- Module A: MAU Overlap -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">A · MAU Overlap Dissection</h3>
+            <span class="panel-sub" id="ov-badge">Q3 2026 · +17M overlap</span>
+          </div>
+          <div class="ctrl-bar">
+            <label class="ctrl-label" for="ov-quarter">Quarter</label>
+            <select id="ov-quarter" class="ctrl-select" aria-label="Select quarter for MAU overlap">
+              <option value="0">2024Q4</option>
+              <option value="1">2025Q1</option>
+              <option value="2">2025Q2</option>
+              <option value="3">2025Q3</option>
+              <option value="4">2025Q4</option>
+              <option value="5">2026Q1</option>
+              <option value="6">2026Q2</option>
+              <option value="7" selected>2026Q3</option>
+            </select>
+            <span class="mono" style="font-size:0.78rem; color:var(--ink-muted);" id="ov-formula">499M + 306M = 805M vs 788M Total</span>
+          </div>
+          <div class="svg-frame" id="overlap-svg-wrap">
+            <svg id="overlap-svg" viewBox="0 0 560 220" role="img" aria-label="Bar schematic showing Ad-Supported MAUs plus Premium Subscribers exceeding Total MAUs by 17 million in Q3 2026">
+              <rect x="0" y="0" width="560" height="220" fill="#ffffff"/>
+              <text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#4b5563">SUM OF PARTS vs. REPORTED DEDUPLICATED TOTAL MAUs (MILLIONS)</text>
+              <text x="16" y="64" font-family="Helvetica Neue, sans-serif" font-size="12" font-weight="700" fill="#14181f">Ad-Supported + Premium</text>
+              <rect id="ov-bar-ad" x="16" y="72" width="320" height="34" fill="#334155"/>
+              <rect id="ov-bar-sub" x="336" y="72" width="196" height="34" fill="#1d4ed8"/>
+              <text id="ov-txt-ad" x="26" y="94" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">Ad-Supported: 499M</text>
+              <text id="ov-txt-sub" x="344" y="94" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">Premium: 306M</text>
+              <text id="ov-txt-sum" x="532" y="64" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#14181f">805M sum</text>
+
+              <text x="16" y="138" font-family="Helvetica Neue, sans-serif" font-size="12" font-weight="700" fill="#14181f">Reported Total MAUs</text>
+              <rect id="ov-bar-tot" x="16" y="146" width="505" height="34" fill="#eef1f5" stroke="#14181f" stroke-width="1.5"/>
+              <rect id="ov-bar-gap" x="521" y="146" width="11" height="34" fill="#fff7ed" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text id="ov-txt-tot" x="26" y="168" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#14181f">Deduplicated Total MAUs: 788M</text>
+              <text id="ov-txt-gap" x="532" y="138" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#9a4208">+17M excess</text>
+
+              <text id="ov-footnote" x="16" y="204" font-family="Helvetica Neue, sans-serif" font-size="11" fill="#4b5563">Exact split of the 17M gap (30-day tier switchers vs. grace-period/inactive paid accounts) is NOT disclosed.</text>
+            </svg>
+          </div>
+          <div class="guardrail">
+            <strong>Invalid Ratio Flagged · Stock ÷ Period Average:</strong>
+            Never divide <span class="mono">Premium Subscribers (306M) ÷ Total MAUs (788M) = 38.8%</span> and call it an “individual free-to-paid conversion rate.” It mixes a <strong>period-end registered-account stock</strong> (incl. Family/Duo sub-accounts &amp; 30-day grace-period accounts) with a <strong>trailing 30-day active user count</strong> (&gt;0 ms stream filter).
+          </div>
+        </div>
+
+        <!-- Module B: Reported ARPU vs Naive Period-End Shortcut -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">B · Reported ARPU vs. Naive Rev ÷ (3 × End Subs)</h3>
+            <span class="panel-sub">8-quarter drift audit (€/mo)</span>
+          </div>
+          <div class="svg-frame">
+            <svg id="arpu-drift-svg" viewBox="0 0 560 278" role="img" aria-label="Paired comparison of Spotify reported monthly ARPU versus naive Premium segment revenue divided by three times period-end subscribers">
+              <rect x="0" y="0" width="560" height="278" fill="#ffffff"/>
+            </svg>
+          </div>
+          <p class="small-note" id="arpu-drift-note">
+            In <strong>Q4 2024</strong> (+11M net sub surge), naive period-end math understates ARPU by <strong>−€0.15</strong> (€4.70 vs. €4.85). In <strong>Q3 2026</strong>, it understates by <strong>−€0.06</strong> (€4.89 vs. €4.95). In <strong>Q3 2025</strong>, it <em>overstates</em> by <strong>+€0.02</strong> (€4.55 vs. €4.53) — showing both a denominator error (stock vs. daily average) and a numerator error (reclassified segment revenue includes €9M transferred from Ad-Supported).
+          </p>
+        </div>
+      </div>
+
+      <!-- Verbatim Filing Definitions -->
+      <dl class="def-block" aria-label="Verbatim SEC Form 6-K KPI definitions">
+        <dt>MAUs · verbatim, Q3 2026 Form 6-K (p. 28)</dt>
+        <dd>“the total count of Ad-Supported Users and Premium Subscribers that have consumed content for greater than zero milliseconds in the last thirty days from the period-end indicated. Reported MAUs may overstate the number of unique individuals… as one individual may register for, and use, multiple accounts.”</dd>
+        <dt>Premium Subscribers · verbatim, Q3 2026 Form 6-K (p. 28)</dt>
+        <dd>“users that have completed registration with Spotify and have activated a payment method for Premium Service and other subscription offerings… include all registered accounts in our Family Plan [up to 6] and Duo Plan [up to 2]… include subscribers in a grace period of up to 30 days after failing to pay their subscription fee.”</dd>
+        <dt>Premium ARPU · verbatim, Q3 2026 Form 6-K (p. 29)</dt>
+        <dd>“a monthly measure defined as revenue recognized from Premium Subscribers in the quarter indicated divided by the average daily Premium Subscribers in such quarter, which is then divided by three months.”</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SCENE 3 — PLAN & GEOGRAPHY MIX SIMULATOR ═══════════════════ -->
+  <section class="scene" id="scene-3">
+    <div class="wrap">
+      <div class="scene-kicker">
+        <span class="scene-num">03</span>
+        <span>Plan &amp; Geography Mix Simulator</span>
+        <span class="chip illus">Illustration only · hypothetical € model</span>
+      </div>
+      <h2 class="scene-title">How blended ARPU can fall while every single tier raises prices</h2>
+      <p class="scene-lead">
+        Spotify discloses that product and market mix reduced reported ARPU by <strong>−€0.11 to −€0.16 in every single quarter</strong> from Q4 2024 to Q3 2026 — yet does <em>not</em> disclose plan-tier counts or country ARPUs. This <strong>hypothetical two-tier model</strong> (not Spotify’s actual prices or weights) shows the Kitagawa mix-shift mechanism directly.
+      </p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Interactive Two-Tier Weighted ARPU Sandbox (Hypothetical €)</h3>
+          <div class="ctrl-bar" style="margin:0;">
+            <button type="button" class="btn amber-active" id="sim-preset-paradox">Simpson’s Paradox</button>
+            <button type="button" class="btn" id="sim-preset-flat">Hold Mix Constant</button>
+            <button type="button" class="btn" id="sim-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="two-col-asym">
+          <div>
+            <div class="sim-control">
+              <div class="sim-row">
+                <label for="sim-share">Growth / Multi-User Tier Share (Baseline: 45%)</label>
+                <output id="sim-share-val" for="sim-share">55%</output>
+              </div>
+              <input type="range" id="sim-share" min="25" max="75" step="1" value="55">
+            </div>
+
+            <div class="sim-control">
+              <div class="sim-row">
+                <label for="sim-lift-a">Mature Market Tier Price Lift (Base: €10.00/mo)</label>
+                <output id="sim-lift-a-val" for="sim-lift-a">+5.0% (€10.50)</output>
+              </div>
+              <input type="range" id="sim-lift-a" min="0" max="15" step="0.5" value="5">
+            </div>
+
+            <div class="sim-control">
+              <div class="sim-row">
+                <label for="sim-lift-b">Growth / Multi-User Tier Price Lift (Base: €3.00/mo)</label>
+                <output id="sim-lift-b-val" for="sim-lift-b">+6.0% (€3.18)</output>
+              </div>
+              <input type="range" id="sim-lift-b" min="0" max="15" step="0.5" value="6">
+            </div>
+
+            <div class="sim-readout">
+              <div class="sim-box">
+                <div class="sim-box-k">Baseline Blended</div>
+                <div class="sim-box-v" id="sim-base-arpu">€6.85</div>
+              </div>
+              <div class="sim-box">
+                <div class="sim-box-k">New Blended</div>
+                <div class="sim-box-v neg" id="sim-new-arpu">€6.47</div>
+              </div>
+              <div class="sim-box">
+                <div class="sim-box-k">Net Change</div>
+                <div class="sim-box-v neg" id="sim-delta">−€0.38 (−5.5%)</div>
+              </div>
+            </div>
+
+            <div class="sim-verdict paradox" id="sim-verdict">
+              <strong>Simpson’s paradox active:</strong> Both tiers raised prices (+5.0% and +6.0%), lifting ARPU by <strong>+€0.36</strong> on constant mix — yet shifting 10 percentage points toward the lower-ARPU tier wiped out <strong>−€0.73</strong> in mix/interaction drag, pulling blended ARPU <em>down</em> to €6.47.
+            </div>
+          </div>
+
+          <div>
+            <div class="svg-frame">
+              <svg id="sim-svg" viewBox="0 0 460 250" role="img" aria-label="Kitagawa decomposition showing positive tier price lifts offset by negative subscriber mix shift">
+                <rect x="0" y="0" width="460" height="250" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="callout-amber">
+              <strong>Boundary reminder:</strong> This sandbox uses invented €10.00 / €3.00 tiers to prove the arithmetic. It does <em>not</em> estimate Spotify’s Duo, Family, Student, or country-level pricing or weights.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SCENE 4 — 8-QUARTER INFLECTION & REVENUE BRIDGE ═══════════════════ -->
+  <section class="scene" id="scene-4">
+    <div class="wrap">
+      <div class="scene-kicker">
+        <span class="scene-num">04</span>
+        <span>Eight-Quarter Inflection &amp; Exact Revenue Bridge</span>
+        <span class="chip fact">Reported fact</span>
+        <span class="chip fxn">FXN non-IFRS</span>
+        <span class="chip">€0 residual bridge</span>
+      </div>
+      <h2 class="scene-title">Q4 2024 – Q3 2026: watching FX flip from headwind to tailwind</h2>
+      <p class="scene-lead">
+        Toggle across ARPU levels, reported vs. constant-currency growth, the verbatim € price/FX/mix decomposition, revenue segments, margins, and user counts. On the right, an exact additive YoY bridge reconciles <strong>Premium + Ad-Supported = Total Revenue</strong> with <strong>€0 residual</strong>.
+      </p>
+
+      <div class="two-col-asym">
+        <!-- Panel A: 8-Quarter Telemetry Explorer -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">A · 8-Quarter Telemetry Explorer</h3>
+            <span class="panel-sub" id="hist-subtitle">Premium ARPU (€/mo)</span>
+          </div>
+          <div class="ctrl-bar" role="group" aria-label="Select metric">
+            <button type="button" class="btn hist-btn is-active" data-metric="arpu_eur">ARPU (€)</button>
+            <button type="button" class="btn hist-btn" data-metric="arpu_yoy">ARPU YoY %</button>
+            <button type="button" class="btn hist-btn" data-metric="arpu_bridge">ARPU € Bridge</button>
+            <button type="button" class="btn hist-btn" data-metric="revenue">Revenue (€M)</button>
+            <button type="button" class="btn hist-btn" data-metric="margins">Margins %</button>
+            <button type="button" class="btn hist-btn" data-metric="users">Users (M)</button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="history-svg" viewBox="0 0 640 285" role="img" aria-label="Spotify 8-quarter telemetry chart from 2024Q4 to 2026Q3">
+              <rect x="0" y="0" width="640" height="285" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <div class="ctrl-bar" style="margin-top:8px; margin-bottom:0;">
+            <label class="ctrl-label" for="hist-quarter">Inspect quarter</label>
+            <input type="range" id="hist-quarter" min="0" max="7" step="1" value="7" style="flex:1; min-width:160px;">
+            <span class="mono" id="hist-q-label" style="font-weight:700; font-size:0.82rem;">2026Q3</span>
+          </div>
+
+          <div class="readout-bar" id="hist-readout">
+            <div><div class="rb-k" id="rb1-k">ARPU</div><div class="rb-v" id="rb1-v">€4.95</div></div>
+            <div><div class="rb-k" id="rb2-k">YoY Rep / FXN</div><div class="rb-v" id="rb2-v">+9.3% / +7.5%</div></div>
+            <div><div class="rb-k" id="rb3-k">Price / FX / Mix</div><div class="rb-v" id="rb3-v">+€0.48 / +€0.08 / −€0.14</div></div>
+            <div><div class="rb-k" id="rb4-k">Segment Basis</div><div class="rb-v" id="rb4-v">2026 reclass</div></div>
+          </div>
+
+          <p class="small-note">
+            <strong>Reclassification note:</strong> Effective Jan 1, 2026, certain activities moved from Ad-Supported to Premium (+€12M, +€13M, +€9M, +€7M across Q1–Q4 2025). Q4 2024 was not recast in 2026 filings and is marked <em>pre-reclass</em>. Segment GM% for 2024Q4–2025Q4 reflects originally reported pre-reclass figures.
+          </p>
+        </div>
+
+        <!-- Panel B: Exact Additive YoY Revenue Bridge -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">B · Additive YoY Revenue Bridge (€M)</h3>
+            <span class="panel-sub" id="bridge-resid">Residual: €0M</span>
+          </div>
+          <div class="ctrl-bar" role="group" aria-label="Select YoY bridge pair">
+            <button type="button" class="btn bridge-btn" data-idx="4">Q4’25</button>
+            <button type="button" class="btn bridge-btn" data-idx="5">Q1’26</button>
+            <button type="button" class="btn bridge-btn" data-idx="6">Q2’26</button>
+            <button type="button" class="btn bridge-btn is-active" data-idx="7">Q3’26</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="bridge-svg" viewBox="0 0 440 265" role="img" aria-label="Exact additive YoY revenue bridge reconciling prior quarter plus Premium delta plus Ad-Supported delta to current quarter total revenue">
+              <rect x="0" y="0" width="440" height="265" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div id="bridge-summary" class="small-note" style="color:var(--ink);">
+            <strong>2025Q3 → 2026Q3:</strong> €4,272M + €652M (Premium) + €45M (Ad-Supported) = <strong>€4,969M</strong> (+16% rep / +14% FXN; FX tailwind +€81M: +€74M Prem, +€7M Ad).
+          </div>
+          <div id="bridge-basis-note" class="callout-amber" style="display:none; margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SCENE 5 — DECISION & WATCHLIST ═══════════════════ -->
+  <section class="scene" id="scene-5">
+    <div class="wrap">
+      <div class="scene-kicker">
+        <span class="scene-num">05</span>
+        <span>Decision &amp; Evidence Watchlist</span>
+        <span class="chip fact">Q4 2026 guidance · EX-99.1</span>
+        <span class="chip">Editorial judgment</span>
+      </div>
+      <h2 class="scene-title">What Spotify’s filings actually prove — and what to watch next</h2>
+      <p class="scene-lead">
+        Pricing power is real in 2026, not an illusion: even after removing FX, Q3 2026 ARPU rose <strong>+7.5% YoY</strong> with <strong>+€0.48</strong> from price increases. Yet aggregate filings leave structural mix and incremental subscriber quality partially opaque.
+      </p>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">What the filings CAN prove</h3>
+            <span class="chip fact">Verified in 6-K / 20-F</span>
+          </div>
+          <ul class="verdict-list">
+            <li><strong>Persistent gross price lift:</strong> Price increases contributed <strong>+€0.14 to +€0.49</strong> to monthly ARPU in all 8 quarters.</li>
+            <li><strong>Persistent negative mix offset:</strong> Product and market mix dragged ARPU by <strong style="white-space:nowrap;">−€0.11 to −€0.16</strong> in every single quarter — even during the 2026 rebound.</li>
+            <li><strong>Margin expansion alongside growth:</strong> Consolidated Gross Margin hit <strong>33.0%</strong> (+136 bps YoY), with Premium at <strong>34.5%</strong> and Ad-Supported at <strong>18.7%</strong>.</li>
+            <li><strong>FX swings mask trend lines:</strong> Currency shifted revenue growth by ~640 bps between Q4 2025 (−€248M FX headwind) and Q3 2026 (+€81M FX tailwind).</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">What the filings CANNOT prove</h3>
+            <span class="chip flag">Disclosures absent</span>
+          </div>
+          <ul class="verdict-list">
+            <li><strong>True organic price elasticity / churn:</strong> Subscriber churn rates and cohort retention after price hikes are not disclosed.</li>
+            <li><strong>Plan-tier &amp; country unit economics:</strong> Individual, Duo, Family, and Student subscriber counts and country ARPUs are withheld — preventing direct separation of tier mix vs. geography mix.</li>
+            <li><strong>Individual free-to-paid conversion rate:</strong> The <strong>17M</strong> MAU overlap gap (499M + 306M − 788M) is not decomposed between switchers and grace-period accounts.</li>
+            <li><strong>Marginal ARPU of Q3’s +6M net adds:</strong> Average-daily ARPU blends 300M existing subscribers with 6M new additions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="panel-title" style="margin:22px 0 8px;">Q4 2026 Management Guidance Fence (as of 22 Oct 2026 · ARPU guidance not disclosed)</h3>
+      <div class="guidance-strip">
+        <div class="g-card">
+          <div class="g-k">Total MAUs</div>
+          <div class="g-v">818M</div>
+          <div class="g-n">+30M implied net adds QoQ</div>
+        </div>
+        <div class="g-card">
+          <div class="g-k">Premium Subs</div>
+          <div class="g-v">316M</div>
+          <div class="g-n">+10M implied net adds QoQ</div>
+        </div>
+        <div class="g-card">
+          <div class="g-k">Total Revenue</div>
+          <div class="g-v">€5.2B</div>
+          <div class="g-n">Assumes ~230 bps FX tailwind</div>
+        </div>
+        <div class="g-card">
+          <div class="g-k">Gross Margin</div>
+          <div class="g-v">33.8%</div>
+          <div class="g-n">Y/Y gains in both segments</div>
+        </div>
+        <div class="g-card">
+          <div class="g-k">Operating Income</div>
+          <div class="g-v">€820M</div>
+          <div class="g-n">Incl. €6M Social Charges*</div>
+        </div>
+      </div>
+      <p class="small-note" style="margin-top:0; margin-bottom:18px;">
+        *Social Charges move roughly <strong>±€20M per ±10%</strong> change in Spotify’s share price relative to the Q3 2026 close ($487.38); FX outlook uses Q3 close USD:EUR = 0.8828.
+      </p>
+
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Monitoring Signal (Q4 2026 – 2027)</th>
+              <th style="text-align:left;">Why It Matters</th>
+              <th style="text-align:left;">What Would Confirm Pricing Power</th>
+              <th style="text-align:left;">Reversal Trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FXN ARPU ex-price-hike</strong></td>
+              <td class="left">Separates durable pricing power from lapping a one-time hike wave + FX tailwind.</td>
+              <td class="left">Price lift stays &gt;+€0.35/mo even as 2025/2026 hikes lap.</td>
+              <td class="left">Price lift compresses below +€0.20 while FXN ARPU stalls &lt;2%.</td>
+            </tr>
+            <tr>
+              <td><strong>Product / market mix drag</strong></td>
+              <td class="left">Tests whether net adds skew progressively lower-ARPU.</td>
+              <td class="left">Mix drag holds inside −€0.12 to −€0.16 despite RoW/LatAm adds.</td>
+              <td class="left">Mix drag widens past −€0.20/mo for two straight quarters.</td>
+            </tr>
+            <tr>
+              <td><strong>Ad-Supported GM &amp; pricing</strong></td>
+              <td class="left">Tests whether ad monetization is structural vs. impression volume alone.</td>
+              <td class="left">Segment GM holds ≥18% and ad pricing stops declining FXN.</td>
+              <td class="left">Ad-Supported GM slips back below 15% outside Q1 seasonality.</td>
+            </tr>
+            <tr>
+              <td><strong>Cohort / tier disclosure</strong></td>
+              <td class="left">Would eliminate the blind spot on Family/Duo dilution and overlap.</td>
+              <td class="left">Management discloses regional ARPU or active-paid overlap count.</td>
+              <td class="left">Heavy promotional trials drive sub beats without ARPU lift.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SCENE 6 — FILING MATRIX & OFFLINE CSV ═══════════════════ -->
+  <section class="scene" id="scene-6">
+    <div class="wrap">
+      <div class="scene-kicker">
+        <span class="scene-num">06</span>
+        <span>Primary Filing Matrix &amp; Reproducible Dataset</span>
+        <span class="chip fact">SEC EDGAR verified</span>
+      </div>
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
+        <div>
+          <h2 class="scene-title" style="margin-bottom:4px;">Eight-quarter SEC EDGAR ledger</h2>
+          <p class="scene-lead" style="margin-bottom:0;">
+            Every figure links directly to Spotify’s Exhibit 99.1 earnings update and matching Form 6-K / Form 20-F. Blank/undisclosed values render honestly as <strong>—</strong>.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="download-csv">Download quarterly.csv (SHA-256 pinned)</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="matrix" id="filing-table">
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th>Release</th>
+              <th>MAUs</th>
+              <th>Prem Subs</th>
+              <th>Ad MAUs</th>
+              <th>Overlap</th>
+              <th>Total Rev (€M)</th>
+              <th>Prem (€M)</th>
+              <th>Ad (€M)</th>
+              <th>Rev YoY / FXN</th>
+              <th>FX Adj (€M)*</th>
+              <th>GM%</th>
+              <th>OpInc (€M)</th>
+              <th>NetInc (€M)</th>
+              <th>ARPU (€)</th>
+              <th>ARPU YoY / FXN</th>
+              <th>Price / FX / Mix (€)</th>
+              <th>Basis</th>
+              <th>Sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-2024Q4">
+              <td class="mono-cell"><strong>2024Q4</strong></td><td class="mono-cell">2025-02-04</td><td>675</td><td>263</td><td>425</td><td class="mono-cell">+13</td>
+              <td>4,242</td><td>3,705</td><td>537</td><td class="mono-cell">+16% / +17%</td><td class="mono-cell">−58</td><td>32.2%</td><td>477</td><td>367</td>
+              <td class="mono-cell"><strong>4.85</strong></td><td class="mono-cell">+5% / +7%</td><td class="mono-cell">+0.39 / <span class="blank">—</span> / −0.11</td><td class="mono-cell">pre</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036125002936/ef20042791_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000163992025000003/ck0001639920-20241231.htm">20-F</a></td>
+            </tr>
+            <tr id="row-2025Q1">
+              <td class="mono-cell"><strong>2025Q1</strong></td><td class="mono-cell">2025-04-29</td><td>678</td><td>268</td><td>423</td><td class="mono-cell">+13</td>
+              <td>4,190</td><td>3,783</td><td>407</td><td class="mono-cell">+15% / +15%</td><td class="mono-cell">+9</td><td>31.6%</td><td>509</td><td>225</td>
+              <td class="mono-cell"><strong>4.73</strong></td><td class="mono-cell">+4% / +4%</td><td class="mono-cell">+0.31 / <span class="blank">—</span> / −0.13</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036125016186/ef20047937_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000163992025000006/spot-20250331x6xk.htm">6-K</a></td>
+            </tr>
+            <tr id="row-2025Q2">
+              <td class="mono-cell"><strong>2025Q2</strong></td><td class="mono-cell">2025-07-29</td><td>696</td><td>276</td><td>433</td><td class="mono-cell">+13</td>
+              <td>4,193</td><td>3,753</td><td>440</td><td class="mono-cell">+10% / +15%</td><td class="mono-cell">+169</td><td>31.5%</td><td>406</td><td class="neg">−86</td>
+              <td class="mono-cell"><strong>4.57</strong></td><td class="mono-cell neg">−1% / +3%</td><td class="mono-cell">+0.26 / −0.18 / −0.14</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036125027654/ef20052398_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000163992025000012/spot-20250630x6xk.htm">6-K</a></td>
+            </tr>
+            <tr id="row-2025Q3">
+              <td class="mono-cell"><strong>2025Q3</strong></td><td class="mono-cell">2025-11-04</td><td>713</td><td>281</td><td>446</td><td class="mono-cell">+14</td>
+              <td>4,272</td><td>3,835</td><td>437</td><td class="mono-cell">+7% / +12%</td><td class="mono-cell">+178</td><td>31.6%</td><td>582</td><td>899</td>
+              <td class="mono-cell"><strong>4.53</strong></td><td class="mono-cell neg">−4% / 0%</td><td class="mono-cell">+0.14 / −0.18 / −0.14</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036125040271/ef20057592_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000162828025048927/spot-20250930x6xk.htm">6-K</a></td>
+            </tr>
+            <tr id="row-2025Q4">
+              <td class="mono-cell"><strong>2025Q4</strong></td><td class="mono-cell">2026-02-10</td><td>751</td><td>290</td><td>476</td><td class="mono-cell">+15</td>
+              <td>4,531</td><td>4,020</td><td>511</td><td class="mono-cell">+7% / +13%</td><td class="mono-cell">+248</td><td>33.1%</td><td>701</td><td>1,174</td>
+              <td class="mono-cell"><strong>4.70</strong></td><td class="mono-cell neg">−3% / +2%</td><td class="mono-cell">+0.30 / −0.29 / −0.16</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036126004482/ef20065075_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm">20-F</a></td>
+            </tr>
+            <tr id="row-2026Q1">
+              <td class="mono-cell"><strong>2026Q1</strong></td><td class="mono-cell">2026-04-28</td><td>761</td><td>293</td><td>483</td><td class="mono-cell">+15</td>
+              <td>4,533</td><td>4,148</td><td>385</td><td class="mono-cell">+8% / +14%</td><td class="mono-cell">+250</td><td>33.0%</td><td>715</td><td>721</td>
+              <td class="mono-cell"><strong>4.76</strong></td><td class="mono-cell pos">+1% / +5.7%</td><td class="mono-cell">+0.42 / −0.24 / −0.15</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036126017211/ef20071303_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000162828026027951/spot-20260331x6xk.htm">6-K</a></td>
+            </tr>
+            <tr id="row-2026Q2">
+              <td class="mono-cell"><strong>2026Q2</strong></td><td class="mono-cell">2026-08-04</td><td>777</td><td>300</td><td>494</td><td class="mono-cell">+17</td>
+              <td>4,777</td><td>4,331</td><td>446</td><td class="mono-cell">+14% / +15%</td><td class="mono-cell">+30</td><td>33.4%</td><td>655</td><td>545</td>
+              <td class="mono-cell"><strong>4.89</strong></td><td class="mono-cell pos">+7% / +7.4%</td><td class="mono-cell">+0.49 / −0.02 / −0.14</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036126031044/ef20078867_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000162828026052543/spot-20260630x6xk.htm">6-K</a></td>
+            </tr>
+            <tr id="row-2026Q3">
+              <td class="mono-cell"><strong>2026Q3</strong></td><td class="mono-cell">2026-10-22</td><td>788</td><td>306</td><td>499</td><td class="mono-cell">+17</td>
+              <td>4,969</td><td>4,487</td><td>482</td><td class="mono-cell pos">+16% / +14%</td><td class="mono-cell">−81</td><td>33.0%</td><td>672</td><td>518</td>
+              <td class="mono-cell"><strong>4.95</strong></td><td class="mono-cell pos">+9.3% / +7.5%</td><td class="mono-cell">+0.48 / +0.08 / −0.14</td><td class="mono-cell">2026r</td>
+              <td><a href="https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm">EX-99.1</a> · <a href="https://www.sec.gov/Archives/edgar/data/1639920/000162828026066889/spot-20260930x6xk.htm">6-K</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">
+        *FX Adj (€M) uses the exact sign of Spotify’s filing reconciliation (“Foreign exchange effect on current-year revenue using prior-year rates”): negative (−81 in Q3 2026) = FX tailwind subtracted to compute FXN; positive (+178 in Q3 2025) = FX headwind added back. Basis: <code>pre</code> = pre-reclass FY2024 basis; <code>2026r</code> = effective Jan 1, 2026 segment reclassification (+€12M / +€13M / +€9M / +€7M transferred from Ad-Supported to Premium in Q1–Q4 2025). Original pre-reclass columns are preserved in <code>quarterly.csv</code>.
+      </p>
+
+      <noscript>
+        <div class="callout-amber" style="margin-top:16px;">
+          <strong>JavaScript disabled — static reading summary:</strong> All headline figures, Q3 2026 overlap (499M + 306M = 805M vs. 788M Total MAUs = +17M), Q3 2026 exact YoY bridge (€4,272M + €652M Premium + €45M Ad-Supported = €4,969M, residual €0), verbatim Form 6-K definitions, Q4 2026 guidance fence, and the complete 8-quarter SEC EDGAR ledger above remain fully readable without scripts. Interactive sliders and metric switches require JavaScript.
+        </div>
+      </noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+    <span>Built offline with <a href="../../../skills/data-storytelling/earnings/README.md">skills/data-storytelling/earnings/</a> · Zero external runtime dependencies, zero CDN fonts, zero network requests.</span>
+    <span class="mono" style="font-size:0.74rem;">Snapshot verified via SHA-256 in build.mjs</span>
+  </div>
+</footer>
+
+<script type="text/csv" id="dataset">quarter,period_end,release_date,segment_basis,mau_m,premium_subs_m,ad_supported_mau_m,rev_total_eur_m,rev_premium_eur_m,rev_ad_eur_m,rev_premium_orig_eur_m,rev_ad_orig_eur_m,rev_yoy_rep_pct,rev_yoy_fxn_pct,rev_fx_adj_eur_m,prem_yoy_rep_pct,prem_yoy_fxn_pct,prem_fx_adj_eur_m,ad_yoy_rep_pct,ad_yoy_fxn_pct,ad_fx_adj_eur_m,gross_profit_eur_m,gross_margin_pct,prem_gm_pct,ad_gm_pct,opex_eur_m,op_income_eur_m,op_margin_pct,net_income_eur_m,fcf_eur_m,cash_and_sti_eur_b,arpu_eur,arpu_yoy_rep_pct,arpu_yoy_fxn_pct,arpu_price_eur,arpu_fx_eur,arpu_mix_eur,report,kpi_filing
+2024Q4,2024-12-31,2025-02-04,pre_reclass,675,263,425,4242,3705,537,3705,537,16,17,-58,17,19,-62,7,6,4,1368,32.2,34.7,15.1,891,477,11.2,367,877,7.5,4.85,5,7,0.39,,-0.11,https://www.sec.gov/Archives/edgar/data/1639920/000114036125002936/ef20042791_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000163992025000003/ck0001639920-20241231.htm
+2025Q1,2025-03-31,2025-04-29,reclassified_2026,678,268,423,4190,3783,407,3771,419,15,15,9,16,16,0,8,5,9,1326,31.6,33.5,15.3,817,509,12.1,225,534,8.0,4.73,4,4,0.31,,-0.13,https://www.sec.gov/Archives/edgar/data/1639920/000114036125016186/ef20047937_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000163992025000006/spot-20250331x6xk.htm
+2025Q2,2025-06-30,2025-07-29,reclassified_2026,696,276,433,4193,3753,440,3740,453,10,15,169,12,16,145,-1,5,24,1320,31.5,33.1,18.3,914,406,9.7,-86,700,8.4,4.57,-1,3,0.26,-0.18,-0.14,https://www.sec.gov/Archives/edgar/data/1639920/000114036125027654/ef20052398_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000163992025000012/spot-20250630x6xk.htm
+2025Q3,2025-09-30,2025-11-04,reclassified_2026,713,281,446,4272,3835,437,3826,446,7,12,178,9,13,152,-6,0,26,1351,31.6,33.2,18.4,769,582,13.6,899,806,9.1,4.53,-4,0,0.14,-0.18,-0.14,https://www.sec.gov/Archives/edgar/data/1639920/000114036125040271/ef20057592_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000162828025048927/spot-20250930x6xk.htm
+2025Q4,2025-12-31,2026-02-10,reclassified_2026,751,290,476,4531,4020,511,4013,518,7,13,248,8,14,206,-4,4,42,1499,33.1,34.8,19.5,798,701,15.5,1174,834,9.5,4.70,-3,2,0.30,-0.29,-0.16,https://www.sec.gov/Archives/edgar/data/1639920/000114036126004482/ef20065075_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm
+2026Q1,2026-03-31,2026-04-28,reclassified_2026,761,293,483,4533,4148,385,,,8,14,250,10,15,214,-5,3,36,1495,33.0,34.8,13.0,780,715,15.8,721,824,8.8,4.76,1,5.7,0.42,-0.24,-0.15,https://www.sec.gov/Archives/edgar/data/1639920/000114036126017211/ef20071303_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000162828026027951/spot-20260331x6xk.htm
+2026Q2,2026-06-30,2026-08-04,reclassified_2026,777,300,494,4777,4331,446,,,14,15,30,15,16,22,1,3,8,1596,33.4,34.9,19.1,941,655,13.7,545,797,9.4,4.89,7,7.4,0.49,-0.02,-0.14,https://www.sec.gov/Archives/edgar/data/1639920/000114036126031044/ef20078867_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000162828026052543/spot-20260630x6xk.htm
+2026Q3,2026-09-30,2026-10-22,reclassified_2026,788,306,499,4969,4487,482,,,16,14,-81,17,15,-74,10,9,-7,1639,33.0,34.5,18.7,967,672,13.5,518,735,9.9,4.95,9.3,7.5,0.48,0.08,-0.14,https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1639920/000162828026066889/spot-20260930x6xk.htm
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const rawCsv = document.getElementById('dataset').textContent;
+
+  // Minimal RFC-4180 CSV parser matching our plain unquoted numeric/URL CSV
+  function parseCsv(text) {
+    const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+    const headers = lines[0].split(',');
+    return lines.slice(1).map(line => {
+      const cells = line.split(',');
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = cells[i] ?? ''; });
+      return obj;
+    });
+  }
+
+  const data = parseCsv(rawCsv).map(r => ({
+    ...r,
+    mau_m: +r.mau_m,
+    premium_subs_m: +r.premium_subs_m,
+    ad_supported_mau_m: +r.ad_supported_mau_m,
+    rev_total_eur_m: +r.rev_total_eur_m,
+    rev_premium_eur_m: +r.rev_premium_eur_m,
+    rev_ad_eur_m: +r.rev_ad_eur_m,
+    rev_yoy_rep_pct: +r.rev_yoy_rep_pct,
+    rev_yoy_fxn_pct: +r.rev_yoy_fxn_pct,
+    rev_fx_adj_eur_m: +r.rev_fx_adj_eur_m,
+    prem_fx_adj_eur_m: +r.prem_fx_adj_eur_m,
+    ad_fx_adj_eur_m: +r.ad_fx_adj_eur_m,
+    gross_profit_eur_m: +r.gross_profit_eur_m,
+    gross_margin_pct: +r.gross_margin_pct,
+    prem_gm_pct: +r.prem_gm_pct,
+    ad_gm_pct: +r.ad_gm_pct,
+    op_income_eur_m: +r.op_income_eur_m,
+    op_margin_pct: +r.op_margin_pct,
+    net_income_eur_m: +r.net_income_eur_m,
+    arpu_eur: +r.arpu_eur,
+    arpu_yoy_rep_pct: +r.arpu_yoy_rep_pct,
+    arpu_yoy_fxn_pct: +r.arpu_yoy_fxn_pct,
+    arpu_price_eur: +r.arpu_price_eur,
+    arpu_fx_eur: r.arpu_fx_eur === '' ? null : +r.arpu_fx_eur,
+    arpu_mix_eur: +r.arpu_mix_eur,
+    naive_arpu: (+r.rev_premium_eur_m) / (3 * (+r.premium_subs_m)),
+    overlap_m: (+r.ad_supported_mau_m) + (+r.premium_subs_m) - (+r.mau_m),
+  }));
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function clearSvg(svg, bg = '#ffffff') {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+    el('rect', { x: 0, y: 0, width: vb[2], height: vb[3], fill: bg }, svg);
+  }
+  const fmtSigned = (v, d = 0, pre = '') => `${v >= 0 ? '+' : '−'}${pre}${Math.abs(v).toFixed(d)}`;
+  const fmtEur = (v, d = 2) => `${v < 0 ? '−' : ''}€${Math.abs(v).toFixed(d)}`;
+  const fmtShortQ = q => `${q.slice(4)}'${q.slice(2, 4)}`;
+
+  /* ── SCENE 2A: MAU Overlap Selector ── */
+  const ovSelect = document.getElementById('ov-quarter');
+  function renderOverlap(idx) {
+    const r = data[idx];
+    const sum = r.ad_supported_mau_m + r.premium_subs_m;
+    const scaleMax = 830;
+    const barW = 516;
+    const px = v => (v / scaleMax) * barW;
+
+    const adW = px(r.ad_supported_mau_m);
+    const subW = px(r.premium_subs_m);
+    const totW = px(r.mau_m);
+    const gapW = Math.max(4, px(r.overlap_m));
+
+    document.getElementById('ov-badge').textContent = `${r.quarter} · +${r.overlap_m}M overlap`;
+    document.getElementById('ov-formula').textContent = `${r.ad_supported_mau_m}M + ${r.premium_subs_m}M = ${sum}M vs ${r.mau_m}M Total`;
+
+    document.getElementById('ov-bar-ad').setAttribute('width', adW.toFixed(1));
+    document.getElementById('ov-bar-sub').setAttribute('x', (16 + adW).toFixed(1));
+    document.getElementById('ov-bar-sub').setAttribute('width', subW.toFixed(1));
+    document.getElementById('ov-txt-ad').textContent = `Ad-Supported: ${r.ad_supported_mau_m}M`;
+    document.getElementById('ov-txt-sub').setAttribute('x', (24 + adW).toFixed(1));
+    document.getElementById('ov-txt-sub').textContent = `Prem: ${r.premium_subs_m}M`;
+    document.getElementById('ov-txt-sum').textContent = `${sum}M sum`;
+
+    document.getElementById('ov-bar-tot').setAttribute('width', totW.toFixed(1));
+    document.getElementById('ov-bar-gap').setAttribute('x', (16 + totW).toFixed(1));
+    document.getElementById('ov-bar-gap').setAttribute('width', gapW.toFixed(1));
+    document.getElementById('ov-txt-tot').textContent = `Deduplicated Total MAUs: ${r.mau_m}M`;
+    document.getElementById('ov-txt-gap').textContent = `+${r.overlap_m}M excess`;
+    document.getElementById('ov-footnote').textContent =
+      `Exact split of the ${r.overlap_m}M gap (30-day tier switchers vs. grace-period/inactive paid accounts) is NOT disclosed.`;
+  }
+  ovSelect.addEventListener('change', e => renderOverlap(+e.target.value));
+  renderOverlap(7);
+
+  /* ── SCENE 2B: Reported ARPU vs Naive Period-End Shortcut ── */
+  function renderArpuDrift() {
+    const svg = document.getElementById('arpu-drift-svg');
+    clearSvg(svg);
+    const W = 560, H = 278, L = 46, R = 16, T = 36, B = 48;
+    const pW = W - L - R, pH = H - T - B;
+    const yMin = 4.40, yMax = 5.05;
+    const xOf = i => L + (i / (data.length - 1)) * pW;
+    const yOf = v => T + ((yMax - v) / (yMax - yMin)) * pH;
+
+    // Legend
+    el('circle', { cx: 48, cy: 16, r: 4, fill: '#1d4ed8' }, svg);
+    el('text', { x: 58, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#1d4ed8' }, svg).textContent = 'Reported ARPU (avg daily subs)';
+    el('rect', { x: 278, y: 12, width: 8, height: 8, fill: '#ffffff', stroke: '#b45309', 'stroke-width': 1.8 }, svg);
+    el('text', { x: 292, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#9a4208' }, svg).textContent = 'Naive: Seg Rev ÷ (3 × End Subs)';
+
+    // Grid
+    for (let v = 4.4; v <= 5.05; v += 0.15) {
+      const y = yOf(v);
+      el('line', { x1: L, y1: y, x2: W - R, y2: y, stroke: '#dce1ea', 'stroke-width': 1 }, svg);
+      el('text', { x: L - 6, y: y + 3, 'text-anchor': 'end', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, fill: '#4b5563' }, svg).textContent = `€${v.toFixed(2)}`;
+    }
+
+    // Drift stems
+    data.forEach((d, i) => {
+      const x = xOf(i);
+      const yRep = yOf(d.arpu_eur);
+      const yNai = yOf(d.naive_arpu);
+      const inverted = d.naive_arpu > d.arpu_eur;
+      el('line', { x1: x, y1: yRep, x2: x, y2: yNai, stroke: inverted ? '#991b1b' : '#b45309', 'stroke-width': 2.2 }, svg);
+    });
+
+    // Lines
+    const repPath = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(d.arpu_eur).toFixed(1)}`).join(' ');
+    const naiPath = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(d.naive_arpu).toFixed(1)}`).join(' ');
+    el('path', { d: repPath, fill: 'none', stroke: '#1d4ed8', 'stroke-width': 2.2 }, svg);
+    el('path', { d: naiPath, fill: 'none', stroke: '#b45309', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, svg);
+
+    // Points & delta tags
+    data.forEach((d, i) => {
+      const x = xOf(i);
+      const yRep = yOf(d.arpu_eur);
+      const yNai = yOf(d.naive_arpu);
+      const diff = d.naive_arpu - d.arpu_eur;
+      el('circle', { cx: x, cy: yRep, r: 4, fill: '#1d4ed8' }, svg);
+      el('rect', { x: x - 3.5, y: yNai - 3.5, width: 7, height: 7, fill: '#ffffff', stroke: diff > 0 ? '#991b1b' : '#b45309', 'stroke-width': 1.6 }, svg);
+
+      // X axis labels
+      el('text', { x, y: H - 24, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, fill: '#14181f' }, svg).textContent = fmtShortQ(d.quarter);
+      el('text', { x, y: H - 10, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 8.5, fill: diff > 0 ? '#991b1b' : '#9a4208', 'font-weight': 700 }, svg).textContent = fmtSigned(diff, 2, '€');
+
+      if (i === 0 || i === 3 || i === 7) {
+        const yLab = i === 3 ? yNai - 13 : yRep - 12;
+        const anc = i === 0 ? 'start' : (i === 7 ? 'end' : 'middle');
+        el('text', { x, y: yLab, 'text-anchor': anc, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, 'font-weight': 700, fill: i === 3 ? '#991b1b' : '#1d4ed8' }, svg).textContent =
+          i === 3 ? `Inv +€0.02` : `€${d.arpu_eur.toFixed(2)}`;
+      }
+    });
+  }
+  renderArpuDrift();
+
+  /* ── SCENE 3: Plan & Geography Mix Simulator (Illustration Only) ── */
+  const BASE_P_A = 10.0, BASE_P_B = 3.0, BASE_S_B = 0.45;
+  const sShare = document.getElementById('sim-share');
+  const sLiftA = document.getElementById('sim-lift-a');
+  const sLiftB = document.getElementById('sim-lift-b');
+
+  function updateSim() {
+    const sB = +sShare.value / 100;
+    const sA = 1 - sB;
+    const baseSA = 1 - BASE_S_B;
+    const liftA = +sLiftA.value / 100;
+    const liftB = +sLiftB.value / 100;
+    const pA = BASE_P_A * (1 + liftA);
+    const pB = BASE_P_B * (1 + liftB);
+
+    const baseBlended = baseSA * BASE_P_A + BASE_S_B * BASE_P_B; // €6.85
+    const newBlended = sA * pA + sB * pB;
+    const netDelta = newBlended - baseBlended;
+    const netPct = (netDelta / baseBlended) * 100;
+
+    // Exact Kitagawa decomposition: Δ = rate(base mix) + mix(base prices) + interaction
+    const rateEffect = baseSA * (pA - BASE_P_A) + BASE_S_B * (pB - BASE_P_B);
+    const mixEffect = (sA - baseSA) * BASE_P_A + (sB - BASE_S_B) * BASE_P_B;
+    const interaction = (sA - baseSA) * (pA - BASE_P_A) + (sB - BASE_S_B) * (pB - BASE_P_B);
+
+    document.getElementById('sim-share-val').textContent = `${Math.round(sB * 100)}%`;
+    document.getElementById('sim-lift-a-val').textContent = `+${(liftA * 100).toFixed(1)}% (€${pA.toFixed(2)})`;
+    document.getElementById('sim-lift-b-val').textContent = `+${(liftB * 100).toFixed(1)}% (€${pB.toFixed(2)})`;
+
+    document.getElementById('sim-base-arpu').textContent = `€${baseBlended.toFixed(2)}`;
+    const newEl = document.getElementById('sim-new-arpu');
+    newEl.textContent = `€${newBlended.toFixed(2)}`;
+    newEl.className = `sim-box-v ${netDelta < -0.005 ? 'neg' : (netDelta > 0.005 ? 'pos' : '')}`;
+
+    const deltaEl = document.getElementById('sim-delta');
+    deltaEl.textContent = `${fmtSigned(netDelta, 2, '€')} (${netPct >= 0 ? '+' : '−'}${Math.abs(netPct).toFixed(1)}%)`;
+    deltaEl.className = `sim-box-v ${netDelta < -0.005 ? 'neg' : (netDelta > 0.005 ? 'pos' : '')}`;
+
+    const isParadox = liftA > 0 && liftB > 0 && netDelta < -0.001;
+    const verdict = document.getElementById('sim-verdict');
+    verdict.className = isParadox ? 'sim-verdict paradox' : 'sim-verdict';
+    if (isParadox) {
+      verdict.innerHTML =
+        `<strong>Simpson’s paradox active:</strong> Both tiers raised prices (+${(liftA * 100).toFixed(1)}% and +${(liftB * 100).toFixed(1)}%), adding <strong>${fmtSigned(rateEffect, 2, '€')}</strong> on constant mix — yet shifting ${Math.round((sB - BASE_S_B) * 100)} pp toward the lower-ARPU tier wiped out <strong>${fmtSigned(mixEffect + interaction, 2, '€')}</strong> in mix/interaction drag, pulling blended ARPU <em>down</em> to €${newBlended.toFixed(2)}.`;
+    } else if (Math.abs(sB - BASE_S_B) < 0.001) {
+      verdict.innerHTML =
+        `<strong>Mix held constant (${Math.round(BASE_S_B * 100)}%):</strong> With zero mix shift, the entire blended change (<strong>${fmtSigned(netDelta, 2, '€')}</strong>) equals pure tier price lifts.`;
+    } else {
+      verdict.innerHTML =
+        `<strong>Decomposed change:</strong> Rate effect <strong>${fmtSigned(rateEffect, 2, '€')}</strong> + mix shift <strong>${fmtSigned(mixEffect, 2, '€')}</strong> + interaction <strong>${fmtSigned(interaction, 2, '€')}</strong> = <strong>${fmtSigned(netDelta, 2, '€')}</strong> net blended ARPU.`;
+    }
+
+    // Draw Kitagawa bar chart
+    const svg = document.getElementById('sim-svg');
+    clearSvg(svg);
+    const items = [
+      { label: 'Tier Price Lift (rate)', val: rateEffect, color: '#1d4ed8' },
+      { label: 'Share Shift (mix)', val: mixEffect, color: '#b45309' },
+      { label: 'Price × Mix Interaction', val: interaction, color: '#475569' },
+      { label: 'Net Blended Δ ARPU', val: netDelta, color: netDelta < 0 ? '#991b1b' : '#14181f' },
+    ];
+    el('text', { x: 14, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#4b5563' }, svg).textContent = 'KITAGAWA DECOMPOSITION (€/MO CHANGE VS. BASELINE)';
+    const zeroX = 238, maxAbs = 2.4, halfW = 148;
+    el('line', { x1: zeroX, y1: 36, x2: zeroX, y2: 226, stroke: '#14181f', 'stroke-width': 1.2 }, svg);
+    el('text', { x: zeroX, y: 240, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9, fill: '#4b5563' }, svg).textContent = '€0.00';
+
+    items.forEach((it, i) => {
+      const y = 48 + i * 44;
+      const w = Math.min(halfW, (Math.abs(it.val) / maxAbs) * halfW);
+      const x = it.val >= 0 ? zeroX : zeroX - w;
+      if (i === 3) el('line', { x1: 14, y1: y - 10, x2: 446, y2: y - 10, stroke: '#d4dae4', 'stroke-width': 1 }, svg);
+      el('text', { x: 14, y: y + 17, 'font-family': 'Helvetica Neue, sans-serif', 'font-size': 11, 'font-weight': i === 3 ? 700 : 500, fill: '#14181f' }, svg).textContent = it.label;
+      el('rect', { x: x.toFixed(1), y, width: Math.max(1.5, w).toFixed(1), height: 24, fill: it.color, rx: 1 }, svg);
+      const tx = it.val >= 0 ? zeroX + w + 6 : zeroX - w - 6;
+      const anc = it.val >= 0 ? 'start' : 'end';
+      el('text', { x: tx.toFixed(1), y: y + 16, 'text-anchor': anc, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10.5, 'font-weight': 700, fill: it.color === '#b45309' ? '#9a4208' : it.color }, svg).textContent = fmtSigned(it.val, 2, '€');
+    });
+  }
+
+  [sShare, sLiftA, sLiftB].forEach(inp => inp.addEventListener('input', updateSim));
+  document.getElementById('sim-preset-paradox').addEventListener('click', () => {
+    sShare.value = 55; sLiftA.value = 5; sLiftB.value = 6; updateSim();
+  });
+  document.getElementById('sim-preset-flat').addEventListener('click', () => {
+    sShare.value = 45; sLiftA.value = 5; sLiftB.value = 6; updateSim();
+  });
+  document.getElementById('sim-reset').addEventListener('click', () => {
+    sShare.value = 55; sLiftA.value = 5; sLiftB.value = 6; updateSim();
+  });
+  updateSim();
+
+  /* ── SCENE 4A: 8-Quarter Telemetry Explorer ── */
+  let activeMetric = 'arpu_eur';
+  let activeQ = 7;
+
+  const metricMeta = {
+    arpu_eur: 'Premium ARPU (€/mo)',
+    arpu_yoy: 'ARPU YoY % — Reported vs. FX-Neutral',
+    arpu_bridge: 'ARPU YoY € Bridge — Price / FX / Mix',
+    revenue: 'Total, Premium & Ad-Supported Revenue (€M)',
+    margins: 'Consolidated, Premium & Ad-Supported Gross Margin %',
+    users: 'Total MAUs, Ad-Supported MAUs & Premium Subscribers (M)',
+  };
+
+  function updateReadout(idx) {
+    const r = data[idx];
+    document.getElementById('hist-q-label').textContent = r.quarter;
+    const set = (n, k, v) => {
+      document.getElementById(`rb${n}-k`).textContent = k;
+      document.getElementById(`rb${n}-v`).textContent = v;
+    };
+    if (activeMetric === 'revenue') {
+      set(1, 'Total Rev', `€${r.rev_total_eur_m.toLocaleString()}M`);
+      set(2, 'Premium / Ad', `€${r.rev_premium_eur_m.toLocaleString()} / €${r.rev_ad_eur_m}`);
+      set(3, 'YoY Rep / FXN', `+${r.rev_yoy_rep_pct}% / +${r.rev_yoy_fxn_pct}%`);
+      set(4, 'FX Effect', `${r.rev_fx_adj_eur_m < 0 ? 'Tailwind +' : 'Headwind −'}€${Math.abs(r.rev_fx_adj_eur_m)}M`);
+    } else if (activeMetric === 'margins') {
+      set(1, 'Gross Margin', `${r.gross_margin_pct.toFixed(1)}%`);
+      set(2, 'Op Margin', `${r.op_margin_pct.toFixed(1)}%`);
+      set(3, 'Prem / Ad GM', `${r.prem_gm_pct.toFixed(1)}% / ${r.ad_gm_pct.toFixed(1)}%`);
+      set(4, 'Op Income', `€${r.op_income_eur_m}M`);
+    } else if (activeMetric === 'users') {
+      set(1, 'Total MAUs', `${r.mau_m}M`);
+      set(2, 'Premium Subs', `${r.premium_subs_m}M`);
+      set(3, 'Ad-Supp MAUs', `${r.ad_supported_mau_m}M`);
+      set(4, 'MAU Overlap', `+${r.overlap_m}M excess`);
+    } else {
+      const fxTxt = r.arpu_fx_eur === null ? 'n/d' : fmtSigned(r.arpu_fx_eur, 2, '€');
+      set(1, 'ARPU', `€${r.arpu_eur.toFixed(2)}`);
+      set(2, 'YoY Rep / FXN', `${fmtSigned(r.arpu_yoy_rep_pct, r.arpu_yoy_rep_pct % 1 ? 1 : 0)}% / ${fmtSigned(r.arpu_yoy_fxn_pct, r.arpu_yoy_fxn_pct % 1 ? 1 : 0)}%`);
+      set(3, 'Price / FX / Mix', `${fmtSigned(r.arpu_price_eur, 2, '€')} / ${fxTxt} / ${fmtSigned(r.arpu_mix_eur, 2, '€')}`);
+      set(4, 'Segment Basis', r.segment_basis === 'pre_reclass' ? 'Pre-reclass' : '2026 reclass');
+    }
+  }
+
+  function drawLineSeries(svg, series, yMin, yMax, yFmt) {
+    const W = 640, H = 285, L = 52, R = 20, T = 40, B = 42;
+    const pW = W - L - R, pH = H - T - B;
+    const xOf = i => L + (i / (data.length - 1)) * pW;
+    const yOf = v => T + ((yMax - v) / (yMax - yMin)) * pH;
+
+    // Legend
+    let lx = L;
+    series.forEach(s => {
+      el('line', { x1: lx, y1: 16, x2: lx + 16, y2: 16, stroke: s.color, 'stroke-width': 2.5, 'stroke-dasharray': s.dash || '' }, svg);
+      const t = el('text', { x: lx + 21, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: s.color }, svg);
+      t.textContent = s.label;
+      lx += 21 + s.label.length * 6.5 + 16;
+    });
+
+    // Horizontal grid
+    const steps = 4;
+    for (let k = 0; k <= steps; k++) {
+      const v = yMin + (k / steps) * (yMax - yMin);
+      const y = yOf(v);
+      el('line', { x1: L, y1: y, x2: W - R, y2: y, stroke: Math.abs(v) < 1e-6 ? '#14181f' : '#dce1ea', 'stroke-width': Math.abs(v) < 1e-6 ? 1.3 : 1 }, svg);
+      el('text', { x: L - 7, y: y + 3.5, 'text-anchor': 'end', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, fill: '#4b5563' }, svg).textContent = yFmt(v);
+    }
+
+    // Vertical focus cursor
+    el('line', { x1: xOf(activeQ), y1: T, x2: xOf(activeQ), y2: H - B, stroke: '#1d4ed8', 'stroke-width': 1, 'stroke-dasharray': '3,3', opacity: 0.55 }, svg);
+
+    // Paths & points
+    series.forEach(s => {
+      const dStr = s.values.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+      el('path', { d: dStr, fill: 'none', stroke: s.color, 'stroke-width': 2.2, 'stroke-dasharray': s.dash || '' }, svg);
+      s.values.forEach((v, i) => {
+        const isFocus = i === activeQ;
+        const isPreReclass = s.markPre && data[i].segment_basis === 'pre_reclass';
+        el('circle', {
+          cx: xOf(i), cy: yOf(v), r: isFocus ? 5.2 : 3.5,
+          fill: isPreReclass ? '#ffffff' : s.color,
+          stroke: isPreReclass ? s.color : '#ffffff',
+          'stroke-width': isPreReclass ? 2 : 1.2,
+        }, svg);
+        if (isFocus || (s.endLabels && (i === 0 || i === 3 || i === 7))) {
+          const dy = s.labelOffset !== undefined ? s.labelOffset : -9;
+          el('text', {
+            x: xOf(i), y: yOf(v) + dy,
+            'text-anchor': i === 0 ? 'start' : (i === 7 ? 'end' : 'middle'),
+            'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, 'font-weight': 700, fill: s.color,
+          }, svg).textContent = s.ptFmt ? s.ptFmt(v) : yFmt(v);
+        }
+      });
+    });
+
+    // X axis labels
+    data.forEach((d, i) => {
+      el('text', {
+        x: xOf(i), y: H - 18, 'text-anchor': 'middle',
+        'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.8,
+        'font-weight': i === activeQ ? 700 : 400,
+        fill: i === activeQ ? '#1d4ed8' : '#14181f',
+      }, svg).textContent = fmtShortQ(d.quarter);
+    });
+  }
+
+  function renderHistory() {
+    const svg = document.getElementById('history-svg');
+    clearSvg(svg);
+    document.getElementById('hist-subtitle').textContent = metricMeta[activeMetric];
+    updateReadout(activeQ);
+
+    if (activeMetric === 'arpu_eur') {
+      drawLineSeries(svg, [
+        { label: 'Reported ARPU (€/mo)', values: data.map(d => d.arpu_eur), color: '#1d4ed8', endLabels: true, ptFmt: v => `€${v.toFixed(2)}` },
+      ], 4.4, 5.1, v => `€${v.toFixed(2)}`);
+    } else if (activeMetric === 'arpu_yoy') {
+      drawLineSeries(svg, [
+        { label: 'Reported YoY %', values: data.map(d => d.arpu_yoy_rep_pct), color: '#1d4ed8', endLabels: true, labelOffset: -10, ptFmt: v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(v % 1 ? 1 : 0)}%` },
+        { label: 'FX-Neutral YoY %', values: data.map(d => d.arpu_yoy_fxn_pct), color: '#b45309', dash: '5,3', endLabels: true, labelOffset: 15, ptFmt: v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(v % 1 ? 1 : 0)}%` },
+      ], -6, 12, v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}%`);
+    } else if (activeMetric === 'arpu_bridge') {
+      const W = 640, H = 285, L = 52, R = 20, T = 40, B = 48;
+      const pW = W - L - R, pH = H - T - B;
+      const yMin = -0.52, yMax = 0.62;
+      const yOf = v => T + ((yMax - v) / (yMax - yMin)) * pH;
+      const zeroY = yOf(0);
+      const slot = pW / data.length;
+
+      // Legend
+      el('rect', { x: L, y: 11, width: 10, height: 10, fill: '#1d4ed8' }, svg);
+      el('text', { x: L + 14, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#1d4ed8' }, svg).textContent = 'Price (€)';
+      el('rect', { x: L + 86, y: 11, width: 10, height: 10, fill: '#64748b' }, svg);
+      el('text', { x: L + 100, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#334155' }, svg).textContent = 'FX (€, blank=n/d)';
+      el('rect', { x: L + 224, y: 11, width: 10, height: 10, fill: '#b45309' }, svg);
+      el('text', { x: L + 238, y: 20, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#9a4208' }, svg).textContent = 'Product/Market Mix (€)';
+
+      for (let v = -0.4; v <= 0.61; v += 0.2) {
+        const y = yOf(v);
+        el('line', { x1: L, y1: y, x2: W - R, y2: y, stroke: Math.abs(v) < 0.01 ? '#14181f' : '#dce1ea', 'stroke-width': Math.abs(v) < 0.01 ? 1.4 : 1 }, svg);
+        el('text', { x: L - 7, y: y + 3.5, 'text-anchor': 'end', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, fill: '#4b5563' }, svg).textContent = `${v >= 0 ? '+' : '−'}€${Math.abs(v).toFixed(2)}`;
+      }
+
+      data.forEach((d, i) => {
+        const cx = L + slot * (i + 0.5);
+        if (i === activeQ) el('rect', { x: L + slot * i + 2, y: T, width: slot - 4, height: pH, fill: '#eff6ff', opacity: 0.7 }, svg);
+        const bw = 13;
+        // Price bar (positive)
+        const py = yOf(d.arpu_price_eur);
+        el('rect', { x: cx - bw - 6, y: py, width: bw, height: zeroY - py, fill: '#1d4ed8' }, svg);
+        // FX bar (if disclosed)
+        if (d.arpu_fx_eur !== null) {
+          const fy = d.arpu_fx_eur >= 0 ? yOf(d.arpu_fx_eur) : zeroY;
+          const fh = Math.max(2, Math.abs(yOf(d.arpu_fx_eur) - zeroY));
+          el('rect', { x: cx - 6, y: fy, width: bw, height: fh, fill: '#64748b' }, svg);
+        } else {
+          el('text', { x: cx, y: zeroY + 12, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 7.5, fill: '#4b5563' }, svg).textContent = 'n/d';
+        }
+        // Mix bar (negative)
+        const mh = Math.abs(yOf(d.arpu_mix_eur) - zeroY);
+        el('rect', { x: cx + 7, y: zeroY, width: bw, height: mh, fill: '#b45309' }, svg);
+        el('text', { x: cx, y: H - 22, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.8, 'font-weight': i === activeQ ? 700 : 400, fill: i === activeQ ? '#1d4ed8' : '#14181f' }, svg).textContent = fmtShortQ(d.quarter);
+      });
+    } else if (activeMetric === 'revenue') {
+      drawLineSeries(svg, [
+        { label: 'Total (€M)', values: data.map(d => d.rev_total_eur_m), color: '#14181f', endLabels: true, ptFmt: v => `€${v}` },
+        { label: 'Premium (€M)', values: data.map(d => d.rev_premium_eur_m), color: '#1d4ed8', markPre: true, endLabels: true, labelOffset: 15, ptFmt: v => `€${v}` },
+        { label: 'Ad-Supported (€M)', values: data.map(d => d.rev_ad_eur_m), color: '#b45309', markPre: true, endLabels: true, ptFmt: v => `€${v}` },
+      ], 0, 5600, v => `€${(v / 1000).toFixed(1)}B`);
+    } else if (activeMetric === 'margins') {
+      drawLineSeries(svg, [
+        { label: 'Premium GM %', values: data.map(d => d.prem_gm_pct), color: '#1d4ed8', markPre: true, endLabels: true, ptFmt: v => `${v.toFixed(1)}%` },
+        { label: 'Total GM %', values: data.map(d => d.gross_margin_pct), color: '#14181f', endLabels: true, labelOffset: 15, ptFmt: v => `${v.toFixed(1)}%` },
+        { label: 'Ad-Supported GM %', values: data.map(d => d.ad_gm_pct), color: '#b45309', markPre: true, endLabels: true, ptFmt: v => `${v.toFixed(1)}%` },
+        { label: 'Op Margin %', values: data.map(d => d.op_margin_pct), color: '#475569', dash: '4,3', endLabels: true, ptFmt: v => `${v.toFixed(1)}%` },
+      ], 6, 40, v => `${v.toFixed(0)}%`);
+    } else if (activeMetric === 'users') {
+      drawLineSeries(svg, [
+        { label: 'Total MAUs (M)', values: data.map(d => d.mau_m), color: '#14181f', endLabels: true, ptFmt: v => `${v}M` },
+        { label: 'Ad-Supported MAUs (M)', values: data.map(d => d.ad_supported_mau_m), color: '#334155', endLabels: true, ptFmt: v => `${v}M` },
+        { label: 'Premium Subs (M)', values: data.map(d => d.premium_subs_m), color: '#1d4ed8', endLabels: true, ptFmt: v => `${v}M` },
+      ], 200, 840, v => `${v}M`);
+    }
+  }
+
+  document.querySelectorAll('.hist-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hist-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeMetric = btn.dataset.metric;
+      renderHistory();
+    });
+  });
+  document.getElementById('hist-quarter').addEventListener('input', e => {
+    activeQ = +e.target.value;
+    renderHistory();
+  });
+  renderHistory();
+
+  /* ── SCENE 4B: Exact Additive YoY Revenue Bridge ── */
+  function renderBridge(idx) {
+    const prior = data[idx - 4];
+    const curr = data[idx];
+    const dPrem = curr.rev_premium_eur_m - prior.rev_premium_eur_m;
+    const dAd = curr.rev_ad_eur_m - prior.rev_ad_eur_m;
+    const dTot = curr.rev_total_eur_m - prior.rev_total_eur_m;
+    const resid = (dPrem + dAd) - dTot;
+
+    const svg = document.getElementById('bridge-svg');
+    clearSvg(svg);
+    const W = 440, H = 265, L = 48, R = 16, T = 36, B = 48;
+    const pW = W - L - R, pH = H - T - B;
+    const maxV = Math.max(prior.rev_total_eur_m, curr.rev_total_eur_m) * 1.12;
+    const yOf = v => T + ((maxV - v) / maxV) * pH;
+    const baseY = yOf(0);
+    const colW = 68, stepX = pW / 4;
+
+    el('text', { x: L, y: 18, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: '#4b5563' }, svg).textContent =
+      `ADDITIVE BRIDGE: ${prior.quarter} → ${curr.quarter} (€M)`;
+
+    for (let v = 0; v <= maxV; v += 1500) {
+      const y = yOf(v);
+      el('line', { x1: L, y1: y, x2: W - R, y2: y, stroke: v === 0 ? '#14181f' : '#dce1ea', 'stroke-width': v === 0 ? 1.3 : 1 }, svg);
+      el('text', { x: L - 6, y: y + 3.5, 'text-anchor': 'end', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9, fill: '#4b5563' }, svg).textContent = `€${v}`;
+    }
+
+    const r1 = prior.rev_total_eur_m;
+    const r2 = r1 + dPrem;
+    const bars = [
+      { label: prior.quarter, lo: 0, hi: r1, fill: '#334155', txt: `€${r1.toLocaleString()}` },
+      { label: 'Premium Δ', lo: Math.min(r1, r2), hi: Math.max(r1, r2), fill: '#1d4ed8', txt: fmtSigned(dPrem, 0, '€') },
+      { label: 'Ad-Supp Δ', lo: Math.min(r2, curr.rev_total_eur_m), hi: Math.max(r2, curr.rev_total_eur_m), fill: dAd >= 0 ? '#b45309' : '#991b1b', txt: fmtSigned(dAd, 0, '€') },
+      { label: curr.quarter, lo: 0, hi: curr.rev_total_eur_m, fill: '#14181f', txt: `€${curr.rev_total_eur_m.toLocaleString()}` },
+    ];
+
+    bars.forEach((b, i) => {
+      const x = L + stepX * i + (stepX - colW) / 2;
+      const yTop = yOf(b.hi);
+      const yBot = yOf(b.lo);
+      const h = Math.max(3, yBot - yTop);
+      el('rect', { x, y: yTop, width: colW, height: h, fill: b.fill }, svg);
+      if (i === 0) el('line', { x1: x + colW, y1: yOf(r1), x2: x + stepX, y2: yOf(r1), stroke: '#9aa4b4', 'stroke-dasharray': '3,2' }, svg);
+      if (i === 1) el('line', { x1: x + colW, y1: yOf(r2), x2: x + stepX, y2: yOf(r2), stroke: '#9aa4b4', 'stroke-dasharray': '3,2' }, svg);
+      if (i === 2) el('line', { x1: x + colW, y1: yOf(curr.rev_total_eur_m), x2: x + stepX, y2: yOf(curr.rev_total_eur_m), stroke: '#9aa4b4', 'stroke-dasharray': '3,2' }, svg);
+      el('text', { x: x + colW / 2, y: yTop - 6, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 10, 'font-weight': 700, fill: b.fill === '#b45309' ? '#9a4208' : b.fill }, svg).textContent = b.txt;
+      el('text', { x: x + colW / 2, y: H - 22, 'text-anchor': 'middle', 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.8, 'font-weight': 700, fill: '#14181f' }, svg).textContent = b.label;
+    });
+
+    document.getElementById('bridge-resid').textContent = `Residual: €${resid}M`;
+    const fxLabel = curr.rev_fx_adj_eur_m < 0
+      ? `FX tailwind +€${Math.abs(curr.rev_fx_adj_eur_m)}M`
+      : `FX headwind −€${curr.rev_fx_adj_eur_m}M`;
+    document.getElementById('bridge-summary').innerHTML =
+      `<strong>${prior.quarter} → ${curr.quarter}:</strong> €${r1.toLocaleString()}M ${fmtSigned(dPrem, 0, '€')}M (Premium) ${fmtSigned(dAd, 0, '€')}M (Ad-Supported) = <strong>€${curr.rev_total_eur_m.toLocaleString()}M</strong> (+${curr.rev_yoy_rep_pct}% rep / +${curr.rev_yoy_fxn_pct}% FXN; ${fxLabel}).`;
+
+    const basisNote = document.getElementById('bridge-basis-note');
+    if (prior.segment_basis !== curr.segment_basis) {
+      basisNote.style.display = 'block';
+      basisNote.innerHTML = '<strong>€7M basis note:</strong> 2024Q4 is pre-reclass (€3,705M / €537M), whereas 2025Q4 uses the Jan 1, 2026 reclassified split (€4,020M / €511M vs. orig €4,013M / €518M). Total Revenue delta (+€289M) is unaffected.';
+    } else {
+      basisNote.style.display = 'none';
+    }
+  }
+
+  document.querySelectorAll('.bridge-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.bridge-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderBridge(+btn.dataset.idx);
+    });
+  });
+  renderBridge(7);
+
+  /* ── Offline Byte-Identical CSV Download ── */
+  document.getElementById('download-csv').addEventListener('click', () => {
+    const blob = new Blob([rawCsv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'spotify-quarterly.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body>
+</html>

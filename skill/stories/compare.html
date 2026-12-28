@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give them the same time · Data Storytelling Toolkit</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="plots.css"><link rel="stylesheet" href="compare.css">
+</head><body>
+<header><div class="wrap head">
+<a class="brand" id="home" href="../index.html"><img src="mark.svg" alt="" width="35" height="35">Data Storytelling <span>Toolkit</span></a>
+<nav id="books" aria-label="Examples"><button data-case="mary">St. Mary’s</button><button data-case="mit">MIT</button><button data-case="theatre">Theatre</button><button data-case="sample">Practice</button></nav>
+<button id="custom" class="pill primary">Use your CSV</button></div></header>
+<main>
+<section class="hall"><div class="wrap opening">
+<article><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1>
+<p id="question"></p>
+<div id="modes" class="links"><button id="snapshot" aria-pressed="true">Latest figures</button><button id="align" aria-pressed="false">Give both the same time</button></div>
+<div id="response" role="status"><span id="gap"></span><p id="verdict"></p></div>
+</article>
+<figure><div id="seats"></div><figcaption id="key"></figcaption></figure>
+</div></section>
+<section class="wrap proof" id="proof">
+<article>
+<p class="kicker">Choose the question</p>
+<h2 id="turn"></h2><p class="explain" id="story"></p>
+<label id="agelabel" for="age">Time since entry</label><select id="age"></select>
+<label for="threshold">Smallest gap worth acting on</label>
+<div class="links"><input id="threshold" type="number" min="0" max="100" step="any" required value="1"><span>percentage points</span></div>
+<p class="note">Set this before comparing the groups. A gap exactly at the threshold qualifies.</p>
+<p class="error" id="invalid" role="alert"></p>
+</article>
+<div><div id="chart"></div><div id="required" hidden></div></div>
+</section>
+<section class="take"><div class="wrap brief">
+<div><p class="kicker">Decision brief</p><h2 id="lead" aria-live="polite"></h2><p id="numbers"></p><p id="check" class="note"></p></div>
+<div><p id="action"></p><p id="limit" class="note"></p>
+<div class="links"><button id="report" class="pill primary">Download HTML brief</button><button id="memo" class="pill">Save notes</button><button class="pill" id="print">Print story</button></div>
+</div></div></section>
+<section class="wrap trail"><h2>Check the evidence</h2><p id="method"></p><div class="links" id="refs"></div>
+<details><summary>Show counts and comparison rules</summary><div id="rows"></div><p id="rules"></p></details>
+<div class="links"><button id="download" class="pill">Download example CSV</button><a id="why" href="atlas.html#cohort">Explore the storytelling technique</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="form"><div class="row"><h2 id="editTitle">Compare two groups</h2><button id="close" type="button" class="close" aria-label="Close">×</button></div>
+<p>Put the reference group first. Use a fixed starting size for each group. Age is time since entry, from 0 to 120. Leave unobserved counts blank. Enter zero only for a measured zero.</p>
+<div class="links"><label>Outcome<input id="metric" required maxlength="60" value="Retained"></label>
+<label>Time unit<select id="unit"><option>Month</option><option>Week</option><option>Day</option><option>Quarter</option><option>Year</option><option>Period</option></select></label></div>
+<label>Choose a CSV file<input id="file" type="file" accept=".csv,text/csv"></label>
+<label>Or paste your CSV<textarea id="csv" spellcheck="false" rows="7" required placeholder="cohort,age,base,count"></textarea></label>
+<p class="note">Calculations run here in your browser. A saved brief includes group names and source counts.</p>
+<div class="error" id="error" role="alert"></div>
+<div class="links"><button class="pill primary" type="submit" id="apply">Build my story</button><button type="button" class="plain" id="template">Download template</button></div></form></dialog>
+<script src="../atlas/d3.min.js"></script><script src="../atlas/core.js"></script><script src="../atlas/business.js"></script><script src="charts.js"></script>
+<script src="match.js"></script><script src="cohorts.js"></script><script src="compare.js"></script>
+</body></html>

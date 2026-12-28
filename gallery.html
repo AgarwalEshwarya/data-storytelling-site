@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart-Craft Gallery · Data Storytelling Toolkit</title>
+  <meta name="description" content="Explore live charts for subscriber retention, experimental uncertainty, and warehouse capacity. Inspect the evidence behind each synthetic example.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/player.css">
+  <link rel="stylesheet" href="assets/css/gallery-showcase.css">
+  <style>
+    .craft-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 900px) {
+      .craft-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .chart-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 0.25rem;
+    }
+    .chart-card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .chart-card-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-normal {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge-difficult {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .chart-mount-area {
+      min-height: 380px;
+      position: relative;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--border-subtle);
+    }
+    .craft-improvements {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: var(--bg-card-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--accent-cyan);
+    }
+    .craft-improvements strong {
+      color: var(--text-main);
+    }
+    .craft-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    @media (max-width: 768px) {
+      .craft-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    .comparison-box {
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .box-before {
+      background: rgba(244, 63, 94, 0.06);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+    .box-before h4 {
+      color: var(--accent-rose);
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+    }
+    .box-after {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .box-after h4 {
+      color: var(--accent-emerald);
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+    }
+    .theme-switch-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body class="gallery-page" data-theme="dark">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-link" aria-label="Data Storytelling Toolkit Home">
+        <span class="brand-badge">DST</span>
+        <span>Data Storytelling Toolkit</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="examples.html" class="nav-link">Examples</a></li>
+          <li><a href="gallery.html" class="nav-link active" aria-current="page">Chart Craft</a></li>
+          <li><a href="getting-started.html" class="nav-link">Getting Started</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="getting-started.html" class="btn btn-primary btn-sm">Run Locally</a>
+        <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="gallery-intro" aria-labelledby="gallery-title">
+      <div class="container gallery-intro-inner">
+        <div>
+          <p class="gallery-kicker">The toolkit in practice</p>
+          <h1 id="gallery-title">Chart-Craft Gallery</h1>
+        </div>
+        <div class="gallery-intro-copy">
+          <p>Compare subscriber cohorts, read trial results, and find a warehouse’s bottleneck.</p>
+          <a class="gallery-link" href="#chart-lab">Jump to the chart lab <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-exhibits" id="featured-charts" aria-label="Interactive chart studies">
+      <div class="container gallery-exhibits-inner">
+        <aside class="gallery-case-index" aria-labelledby="gallery-case-title">
+          <h2 class="gallery-kicker" id="gallery-case-title">Choose a case</h2>
+          <div class="gallery-case-list" role="group" aria-labelledby="gallery-case-title">
+            <button class="gallery-case" type="button" data-gallery-case="cohort" aria-pressed="true" aria-controls="gallery-exhibit"
+                data-question="How much retention can we compare?"
+                data-scope="Active paying subscribers by months since signup, through April 2026.">
+              <svg class="gallery-case-icon" width="40" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <path d="M3 5h9v7H3zm12 0h9v7h-9zm12 0h9v7h-9zM3 15h9v7H3zm12 0h9v7h-9zM3 25h9v7H3z" fill="currentColor"/>
+                <path d="M27.5 15.5h8v6h-8zm-12 10h8v6h-8zm12 0h8v6h-8z" stroke="currentColor" stroke-dasharray="1.5 1.5"/>
+              </svg>
+              <span><span class="gallery-case-number">01 / RETENTION</span><span class="gallery-case-name">Cohort heatmap</span></span>
+              <span class="gallery-case-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="gallery-case" type="button" data-gallery-case="experiment" aria-pressed="false" aria-controls="gallery-exhibit"
+                data-question="Which intervention shows a lift?"
+                data-scope="Screening completion in a randomized trial with three arms, March 2026."
+                data-scene="analytical-effect">
+              <svg class="gallery-case-icon" width="40" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <path d="M15 3v30" stroke="currentColor" stroke-dasharray="2 3"/>
+                <path d="M19 11h17M19 7v8m17-8v8M4 24h23M4 20v8m23-8v8" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="28" cy="11" r="2.5" fill="currentColor"/>
+                <circle cx="17" cy="24" r="2.5" fill="currentColor"/>
+              </svg>
+              <span><span class="gallery-case-number">02 / EXPERIMENT</span><span class="gallery-case-name">Effect intervals</span></span>
+              <span class="gallery-case-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="gallery-case" type="button" data-gallery-case="capacity" aria-pressed="false" aria-controls="gallery-exhibit"
+                data-question="Where does fulfillment hit its limit?"
+                data-scope="Orders per hour in a steady-state warehouse model with four stages.">
+              <svg class="gallery-case-icon" width="40" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <path d="M3 5h32v5H3zm0 8h25v5H3zm0 8h14v5H3zm0 8h28v5H3z" fill="currentColor"/>
+                <path d="M23 3v32" stroke="currentColor" stroke-dasharray="1.5 2"/>
+              </svg>
+              <span><span class="gallery-case-number">03 / OPERATIONS</span><span class="gallery-case-name">Capacity model</span></span>
+              <span class="gallery-case-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="gallery-case-note">All three cases use synthetic data. Select a scene or focus a chart mark to inspect its evidence.</p>
+        </aside>
+
+        <article class="gallery-exhibit" id="gallery-exhibit" aria-labelledby="gallery-exhibit-title">
+          <div class="gallery-exhibit-header">
+            <div>
+              <p class="gallery-kicker"><span id="gallery-exhibit-type">Cohort heatmap</span> · Synthetic example</p>
+              <h2 id="gallery-exhibit-title">How much retention can we compare?</h2>
+              <p class="gallery-scope" id="gallery-exhibit-scope">Active paying subscribers by months since signup, through April 2026.</p>
+            </div>
+            <a class="gallery-link gallery-story-link" id="gallery-story-link" href="examples/gallery-cohort.html">Open full story <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="gallery-player-message" id="gallery-player-message" role="status">The full story has the interactive chart and source evidence.</p>
+          <div class="gallery-player" id="gallery-player"></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="gallery-lab">
+      <section class="gallery-lab-intro" id="chart-lab" aria-labelledby="chart-lab-title">
+        <div class="container">
+          <p class="gallery-kicker">Under the hood</p>
+          <h2 id="chart-lab-title">The chart lab</h2>
+          <p>Try ranked bars, time series, scatterplots, and retention matrices on straightforward and difficult data. The chart lab adapts interactions from <a href="https://github.com/holtzy/D3-graph-gallery/tree/8f12759d589c09248d841795293be9197308531b">D3 Graph Gallery</a>.</p>
+          <div class="theme-switch-bar">
+            <span>Chart lab theme</span>
+            <button type="button" id="toggle-theme-btn" class="btn btn-secondary btn-sm">
+              <span>Switch to Light Theme</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    <!-- FAMILY 1: Ranked Bars -->
+    <section class="craft-section" id="ranked-bars">
+      <div class="container">
+        <div class="section-badge"><span class="pill pill-cyan">Family 01</span></div>
+        <h2 style="font-size: 2rem; margin-top: 0.5rem;">Ranked Horizontal Bars</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          Designed for clear categorical comparisons with long labels and unequal denominators. Features background benchmark tracks, exact-value tooltips on hover and keyboard focus, and entity spotlighting across periods without altering historical baseline ordering.
+        </p>
+
+        <div class="craft-comparison">
+          <div class="comparison-box box-before">
+            <h4>Legacy Baseline</h4>
+            <p>Static vertical or minimal horizontal bars without reference tracks. Long labels clipped abruptly. Tooltip limited to default browser SVG title tag. No entity spotlighting or keyboard navigation.</p>
+          </div>
+          <div class="comparison-box box-after">
+            <h4>Craft Upgrade (Adapted from D3 Graph Gallery barplot_horizontal)</h4>
+            <p>Background proportional comparison tracks. High-contrast typography with dynamic text placement. Rich accessible tooltip showing exact outcomes, denominators, and rates. Entity spotlighting on hover/focus.</p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Normal Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Normal Case: Conversion Rates by Segment</h3>
+                <p class="chart-card-subtitle">Canonical Subscription Funnel (Enterprise 8.0%, SelfServe 5.0%)</p>
+              </div>
+              <span class="chart-card-badge badge-normal">Normal</span>
+            </div>
+            <div id="chart-bars-normal" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> Why did overall conversion decline despite every segment holding steady?</p>
+              <p><strong>Takeaway:</strong> Overall conversion fell 0.3 pp (5.6% to 5.3%) purely due to mix shift toward self-serve (-0.3 pp drag); Enterprise (8.0%) and Self-Serve (5.0%) segment rates held constant.</p>
+              <p><strong>Interaction:</strong> Hover or use Arrow keys to inspect exact numerator, denominator, and rate percentage. Focused marks spotlight while other segments dim smoothly.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Details &amp; Provenance</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Uses <code>subscription-funnel-mix</code> verified data. Rate decomposition: Within = 0.0 pp, Mix = -0.3 pp, Residual = 0.00 pp. Adapted from D3 Graph Gallery <code>barplot_horizontal</code> (commit <code>8f12759</code>). Background comparison tracks ensure denominator scale awareness.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Difficult Data Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Difficult Case: Extreme Labels &amp; Tiny Rates</h3>
+                <p class="chart-card-subtitle">Long segment names, near-zero rates (0.05%), 0% rates, and missing data</p>
+              </div>
+              <span class="chart-card-badge badge-difficult">Difficult Data</span>
+            </div>
+            <div id="chart-bars-difficult" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How does the layout behave when segment titles are 65+ characters and conversion rates approach zero?</p>
+              <p><strong>Takeaway:</strong> Layout prevents label truncation via adaptive left-margin spacing; tiny positive bars maintain a crisp minimum visual threshold without exaggerating underlying rates.</p>
+              <p><strong>Interaction:</strong> Focus bars via ArrowUp/Down to inspect values even when bars are extremely narrow.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Boundary Handling</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Pixel span preserves exact zero geometry rather than inventing synthetic width. Missing rates render an explicit 'Missing' state tag without default fallback.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY 2: Line Charts & Time Series -->
+    <section class="craft-section" id="line-charts">
+      <div class="container">
+        <div class="section-badge"><span class="pill pill-cyan">Family 02</span></div>
+        <h2 style="font-size: 2rem; margin-top: 0.5rem;">Line Charts & Time Series</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          Continuous multi-period observation tracking with nearest-observation hairline inspection, exact-value tooltips with evidence bindings, keyboard Left/Right scrub navigation, and drag-to-brush interval zoom with explicit reset.
+        </p>
+
+        <div class="craft-comparison">
+          <div class="comparison-box box-before">
+            <h4>Legacy Baseline</h4>
+            <p>Static SVG polyline with basic circular dots. Missing points had to be guessed or caused awkward discontinuities. No nearest-neighbor inspection or brush zoom.</p>
+          </div>
+          <div class="comparison-box box-after">
+            <h4>Craft Upgrade (Adapted from line_cursor & line_brushZoom)</h4>
+            <p>Vertical hairline cursor tracking nearest observation. Exact-value floating card. Left/Right arrow scrub navigation. Drag to zoom sub-interval with explicit [Reset Zoom] pill.</p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Normal Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Normal Case: 6-Month Conversion Trend</h3>
+                <p class="chart-card-subtitle">Observed monthly rates from 4.8% to 6.2%</p>
+              </div>
+              <span class="chart-card-badge badge-normal">Normal</span>
+            </div>
+            <div id="chart-line-normal" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How did conversion rates evolve across H1 2026?</p>
+              <p><strong>Takeaway:</strong> Conversion expanded by 1.4 pp from Jan (4.8%) to Jun (6.2%), with steady month-over-month acceleration peaking in late Q2.</p>
+              <p><strong>Interaction:</strong> Move mouse across chart to see vertical hairline snap to nearest observation. Press Left/Right arrows when focused to scrub sequentially. Drag horizontally to zoom with [Reset Zoom].</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Provenance &amp; Architecture</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Adapted from D3 Graph Gallery <code>line_cursor</code> and <code>line_brushZoom</code>. Connectors are straight interpolation lines between verified evidence points; no artificial bezier smoothing or synthetic midpoints are introduced.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Difficult Data Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Difficult Case: Negatives &amp; Missing Period</h3>
+                <p class="chart-card-subtitle">Net margin swings down to -14%, with an unobserved gap in March</p>
+              </div>
+              <span class="chart-card-badge badge-difficult">Difficult Data</span>
+            </div>
+            <div id="chart-line-difficult" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> What was operating margin performance across volatile periods, and how is the missing reporting month handled?</p>
+              <p><strong>Takeaway:</strong> Operating margin troughed in May (-14%) before rebounding to +2% in June; March was unobserved during telemetry cutover and remains an honest break rather than straight-line interpolation.</p>
+              <p><strong>Interaction:</strong> Hairline cursor skips over the missing March period, displaying an explicit 'N/A' indicator with reason.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Boundary Handling</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Zero horizontal axis line separates gains from losses. D3 <code>line.defined()</code> breaks the SVG path cleanly at unobserved coordinates.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY 3: Scatterplots -->
+    <section class="craft-section" id="scatterplots">
+      <div class="container">
+        <div class="section-badge"><span class="pill pill-cyan">Family 03</span></div>
+        <h2 style="font-size: 2rem; margin-top: 0.5rem;">Scatterplots & Paired Observations</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          Bivariate observation distribution with subtle dual-axis gridlines, high-contrast point marks, exact-value tooltips with paired evidence IDs, entity group spotlighting, and 2D bounding box zoom.
+        </p>
+
+        <div class="craft-comparison">
+          <div class="comparison-box box-before">
+            <h4>Legacy Baseline</h4>
+            <p>Plain SVG circles without background grid. No group spotlighting. Hovering gave unformatted browser tooltip. No bounding box zoom.</p>
+          </div>
+          <div class="comparison-box box-after">
+            <h4>Craft Upgrade (Adapted from scatter_grouped_highlight & interactivity_brush)</h4>
+            <p>Dual-axis grid alignment. Group spotlighting: hovering any point highlights its entire cohort while dimming others. 2D drag zoom with clean [Reset Zoom] button.</p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Normal Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Normal Case: Conversion vs Average Order Value</h3>
+                <p class="chart-card-subtitle">Paired observations across SMB, Mid-Market, and Enterprise tiers</p>
+              </div>
+              <span class="chart-card-badge badge-normal">Normal</span>
+            </div>
+            <div id="chart-scatter-normal" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How do conversion rates correlate with average contract size across account segments?</p>
+              <p><strong>Takeaway:</strong> Enterprise accounts combine highest conversion (7.8%–9.1%) with highest contract value ($1,100–$1,420), whereas SMB accounts cluster tightly around 2.8%–4.5% conversion and $120–$190 AOV.</p>
+              <p><strong>Interaction:</strong> Hover any point to spotlight all accounts in that tier while others dim. Drag a 2D bounding box to zoom into any cluster. Press Arrow keys to navigate marks.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Provenance &amp; Architecture</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Adapted from D3 Graph Gallery <code>scatter_grouped_highlight</code> and <code>interactivity_brush</code>. Points retain paired coordinates with dual-axis grid alignment.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Difficult Data Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Difficult Case: Coincident Points &amp; Outliers</h3>
+                <p class="chart-card-subtitle">Identical overlapping points, extreme outliers, and unavailable coordinate pairs</p>
+              </div>
+              <span class="chart-card-badge badge-difficult">Difficult Data</span>
+            </div>
+            <div id="chart-scatter-difficult" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How does the visual handle accounts with identical metric coordinates, extreme outliers, and missing billing data?</p>
+              <p><strong>Takeaway:</strong> 4 complete pairs rendered; coincident points use distinct stroke halos to remain identifiable; 1 account missing billing history is explicitly audited as unavailable in the header tally.</p>
+              <p><strong>Interaction:</strong> Hover overlapping points to inspect exact paired evidence IDs. Bounding box zoom enables examining close clusters.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Boundary Handling</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  No synthetic jitter or coordinate imputation. Missing pairs are counted in <code>missingPairsId</code> evidence without plotting false zeroes on either axis.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY 4: Cohort Heatmaps -->
+    <section class="craft-section" id="cohort-heatmaps">
+      <div class="container">
+        <div class="section-badge"><span class="pill pill-cyan">Family 04</span></div>
+        <h2 style="font-size: 2rem; margin-top: 0.5rem;">Cohort Heatmaps & Retention Matrices</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          Cohort retention grid featuring continuous perceptual color interpolation (smooth ice-blue to deep navy), luminance-based high-contrast text rendering, crosshair row/column header highlighting, and honest patterns for non-observed cells.
+        </p>
+
+        <div class="craft-comparison">
+          <div class="comparison-box box-before">
+            <h4>Legacy Baseline</h4>
+            <p>Crude 3-color binary threshold (50% cutoff). Hardcoded dark text on dark cells. No header crosshairs. Limited cell detail on hover.</p>
+          </div>
+          <div class="comparison-box box-after">
+            <h4>Craft Upgrade (Adapted from heatmap_tooltip & heatmap_style)</h4>
+            <p>Smooth continuous perceptual color ramp. Relative luminance calculation guarantees WCAG AAA contrast. Crosshair row and column header focus. Rich cell tooltip.</p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Normal Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Normal Case: Quarterly Retention Matrix</h3>
+                <p class="chart-card-subtitle">4 Cohorts tracked from Age 0 (100%) to Age 3</p>
+              </div>
+              <span class="chart-card-badge badge-normal">Normal</span>
+            </div>
+            <div id="chart-cohort-normal" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How has customer retention evolved across quarterly cohorts, and how do maturing cohorts compare at Month 3?</p>
+              <p><strong>Takeaway:</strong> Retention shows sustained improvement: Q4 cohort achieves 51% retention at Age 3 (up from 38% for Q1), reflecting onboarding enhancements implemented in mid-2025.</p>
+              <p><strong>Interaction:</strong> Hover or Tab across cells (with 2D arrow-key grid navigation) to see row and column headers illuminate with crosshair guides. Tooltip reveals initial base $n$, active count, and exact rate.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Provenance &amp; Architecture</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Adapted from D3 Graph Gallery <code>heatmap_tooltip</code> and <code>heatmap_style</code>. Continuous perceptual color interpolation with dynamic WCAG AA/AAA relative luminance contrast (at least 4.58:1 across all rates).
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Difficult Data Case -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">Difficult Case: Immature &amp; Missing Cells</h3>
+                <p class="chart-card-subtitle">Future non-mature ages, zero denominator cohort, and unobserved data</p>
+              </div>
+              <span class="chart-card-badge badge-difficult">Difficult Data</span>
+            </div>
+            <div id="chart-cohort-difficult" class="chart-mount-area"></div>
+            <div class="craft-improvements">
+              <p><strong>Business Question:</strong> How does the matrix differentiate between zero retention, immature future months, unobserved data, and cohorts with no starting users?</p>
+              <p><strong>Takeaway:</strong> Matrix prevents false alarms: recent Q4 cohort shows dashed borders for unobserved future months (immature), unobserved data shows hatched amber, and zero-base cohort shows 'No Base' rather than misleading 0% drops.</p>
+              <p><strong>Interaction:</strong> Arrow-key navigate across all cell states to inspect specific availability reasons in tooltip.</p>
+              <details class="craft-details" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;">
+                <summary>Technical Boundary Handling</summary>
+                <div style="padding-top: 0.4rem; line-height: 1.5;">
+                  Differentiates 4 non-observed availability states: <code>observed</code>, <code>not_mature</code>, <code>missing_data</code>, and <code>zero_denominator</code>. Preserves mathematical integrity without imputing null values.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <span class="brand-badge" style="width: 1.5rem; height: 1.5rem; font-size: 0.75rem;">DST</span>
+            <span style="font-weight: 700; color: #ffffff;">Data Storytelling Toolkit</span>
+          </div>
+          <p style="font-size: 0.82rem; line-height: 1.5;">
+            Verified computational storytelling toolkit. Grounded in mathematical proof, deterministic local playback, and open standards.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="examples.html">Showcase Examples</a></li>
+            <li><a href="gallery.html">Chart Craft Gallery</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Provenance & Attribution</h5>
+          <ul class="footer-links">
+            <li><a href="https://github.com/holtzy/D3-graph-gallery" target="_blank" rel="noopener">D3 Graph Gallery (Yan Holtz)</a></li>
+            <li><span class="pill pill-cyan" style="font-size: 0.7rem;">MIT License · Commit 8f12759</span></li>
+            <li style="margin-top: 0.5rem;"><a href="getting-started.html#local-studio">Local Studio Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Integrity Notice</h5>
+          <ul class="footer-links">
+            <li><span class="pill pill-cyan" style="font-size: 0.7rem;">Contract Schema 0.5.0</span></li>
+            <li style="margin-top: 0.5rem;"><span class="pill pill-emerald" style="font-size: 0.7rem;">Zero External CDN</span></li>
+            <li style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">Deterministic Rendering</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Data Storytelling Toolkit Contributors. MIT Licensed upstream adaptation from D3 Graph Gallery.</div>
+        <div>Designed for technical leaders and commercial executives.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/player.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/gallery-demo.js"></script>
+  <script src="assets/js/gallery-showcase.js"></script>
+</body>
+</html>

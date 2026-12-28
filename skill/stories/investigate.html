@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigations · Data Storytelling Toolkit</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="plots.css"><link rel="stylesheet" href="investigate.css"><link rel="stylesheet" href="editor.css">
+</head><body>
+<header><div class="wrap head">
+<a class="brand" id="home" href="../index.html"><img src="mark.svg" alt="" width="35" height="35">Data Storytelling <span>Toolkit</span></a>
+<nav id="books" aria-label="Investigations"><button data-id="flight">US airlines</button><button data-id="pit">Monza</button><button data-id="bags">SkyWest</button><button data-id="sun">Edinburgh</button></nav>
+<button id="custom" class="pill primary">Use your CSV</button></div></header>
+<main>
+<section id="front"><div class="wrap grid">
+<article><p id="name"></p><h1 id="title"></h1><p id="lead"></p>
+<p id="invitation">Make your call</p><div class="links" id="calls"></div><div class="links" id="predictions" hidden></div></article>
+<figure id="art"><svg id="poster" aria-hidden="true"></svg></figure>
+</div></section>
+<div id="deskbar"><div class="wrap row">
+<div><p class="kicker">Editorial choice</p><p id="approach"></p></div>
+<div class="links"><label>Lead with<select id="focus"></select></label><label>Tell it as<select id="audience"></select></label>
+<button class="pill" id="reveal" hidden>Reveal the finding</button></div>
+</div></div>
+<section class="wrap" id="test" tabindex="-1">
+<div class="row"><p class="kicker" id="response">Test the evidence</p><a href="#brief">Skip to the finding ↓</a></div>
+<div class="grid"><article>
+<h2 id="turn"></h2><p id="setup"></p>
+<label for="choice" id="control"></label><select id="choice"></select>
+<div id="presets" class="links"></div>
+<p class="note" id="method"></p></article>
+<div id="scene" aria-live="polite"></div></div></section>
+<section id="brief" tabindex="-1"><div class="wrap grid"><article aria-live="polite">
+<p class="kicker" id="finding">The finding</p><h2 id="claim"></h2><p id="proof"></p>
+<div id="other"><h3>Keep in view</h3><p id="counter"></p></div>
+<h3>What I’d do next</h3><p id="action"></p>
+<p class="note" id="caveat"></p></article>
+<div id="chart"></div></div>
+<div class="wrap" id="choices">
+<details id="ranking"><summary>Why this headline?</summary>
+<p id="reason"></p><div id="ranked"></div>
+<form id="cutoff"><label for="minimum" id="min-label"></label><div class="links"><input id="minimum" type="number" min="0" max="10000000000000000" step="any" required><button class="pill primary">Test minimum</button></div></form>
+<p id="limit" role="status"></p>
+</details></div></section>
+<section id="groups" class="wrap" hidden><p class="kicker" id="local"></p><h2 id="exceptions"></h2><p id="groupNote"></p><div class="grid">
+<div id="board"></div><article id="single" aria-live="polite"></article></div></section>
+<div class="wrap end"><div class="row"><h2>Keep the evidence.</h2><div class="links">
+<button class="pill primary" id="save">Save HTML brief</button><button class="pill" id="memo">Save Markdown</button><button class="pill" id="print">Print</button></div></div>
+<p class="note" id="warning"></p>
+<p id="note"></p><div id="sources" class="links"></div>
+<details id="records"><summary>Inspect the numbers</summary><div id="tables"></div></details>
+<div class="row" id="more"><a href="synthesis.html">Bring two findings together ↗</a><a id="lesson">How the story works ↗</a><a href="../atlas/index.html">Chart Atlas ↗</a><a id="next"></a></div></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form id="form">
+<div class="row"><h2 id="dialogTitle">Find a story in your CSV</h2><button type="button" id="close" aria-label="Close" class="close">×</button></div>
+<p>Data stays in this browser. Choose a file or paste a table. Only selected columns go into the brief.</p>
+<input type="file" id="file" accept=".csv,text/csv" aria-label="CSV file">
+<label>CSV with headers<textarea spellcheck="false" id="csv" rows="5" placeholder="year,events,eligible&#10;2023,12,200&#10;2024,15,300"></textarea></label>
+<div class="links" id="templates">Try synthetic data</div>
+<p id="match" role="status"></p>
+<div id="fields" hidden>
+<label>Question to investigate<select id="kind"></select></label>
+<p id="why"></p><div id="maps"></div>
+<div class="labels"><label><span id="metricLabel"></span><input id="metric" maxlength="50" placeholder="Use column name"></label>
+<label><span id="unitLabel"></span><input id="unit" maxlength="50" placeholder="Use default"></label></div>
+<label>What decision is at stake? (optional)<input id="question" maxlength="140" placeholder="Should we change our delivery promise?"></label>
+<label>Data source and scope (optional)<input id="source" maxlength="140" placeholder="Dispatch log, domestic deliveries, January to March"></label>
+<label>Audience (optional)<select id="delivery"></select></label>
+<label id="confirm"><input type="checkbox" id="ordered"> I checked the order and spacing. Each row is the next interval with no gaps.</label>
+<label><input type="checkbox" id="synthetic"> Label this as synthetic data</label>
+</div>
+<p role="alert" id="error"></p>
+<button class="pill primary" id="build" disabled>Build my story</button>
+</form></dialog>
+<script src="../atlas/d3.min.js"></script><script src="../atlas/core.js"></script><script src="../atlas/business.js"></script><script src="../atlas/trends.js"></script><script src="../atlas/statistics.js"></script>
+<script src="charts.js"></script><script src="metrics.js"></script><script src="flight.js"></script><script src="split.js"></script><script src="observations.js"></script><script src="desk.js"></script><script src="posters.js"></script><script src="plane.js"></script><script src="editor.js"></script><script src="reader.js"></script>
+</body></html>

@@ -1,0 +1,5565 @@
+{
+  "schemaVersion": "0.5.0",
+  "id": "composed-gallery-showcase",
+  "title": "Multi-Family Visual Story: Performance, Retention, and Unit Economics",
+  "summary": "Executive demonstration of Observable D3 Gallery-inspired visual compositions, uniting paired dumbbell and slope comparisons, cohort heatmap matrices, connected scatterplot trajectories, and target corridor trends.",
+  "version": "1.0.0",
+  "createdAt": "2026-07-01T00:00:00Z",
+  "brief": {
+    "schemaVersion": "0.5.0",
+    "id": "brief-composed-gallery",
+    "audience": "Executive leadership, operating teams, and cross-functional analysts",
+    "question": "How did retail store conversion, customer retention, and unit economics shift over H1?",
+    "decision": "Assess store conversion, cohort retention, and order values before selecting further investigations.",
+    "occasion": "quarterly_review",
+    "scope": {
+      "periods": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "population": "Multi-channel retail and enterprise customer accounts",
+      "filters": [],
+      "exclusions": [],
+      "timezone": "UTC",
+      "completeness": "complete"
+    },
+    "caveats": [
+      "Synthetic multi-family demonstration fixture based on authentic analytical patterns.",
+      "Observable D3 Gallery-inspired visual compositions demonstrate comparative, retention, and correlation workflows.",
+      "Descriptive arithmetic and associations do not establish causal mechanisms.",
+      "Source records are a built-in synthetic fixture; checks establish internal consistency, not independent source verification."
+    ],
+    "delivery": {
+      "format": "interactive",
+      "durationMs": 34000
+    }
+  },
+  "synthetic": true,
+  "datasets": [
+    {
+      "schemaVersion": "0.5.0",
+      "id": "composed-gallery-source",
+      "version": "1.0.0",
+      "synthetic": true,
+      "source": {
+        "uri": "data:application/json;charset=utf-8,%7B%22synthetic%22%3Atrue%2C%22cohortAsOfClosedMonth%22%3A%222026-05%22%2C%22storeRows%22%3A%5B%7B%22period%22%3A%222026-Q1%22%2C%22segment%22%3A%22Flagship%22%2C%22conversions%22%3A62%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.062%7D%2C%7B%22period%22%3A%222026-Q2%22%2C%22segment%22%3A%22Flagship%22%2C%22conversions%22%3A80%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.08%7D%2C%7B%22period%22%3A%222026-Q1%22%2C%22segment%22%3A%22Uptown%22%2C%22conversions%22%3A55%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.055%7D%2C%7B%22period%22%3A%222026-Q2%22%2C%22segment%22%3A%22Uptown%22%2C%22conversions%22%3A62%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.062%7D%2C%7B%22period%22%3A%222026-Q1%22%2C%22segment%22%3A%22Downtown%22%2C%22conversions%22%3A71%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.071%7D%2C%7B%22period%22%3A%222026-Q2%22%2C%22segment%22%3A%22Downtown%22%2C%22conversions%22%3A68%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.068%7D%2C%7B%22period%22%3A%222026-Q1%22%2C%22segment%22%3A%22Suburbs%22%2C%22conversions%22%3A40%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.04%7D%2C%7B%22period%22%3A%222026-Q2%22%2C%22segment%22%3A%22Suburbs%22%2C%22conversions%22%3A45%2C%22visitors%22%3A1000%2C%22metric%22%3A%22conversion%22%2C%22value%22%3A0.045%7D%5D%2C%22records%22%3A%5B%7B%22id%22%3A%22flagship.q1%22%2C%22value%22%3A0.062%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22flagship.q2%22%2C%22value%22%3A0.08%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22flagship.delta%22%2C%22value%22%3A0.018%2C%22unit%22%3A%22rate_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22uptown.q1%22%2C%22value%22%3A0.055%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22uptown.q2%22%2C%22value%22%3A0.062%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22uptown.delta%22%2C%22value%22%3A0.007%2C%22unit%22%3A%22rate_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22downtown.q1%22%2C%22value%22%3A0.071%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22downtown.q2%22%2C%22value%22%3A0.068%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22downtown.delta%22%2C%22value%22%3A-0.003%2C%22unit%22%3A%22rate_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22suburbs.q1%22%2C%22value%22%3A0.04%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22suburbs.q2%22%2C%22value%22%3A0.045%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22suburbs.delta%22%2C%22value%22%3A0.005%2C%22unit%22%3A%22rate_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.initial%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m0.count%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m0.rate%22%2C%22value%22%3A1%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m0.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m1.count%22%2C%22value%22%3A720%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m1.rate%22%2C%22value%22%3A0.72%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m1.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m2.count%22%2C%22value%22%3A580%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m2.rate%22%2C%22value%22%3A0.58%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m2.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m3.count%22%2C%22value%22%3A510%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m3.rate%22%2C%22value%22%3A0.51%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-01.m3.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.initial%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m0.count%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m0.rate%22%2C%22value%22%3A1%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m0.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m1.count%22%2C%22value%22%3A740%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m1.rate%22%2C%22value%22%3A0.74%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m1.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m2.count%22%2C%22value%22%3A600%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m2.rate%22%2C%22value%22%3A0.6%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m2.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m3.count%22%2C%22value%22%3A530%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m3.rate%22%2C%22value%22%3A0.53%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-02.m3.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.initial%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m0.count%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m0.rate%22%2C%22value%22%3A1%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m0.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m1.count%22%2C%22value%22%3A760%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m1.rate%22%2C%22value%22%3A0.76%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m1.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m2.count%22%2C%22value%22%3A620%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m2.rate%22%2C%22value%22%3A0.62%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m2.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m3.count%22%2C%22value%22%3Anull%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m3.rate%22%2C%22value%22%3Anull%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-03.m3.availability%22%2C%22value%22%3A%22not_mature%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.initial%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m0.count%22%2C%22value%22%3A1000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m0.rate%22%2C%22value%22%3A1%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m0.availability%22%2C%22value%22%3A%22observed%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m1.count%22%2C%22value%22%3Anull%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Missing%20observation%20for%20closed%20month%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m1.rate%22%2C%22value%22%3Anull%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Missing%20observation%20for%20closed%20month%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m1.availability%22%2C%22value%22%3A%22missing_data%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m2.count%22%2C%22value%22%3Anull%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m2.rate%22%2C%22value%22%3Anull%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m2.availability%22%2C%22value%22%3A%22not_mature%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m3.count%22%2C%22value%22%3Anull%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m3.rate%22%2C%22value%22%3Anull%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22missing%22%2C%22reason%22%3A%22Observation%20month%20is%20after%20the%20closed-month%20cutoff%20of%202026-05%22%7D%2C%7B%22id%22%3A%22cohort.2026-04.m3.availability%22%2C%22value%22%3A%22not_mature%22%2C%22unit%22%3A%22text%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22retention.m2.delta%22%2C%22value%22%3A0.04%2C%22unit%22%3A%22rate_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22scatter.complete%22%2C%22value%22%3A6%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.missing%22%2C%22value%22%3A0%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p1.x%22%2C%22value%22%3A48%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p1.y%22%2C%22value%22%3A0.035%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p2.x%22%2C%22value%22%3A52%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p2.y%22%2C%22value%22%3A0.034%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p3.x%22%2C%22value%22%3A55%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p3.y%22%2C%22value%22%3A0.033%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p4.x%22%2C%22value%22%3A58%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p4.y%22%2C%22value%22%3A0.035%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p5.x%22%2C%22value%22%3A62%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p5.y%22%2C%22value%22%3A0.034%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p6.x%22%2C%22value%22%3A66%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22scatter.p6.y%22%2C%22value%22%3A0.036%2C%22unit%22%3A%22rate%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.n%22%2C%22value%22%3A6%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.mean%22%2C%22value%22%3A56.833333333333336%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.bin1.lower%22%2C%22value%22%3A40%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin1.upper%22%2C%22value%22%3A50%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin1.count%22%2C%22value%22%3A1%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin2.lower%22%2C%22value%22%3A50%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin2.upper%22%2C%22value%22%3A60%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin2.count%22%2C%22value%22%3A3%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin3.lower%22%2C%22value%22%3A60%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin3.upper%22%2C%22value%22%3A70%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.bin3.count%22%2C%22value%22%3A2%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22dist.min%22%2C%22value%22%3A48%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.q1%22%2C%22value%22%3A52.75%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.median%22%2C%22value%22%3A56.5%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.q3%22%2C%22value%22%3A61%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22dist.max%22%2C%22value%22%3A66%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22mau.2026-01.val%22%2C%22value%22%3A950000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-01.low%22%2C%22value%22%3A900000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-01.high%22%2C%22value%22%3A1020000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-02.val%22%2C%22value%22%3A1010000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-02.low%22%2C%22value%22%3A950000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-02.high%22%2C%22value%22%3A1080000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-03.val%22%2C%22value%22%3A1080000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-03.low%22%2C%22value%22%3A1000000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-03.high%22%2C%22value%22%3A1140000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-04.val%22%2C%22value%22%3A1140000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-04.low%22%2C%22value%22%3A1050000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-04.high%22%2C%22value%22%3A1200000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-05.val%22%2C%22value%22%3A1210000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-05.low%22%2C%22value%22%3A1100000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-05.high%22%2C%22value%22%3A1260000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-06.val%22%2C%22value%22%3A1280000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-06.low%22%2C%22value%22%3A1150000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.2026-06.high%22%2C%22value%22%3A1320000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.growth.pct%22%2C%22value%22%3A0.3473684210526316%2C%22unit%22%3A%22relative_change%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22mau.plan.comp%22%2C%22value%22%3A1200000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22mau.plan.gap%22%2C%22value%22%3A80000%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22sc.enterprise.val%22%2C%22value%22%3A420%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22sc.enterprise.plan%22%2C%22value%22%3A380%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22sc.enterprise.gap%22%2C%22value%22%3A40%2C%22unit%22%3A%22count%22%2C%22status%22%3A%22verified%22%7D%2C%7B%22id%22%3A%22sc.arr.val%22%2C%22value%22%3A4200000%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22sc.arr.plan%22%2C%22value%22%3A3800000%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22supplied%22%7D%2C%7B%22id%22%3A%22sc.arr.gap%22%2C%22value%22%3A400000%2C%22unit%22%3A%22USD%22%2C%22status%22%3A%22verified%22%7D%5D%7D",
+        "sha256": "274f8dae9c28f759c9decd0d3c1cef0a7d616acdeb3ab2da0893dadd1936c794",
+        "snapshotTime": "2026-07-01T00:00:00Z"
+      },
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "metric": {
+        "id": "h1-composite-metrics",
+        "definition": "Composite business metrics covering conversion, retention, unit economics, and active users",
+        "numerator": "conversions",
+        "denominator": "visitors",
+        "unit": "rate",
+        "aggregation": "ratio_of_sums"
+      },
+      "columns": [
+        {
+          "name": "period",
+          "type": "string",
+          "unit": "period",
+          "definition": "Reporting fiscal period"
+        },
+        {
+          "name": "segment",
+          "type": "string",
+          "unit": "entity",
+          "definition": "Store or cohort segment"
+        },
+        {
+          "name": "conversions",
+          "type": "number",
+          "unit": "count",
+          "definition": "Observed conversions count"
+        },
+        {
+          "name": "visitors",
+          "type": "number",
+          "unit": "count",
+          "definition": "Observed visitors count"
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "unit": "name",
+          "definition": "Metric dimension name"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "unit": "scalar",
+          "definition": "Observed quantitative value"
+        }
+      ],
+      "grain": [
+        "period",
+        "segment"
+      ],
+      "rows": [
+        {
+          "period": "2026-Q1",
+          "segment": "Flagship",
+          "conversions": 62,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.062
+        },
+        {
+          "period": "2026-Q2",
+          "segment": "Flagship",
+          "conversions": 80,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.08
+        },
+        {
+          "period": "2026-Q1",
+          "segment": "Uptown",
+          "conversions": 55,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.055
+        },
+        {
+          "period": "2026-Q2",
+          "segment": "Uptown",
+          "conversions": 62,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.062
+        },
+        {
+          "period": "2026-Q1",
+          "segment": "Downtown",
+          "conversions": 71,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.071
+        },
+        {
+          "period": "2026-Q2",
+          "segment": "Downtown",
+          "conversions": 68,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.068
+        },
+        {
+          "period": "2026-Q1",
+          "segment": "Suburbs",
+          "conversions": 40,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.04
+        },
+        {
+          "period": "2026-Q2",
+          "segment": "Suburbs",
+          "conversions": 45,
+          "visitors": 1000,
+          "metric": "conversion",
+          "value": 0.045
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "flagship.q1",
+      "type": "supplied",
+      "value": 0.062,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "flagship.q2",
+      "type": "supplied",
+      "value": 0.08,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "flagship.delta",
+      "type": "derived",
+      "value": 0.018,
+      "unit": "rate_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "flagship.q2 - flagship.q1",
+        "inputs": [
+          "flagship.q1",
+          "flagship.q2"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "uptown.q1",
+      "type": "supplied",
+      "value": 0.055,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "uptown.q2",
+      "type": "supplied",
+      "value": 0.062,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "uptown.delta",
+      "type": "derived",
+      "value": 0.007,
+      "unit": "rate_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "uptown.q2 - uptown.q1",
+        "inputs": [
+          "uptown.q1",
+          "uptown.q2"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "downtown.q1",
+      "type": "supplied",
+      "value": 0.071,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "downtown.q2",
+      "type": "supplied",
+      "value": 0.068,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "downtown.delta",
+      "type": "derived",
+      "value": -0.003,
+      "unit": "rate_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "downtown.q2 - downtown.q1",
+        "inputs": [
+          "downtown.q1",
+          "downtown.q2"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "suburbs.q1",
+      "type": "supplied",
+      "value": 0.04,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "suburbs.q2",
+      "type": "supplied",
+      "value": 0.045,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed conversion rate",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "suburbs.delta",
+      "type": "derived",
+      "value": 0.005,
+      "unit": "rate_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "suburbs.q2 - suburbs.q1",
+        "inputs": [
+          "suburbs.q1",
+          "suburbs.q2"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.initial",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "initial count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m0.count",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m0.rate",
+      "type": "derived",
+      "value": 1,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-01.m0.count",
+          "cohort.2026-01.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m0.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m1.count",
+      "type": "supplied",
+      "value": 720,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m1.rate",
+      "type": "derived",
+      "value": 0.72,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-01.m1.count",
+          "cohort.2026-01.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m1.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m2.count",
+      "type": "supplied",
+      "value": 580,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m2.rate",
+      "type": "derived",
+      "value": 0.58,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-01.m2.count",
+          "cohort.2026-01.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m2.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m3.count",
+      "type": "supplied",
+      "value": 510,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m3.rate",
+      "type": "derived",
+      "value": 0.51,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-01.m3.count",
+          "cohort.2026-01.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-01.m3.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.initial",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "initial count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m0.count",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m0.rate",
+      "type": "derived",
+      "value": 1,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-02.m0.count",
+          "cohort.2026-02.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m0.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m1.count",
+      "type": "supplied",
+      "value": 740,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m1.rate",
+      "type": "derived",
+      "value": 0.74,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-02.m1.count",
+          "cohort.2026-02.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m1.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m2.count",
+      "type": "supplied",
+      "value": 600,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m2.rate",
+      "type": "derived",
+      "value": 0.6,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-02.m2.count",
+          "cohort.2026-02.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m2.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m3.count",
+      "type": "supplied",
+      "value": 530,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m3.rate",
+      "type": "derived",
+      "value": 0.53,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-02.m3.count",
+          "cohort.2026-02.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-02.m3.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.initial",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "initial count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m0.count",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m0.rate",
+      "type": "derived",
+      "value": 1,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-03.m0.count",
+          "cohort.2026-03.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m0.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m1.count",
+      "type": "supplied",
+      "value": 760,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m1.rate",
+      "type": "derived",
+      "value": 0.76,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-03.m1.count",
+          "cohort.2026-03.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m1.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m2.count",
+      "type": "supplied",
+      "value": 620,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m2.rate",
+      "type": "derived",
+      "value": 0.62,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-03.m2.count",
+          "cohort.2026-03.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m2.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m3.count",
+      "type": "supplied",
+      "value": null,
+      "unit": "count",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "unobserved",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m3.rate",
+      "type": "derived",
+      "value": null,
+      "unit": "rate",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "unobserved",
+        "inputs": [
+          "cohort.2026-03.m3.count",
+          "cohort.2026-03.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-03.m3.availability",
+      "type": "supplied",
+      "value": "not_mature",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.initial",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "initial count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m0.count",
+      "type": "supplied",
+      "value": 1000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m0.rate",
+      "type": "derived",
+      "value": 1,
+      "unit": "rate",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-04.m0.count",
+          "cohort.2026-04.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m0.availability",
+      "type": "supplied",
+      "value": "observed",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m1.count",
+      "type": "supplied",
+      "value": null,
+      "unit": "count",
+      "status": "missing",
+      "reason": "Missing observation for closed month 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "observed active users",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m1.rate",
+      "type": "derived",
+      "value": null,
+      "unit": "rate",
+      "status": "missing",
+      "reason": "Missing observation for closed month 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "count / initial",
+        "inputs": [
+          "cohort.2026-04.m1.count",
+          "cohort.2026-04.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m1.availability",
+      "type": "supplied",
+      "value": "missing_data",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m2.count",
+      "type": "supplied",
+      "value": null,
+      "unit": "count",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "unobserved",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m2.rate",
+      "type": "derived",
+      "value": null,
+      "unit": "rate",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "unobserved",
+        "inputs": [
+          "cohort.2026-04.m2.count",
+          "cohort.2026-04.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m2.availability",
+      "type": "supplied",
+      "value": "not_mature",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m3.count",
+      "type": "supplied",
+      "value": null,
+      "unit": "count",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "unobserved",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m3.rate",
+      "type": "derived",
+      "value": null,
+      "unit": "rate",
+      "status": "missing",
+      "reason": "Observation month is after the closed-month cutoff of 2026-05",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "unobserved",
+        "inputs": [
+          "cohort.2026-04.m3.count",
+          "cohort.2026-04.initial"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "cohort.2026-04.m3.availability",
+      "type": "supplied",
+      "value": "not_mature",
+      "unit": "text",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "maturity state",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "retention.m2.delta",
+      "type": "derived",
+      "value": 0.04,
+      "unit": "rate_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "cohort.2026-03.m2.rate - cohort.2026-01.m2.rate",
+        "inputs": [
+          "cohort.2026-01.m2.rate",
+          "cohort.2026-03.m2.rate"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.complete",
+      "type": "supplied",
+      "value": 6,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "complete pairs count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.missing",
+      "type": "supplied",
+      "value": 0,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "missing pairs count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p1.x",
+      "type": "supplied",
+      "value": 48,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for Jan",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p1.y",
+      "type": "supplied",
+      "value": 0.035,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for Jan",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p2.x",
+      "type": "supplied",
+      "value": 52,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for Feb",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p2.y",
+      "type": "supplied",
+      "value": 0.034,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for Feb",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p3.x",
+      "type": "supplied",
+      "value": 55,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for Mar",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p3.y",
+      "type": "supplied",
+      "value": 0.033,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for Mar",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p4.x",
+      "type": "supplied",
+      "value": 58,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for Apr",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p4.y",
+      "type": "supplied",
+      "value": 0.035,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for Apr",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p5.x",
+      "type": "supplied",
+      "value": 62,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for May",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p5.y",
+      "type": "supplied",
+      "value": 0.034,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for May",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p6.x",
+      "type": "supplied",
+      "value": 66,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "AOV for Jun",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "scatter.p6.y",
+      "type": "supplied",
+      "value": 0.036,
+      "unit": "rate",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "Conv for Jun",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.n",
+      "type": "derived",
+      "value": 6,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "sample count",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.mean",
+      "type": "derived",
+      "value": 56.833333333333336,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "mean(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin1.lower",
+      "type": "supplied",
+      "value": 40,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin1.upper",
+      "type": "supplied",
+      "value": 50,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin1.count",
+      "type": "supplied",
+      "value": 1,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin2.lower",
+      "type": "supplied",
+      "value": 50,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin2.upper",
+      "type": "supplied",
+      "value": 60,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin2.count",
+      "type": "supplied",
+      "value": 3,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin3.lower",
+      "type": "supplied",
+      "value": 60,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin3.upper",
+      "type": "supplied",
+      "value": 70,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin boundary",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.bin3.count",
+      "type": "supplied",
+      "value": 2,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "bin count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.min",
+      "type": "derived",
+      "value": 48,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "min(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.q1",
+      "type": "derived",
+      "value": 52.75,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "q1(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.median",
+      "type": "derived",
+      "value": 56.5,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "median(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.q3",
+      "type": "derived",
+      "value": 61,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "q3(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "dist.max",
+      "type": "derived",
+      "value": 66,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "max(AOV)",
+        "inputs": [
+          "scatter.p1.x",
+          "scatter.p2.x",
+          "scatter.p3.x",
+          "scatter.p4.x",
+          "scatter.p5.x",
+          "scatter.p6.x"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-01.val",
+      "type": "supplied",
+      "value": 950000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-01.low",
+      "type": "supplied",
+      "value": 900000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-01.high",
+      "type": "supplied",
+      "value": 1020000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-02.val",
+      "type": "supplied",
+      "value": 1010000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-02.low",
+      "type": "supplied",
+      "value": 950000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-02.high",
+      "type": "supplied",
+      "value": 1080000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-03.val",
+      "type": "supplied",
+      "value": 1080000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-03.low",
+      "type": "supplied",
+      "value": 1000000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-03.high",
+      "type": "supplied",
+      "value": 1140000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-04.val",
+      "type": "supplied",
+      "value": 1140000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-04.low",
+      "type": "supplied",
+      "value": 1050000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-04.high",
+      "type": "supplied",
+      "value": 1200000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-05.val",
+      "type": "supplied",
+      "value": 1210000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-05.low",
+      "type": "supplied",
+      "value": 1100000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-05.high",
+      "type": "supplied",
+      "value": 1260000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-06.val",
+      "type": "supplied",
+      "value": 1280000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "MAU count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-06.low",
+      "type": "supplied",
+      "value": 1150000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target low",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.2026-06.high",
+      "type": "supplied",
+      "value": 1320000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target high",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.growth.pct",
+      "type": "derived",
+      "value": 0.3473684210526316,
+      "unit": "relative_change",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "(mau.2026-06.val - mau.2026-01.val) / mau.2026-01.val",
+        "inputs": [
+          "mau.2026-01.val",
+          "mau.2026-06.val"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.plan.comp",
+      "type": "supplied",
+      "value": 1200000,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "target plan",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "mau.plan.gap",
+      "type": "derived",
+      "value": 80000,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "mau.2026-06.val - mau.plan.comp",
+        "inputs": [
+          "mau.2026-06.val",
+          "mau.plan.comp"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.enterprise.val",
+      "type": "supplied",
+      "value": 420,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "enterprise count",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.enterprise.plan",
+      "type": "supplied",
+      "value": 380,
+      "unit": "count",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "enterprise plan",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.enterprise.gap",
+      "type": "derived",
+      "value": 40,
+      "unit": "count",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "enterprise val - plan",
+        "inputs": [
+          "sc.enterprise.val",
+          "sc.enterprise.plan"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.arr.val",
+      "type": "supplied",
+      "value": 4200000,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "net ARR growth",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.arr.plan",
+      "type": "supplied",
+      "value": 3800000,
+      "unit": "USD",
+      "status": "supplied",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "synthetic_fixture",
+        "formula": "ARR plan",
+        "inputs": [],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    },
+    {
+      "id": "sc.arr.gap",
+      "type": "derived",
+      "value": 400000,
+      "unit": "USD",
+      "status": "verified",
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "sourceIds": [
+        "composed-gallery-source"
+      ],
+      "caveats": [],
+      "assumptions": [],
+      "method": {
+        "operation": "arithmetic",
+        "formula": "arr val - plan",
+        "inputs": [
+          "sc.arr.val",
+          "sc.arr.plan"
+        ],
+        "transformVersion": "1.0.0",
+        "tolerance": 0.0001,
+        "convention": "Synthetic fixture; internal consistency checks only"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim.scene1.lead",
+      "type": "observation",
+      "text": "Flagship store sales conversion expanded from {{flagship.q1|percent}} to {{flagship.q2|percent}} (+{{flagship.delta|pp}}), overtaking Downtown as top performer.",
+      "evidenceIds": [
+        "flagship.q1",
+        "flagship.q2",
+        "flagship.delta"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim.scene1.detail",
+      "type": "observation",
+      "text": "Uptown improved to {{uptown.q2|percent}}, while Downtown moderated slightly to {{downtown.q2|percent}}.",
+      "evidenceIds": [
+        "uptown.q2",
+        "downtown.q2"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim.scene2.retention",
+      "type": "observation",
+      "text": "Month-2 retention climbed to {{cohort.2026-03.m2.rate|percent}} for the March cohort (+{{retention.m2.delta|pp}} over January); the descriptive comparison does not identify a cause.",
+      "evidenceIds": [
+        "cohort.2026-01.m2.rate",
+        "cohort.2026-03.m2.rate",
+        "retention.m2.delta"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim.scene3.scatter",
+      "type": "observation",
+      "text": "Average order value climbed from ${{scatter.p1.x|number}} to ${{scatter.p6.x|number}} over H1 while monthly checkout conversion ranged between {{scatter.p3.y|percent}} and {{scatter.p6.y|percent}}.",
+      "evidenceIds": [
+        "scatter.p1.x",
+        "scatter.p6.x",
+        "scatter.p1.y",
+        "scatter.p6.y",
+        "scatter.p3.y"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "claim.scene4.corridor",
+      "type": "observation",
+      "text": "Active users reached {{mau.2026-06.val|number}} by June (+{{mau.growth.pct|percent}} over H1), tracking securely in the upper half of the strategic target corridor.",
+      "evidenceIds": [
+        "mau.2026-01.val",
+        "mau.2026-06.val",
+        "mau.growth.pct",
+        "mau.plan.gap",
+        "sc.arr.val",
+        "sc.arr.gap"
+      ],
+      "scope": {
+        "periods": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "population": "Multi-channel retail and enterprise customer accounts",
+        "filters": [],
+        "exclusions": [],
+        "timezone": "UTC",
+        "completeness": "complete"
+      },
+      "caveats": [],
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-paired-comparison",
+      "title": "Flagship store conversion expanded to {{flagship.q2|percent}}, overtaking Downtown",
+      "question": "How did store conversion rates and relative rankings shift from Q1 to Q2?",
+      "takeaway": "Flagship gained {{flagship.delta|pp}} to become the highest-converting store, while Downtown declined slightly.",
+      "claimIds": [
+        "claim.scene1.lead",
+        "claim.scene1.detail"
+      ],
+      "durationMs": 8000,
+      "alt": "Side-by-side Dumbbell and Slope charts showing retail store conversion shifts between Q1 and Q2.",
+      "narration": "From Q1 to Q2, Flagship store conversion rose from {{flagship.q1|percent}} to {{flagship.q2|percent}}, surpassing Downtown to take the top performing position.",
+      "caveats": [
+        "Store comparisons assume consistent traffic qualification across physical locations."
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "two_up_aligned",
+        "alignment": "shared_entities",
+        "panels": [
+          {
+            "role": "comparison",
+            "label": "Conversion gap by store · Q1 vs Q2",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "Store conversion comparison",
+              "family": "dumbbell",
+              "metricLabel": "Sales Conversion",
+              "unit": "rate",
+              "periods": [
+                "2026-Q1",
+                "2026-Q2"
+              ],
+              "rows": [
+                {
+                  "entityId": "flagship",
+                  "label": "Flagship Store",
+                  "beforeId": "flagship.q1",
+                  "afterId": "flagship.q2",
+                  "deltaId": "flagship.delta"
+                },
+                {
+                  "entityId": "downtown",
+                  "label": "Downtown Store",
+                  "beforeId": "downtown.q1",
+                  "afterId": "downtown.q2",
+                  "deltaId": "downtown.delta"
+                },
+                {
+                  "entityId": "uptown",
+                  "label": "Uptown Store",
+                  "beforeId": "uptown.q1",
+                  "afterId": "uptown.q2",
+                  "deltaId": "uptown.delta"
+                },
+                {
+                  "entityId": "suburbs",
+                  "label": "Suburbs Store",
+                  "beforeId": "suburbs.q1",
+                  "afterId": "suburbs.q2",
+                  "deltaId": "suburbs.delta"
+                }
+              ]
+            },
+            "annotations": [
+              {
+                "id": "ann-1-badge",
+                "placement": "badge",
+                "text": "{{flagship.delta|pp}}",
+                "targetEvidenceId": "flagship.delta"
+              }
+            ]
+          },
+          {
+            "role": "comparison",
+            "label": "Per-store trajectories · Q1 vs Q2",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "Store conversion slope comparison",
+              "family": "slope",
+              "metricLabel": "Sales Conversion",
+              "unit": "rate",
+              "periods": [
+                "2026-Q1",
+                "2026-Q2"
+              ],
+              "rows": [
+                {
+                  "entityId": "flagship",
+                  "label": "Flagship Store",
+                  "beforeId": "flagship.q1",
+                  "afterId": "flagship.q2",
+                  "deltaId": "flagship.delta"
+                },
+                {
+                  "entityId": "downtown",
+                  "label": "Downtown Store",
+                  "beforeId": "downtown.q1",
+                  "afterId": "downtown.q2",
+                  "deltaId": "downtown.delta"
+                },
+                {
+                  "entityId": "uptown",
+                  "label": "Uptown Store",
+                  "beforeId": "uptown.q1",
+                  "afterId": "uptown.q2",
+                  "deltaId": "uptown.delta"
+                },
+                {
+                  "entityId": "suburbs",
+                  "label": "Suburbs Store",
+                  "beforeId": "suburbs.q1",
+                  "afterId": "suburbs.q2",
+                  "deltaId": "suburbs.delta"
+                }
+              ]
+            },
+            "annotations": [
+              {
+                "id": "ann-1-callout",
+                "placement": "callout",
+                "text": "Flagship overtook Downtown as top location"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-retention-dynamics",
+      "title": "March cohort Month-2 retention was {{retention.m2.delta|pp}} higher than January",
+      "question": "Are newer subscriber cohorts demonstrating stronger retention durability?",
+      "takeaway": "Month-2 retention climbed steadily from {{cohort.2026-01.m2.rate|percent}} in January to {{cohort.2026-03.m2.rate|percent}} in March.",
+      "claimIds": [
+        "claim.scene2.retention"
+      ],
+      "durationMs": 9000,
+      "alt": "Cohort retention matrix heatmap paired with active-at-age retention curves across monthly cohorts.",
+      "narration": "Customer cohort retention showed progressive improvement through H1, with Month-2 retention rising from {{cohort.2026-01.m2.rate|percent}} to {{cohort.2026-03.m2.rate|percent}}.",
+      "caveats": [
+        "Cohort data are closed through 2026-05; April age 1 is missing, while later months are not mature. Rates measure activity at each age, not uninterrupted survival."
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "hero_with_panel",
+        "panels": [
+          {
+            "role": "hero",
+            "label": "Cohort retention matrix · % active at age",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "Cohort retention matrix",
+              "family": "cohort_matrix",
+              "metricDefinition": "Active monthly users retained from initial cohort signup",
+              "asOfClosedMonth": "2026-05",
+              "maxAge": 3,
+              "retentionDefinition": "active_at_age",
+              "rows": [
+                {
+                  "entityId": "cohort-2026-01",
+                  "label": "2026-01 Cohort",
+                  "entryMonth": "2026-01",
+                  "initialId": "cohort.2026-01.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-01",
+                      "countId": "cohort.2026-01.m0.count",
+                      "rateId": "cohort.2026-01.m0.rate",
+                      "availabilityId": "cohort.2026-01.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-02",
+                      "countId": "cohort.2026-01.m1.count",
+                      "rateId": "cohort.2026-01.m1.rate",
+                      "availabilityId": "cohort.2026-01.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-01.m2.count",
+                      "rateId": "cohort.2026-01.m2.rate",
+                      "availabilityId": "cohort.2026-01.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-01.m3.count",
+                      "rateId": "cohort.2026-01.m3.rate",
+                      "availabilityId": "cohort.2026-01.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-02",
+                  "label": "2026-02 Cohort",
+                  "entryMonth": "2026-02",
+                  "initialId": "cohort.2026-02.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-02",
+                      "countId": "cohort.2026-02.m0.count",
+                      "rateId": "cohort.2026-02.m0.rate",
+                      "availabilityId": "cohort.2026-02.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-02.m1.count",
+                      "rateId": "cohort.2026-02.m1.rate",
+                      "availabilityId": "cohort.2026-02.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-02.m2.count",
+                      "rateId": "cohort.2026-02.m2.rate",
+                      "availabilityId": "cohort.2026-02.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-02.m3.count",
+                      "rateId": "cohort.2026-02.m3.rate",
+                      "availabilityId": "cohort.2026-02.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-03",
+                  "label": "2026-03 Cohort",
+                  "entryMonth": "2026-03",
+                  "initialId": "cohort.2026-03.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-03.m0.count",
+                      "rateId": "cohort.2026-03.m0.rate",
+                      "availabilityId": "cohort.2026-03.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-03.m1.count",
+                      "rateId": "cohort.2026-03.m1.rate",
+                      "availabilityId": "cohort.2026-03.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-03.m2.count",
+                      "rateId": "cohort.2026-03.m2.rate",
+                      "availabilityId": "cohort.2026-03.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-06",
+                      "countId": "cohort.2026-03.m3.count",
+                      "rateId": "cohort.2026-03.m3.rate",
+                      "availabilityId": "cohort.2026-03.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-04",
+                  "label": "2026-04 Cohort",
+                  "entryMonth": "2026-04",
+                  "initialId": "cohort.2026-04.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-04.m0.count",
+                      "rateId": "cohort.2026-04.m0.rate",
+                      "availabilityId": "cohort.2026-04.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-04.m1.count",
+                      "rateId": "cohort.2026-04.m1.rate",
+                      "availabilityId": "cohort.2026-04.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-06",
+                      "countId": "cohort.2026-04.m2.count",
+                      "rateId": "cohort.2026-04.m2.rate",
+                      "availabilityId": "cohort.2026-04.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-07",
+                      "countId": "cohort.2026-04.m3.count",
+                      "rateId": "cohort.2026-04.m3.rate",
+                      "availabilityId": "cohort.2026-04.m3.availability"
+                    }
+                  ]
+                }
+              ]
+            },
+            "annotations": [
+              {
+                "id": "ann-2-callout",
+                "placement": "callout",
+                "text": "March Month-2 retention was {{retention.m2.delta|pp}} higher than January",
+                "targetEvidenceId": "retention.m2.delta"
+              }
+            ]
+          },
+          {
+            "role": "supporting",
+            "label": "Active-at-age retention curves by cohort",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "Cohort retention curves",
+              "family": "retention",
+              "metricDefinition": "Active monthly users retained from initial cohort signup",
+              "asOfClosedMonth": "2026-05",
+              "maxAge": 3,
+              "retentionDefinition": "active_at_age",
+              "rows": [
+                {
+                  "entityId": "cohort-2026-01",
+                  "label": "2026-01 Cohort",
+                  "entryMonth": "2026-01",
+                  "initialId": "cohort.2026-01.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-01",
+                      "countId": "cohort.2026-01.m0.count",
+                      "rateId": "cohort.2026-01.m0.rate",
+                      "availabilityId": "cohort.2026-01.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-02",
+                      "countId": "cohort.2026-01.m1.count",
+                      "rateId": "cohort.2026-01.m1.rate",
+                      "availabilityId": "cohort.2026-01.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-01.m2.count",
+                      "rateId": "cohort.2026-01.m2.rate",
+                      "availabilityId": "cohort.2026-01.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-01.m3.count",
+                      "rateId": "cohort.2026-01.m3.rate",
+                      "availabilityId": "cohort.2026-01.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-02",
+                  "label": "2026-02 Cohort",
+                  "entryMonth": "2026-02",
+                  "initialId": "cohort.2026-02.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-02",
+                      "countId": "cohort.2026-02.m0.count",
+                      "rateId": "cohort.2026-02.m0.rate",
+                      "availabilityId": "cohort.2026-02.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-02.m1.count",
+                      "rateId": "cohort.2026-02.m1.rate",
+                      "availabilityId": "cohort.2026-02.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-02.m2.count",
+                      "rateId": "cohort.2026-02.m2.rate",
+                      "availabilityId": "cohort.2026-02.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-02.m3.count",
+                      "rateId": "cohort.2026-02.m3.rate",
+                      "availabilityId": "cohort.2026-02.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-03",
+                  "label": "2026-03 Cohort",
+                  "entryMonth": "2026-03",
+                  "initialId": "cohort.2026-03.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-03",
+                      "countId": "cohort.2026-03.m0.count",
+                      "rateId": "cohort.2026-03.m0.rate",
+                      "availabilityId": "cohort.2026-03.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-03.m1.count",
+                      "rateId": "cohort.2026-03.m1.rate",
+                      "availabilityId": "cohort.2026-03.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-03.m2.count",
+                      "rateId": "cohort.2026-03.m2.rate",
+                      "availabilityId": "cohort.2026-03.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-06",
+                      "countId": "cohort.2026-03.m3.count",
+                      "rateId": "cohort.2026-03.m3.rate",
+                      "availabilityId": "cohort.2026-03.m3.availability"
+                    }
+                  ]
+                },
+                {
+                  "entityId": "cohort-2026-04",
+                  "label": "2026-04 Cohort",
+                  "entryMonth": "2026-04",
+                  "initialId": "cohort.2026-04.initial",
+                  "cells": [
+                    {
+                      "age": 0,
+                      "observationMonth": "2026-04",
+                      "countId": "cohort.2026-04.m0.count",
+                      "rateId": "cohort.2026-04.m0.rate",
+                      "availabilityId": "cohort.2026-04.m0.availability"
+                    },
+                    {
+                      "age": 1,
+                      "observationMonth": "2026-05",
+                      "countId": "cohort.2026-04.m1.count",
+                      "rateId": "cohort.2026-04.m1.rate",
+                      "availabilityId": "cohort.2026-04.m1.availability"
+                    },
+                    {
+                      "age": 2,
+                      "observationMonth": "2026-06",
+                      "countId": "cohort.2026-04.m2.count",
+                      "rateId": "cohort.2026-04.m2.rate",
+                      "availabilityId": "cohort.2026-04.m2.availability"
+                    },
+                    {
+                      "age": 3,
+                      "observationMonth": "2026-07",
+                      "countId": "cohort.2026-04.m3.count",
+                      "rateId": "cohort.2026-04.m3.rate",
+                      "availabilityId": "cohort.2026-04.m3.availability"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3-unit-economics",
+      "title": "Average Order Value expanded from ${{scatter.p1.x|number}} to ${{scatter.p6.x|number}} while monthly conversion ranged from {{scatter.p3.y|percent}} to {{scatter.p6.y|percent}}",
+      "question": "How are transaction value and checkout conversion co-evolving over time?",
+      "takeaway": "AOV climbed from ${{scatter.p1.x|number}} to ${{scatter.p6.x|number}} across H1; monthly conversion ranged between {{scatter.p3.y|percent}} and {{scatter.p6.y|percent}}.",
+      "claimIds": [
+        "claim.scene3.scatter"
+      ],
+      "durationMs": 8500,
+      "alt": "Connected scatterplot tracing AOV vs conversion rate over 6 months, paired with an AOV distribution histogram.",
+      "narration": "Over the first half of the year, average order value expanded from ${{scatter.p1.x|number}} to ${{scatter.p6.x|number}}, while monthly conversion varied within the {{scatter.p3.y|percent}} to {{scatter.p6.y|percent}} range.",
+      "caveats": [
+        "Sequential scatter points represent monthly averages. These observations do not establish the effect of order value on conversion."
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "hero_with_panel",
+        "panels": [
+          {
+            "role": "hero",
+            "label": "Unit economics trajectory · AOV vs. Conversion Rate",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "AOV vs Conversion Rate scatter",
+              "family": "scatter",
+              "xLabel": "Average Order Value",
+              "xUnit": "USD",
+              "yLabel": "Conversion Rate",
+              "yUnit": "rate",
+              "completePairsId": "scatter.complete",
+              "missingPairsId": "scatter.missing",
+              "points": [
+                {
+                  "entityId": "p1-jan",
+                  "label": "January 2026",
+                  "xId": "scatter.p1.x",
+                  "yId": "scatter.p1.y"
+                },
+                {
+                  "entityId": "p2-feb",
+                  "label": "February 2026",
+                  "xId": "scatter.p2.x",
+                  "yId": "scatter.p2.y"
+                },
+                {
+                  "entityId": "p3-mar",
+                  "label": "March 2026",
+                  "xId": "scatter.p3.x",
+                  "yId": "scatter.p3.y"
+                },
+                {
+                  "entityId": "p4-apr",
+                  "label": "April 2026",
+                  "xId": "scatter.p4.x",
+                  "yId": "scatter.p4.y"
+                },
+                {
+                  "entityId": "p5-may",
+                  "label": "May 2026",
+                  "xId": "scatter.p5.x",
+                  "yId": "scatter.p5.y"
+                },
+                {
+                  "entityId": "p6-jun",
+                  "label": "June 2026",
+                  "xId": "scatter.p6.x",
+                  "yId": "scatter.p6.y"
+                }
+              ]
+            },
+            "annotations": [
+              {
+                "id": "ann-3-callout",
+                "placement": "callout",
+                "text": "AOV rose; monthly checkout conversion varied"
+              }
+            ]
+          },
+          {
+            "role": "supporting",
+            "label": "Order value distribution · monthly records",
+            "visual": {
+              "source": "evidence",
+              "representation": "analytical",
+              "sourceId": "composed-gallery-source",
+              "context": "AOV distribution histogram",
+              "family": "histogram",
+              "metricLabel": "AOV",
+              "unit": "USD",
+              "quantiles": "R7",
+              "whiskers": "min_max",
+              "summary": {
+                "nId": "dist.n",
+                "meanId": "dist.mean",
+                "minId": "dist.min",
+                "q1Id": "dist.q1",
+                "medianId": "dist.median",
+                "q3Id": "dist.q3",
+                "maxId": "dist.max"
+              },
+              "bins": [
+                {
+                  "entityId": "bin-1",
+                  "label": "$40–$50",
+                  "lowerId": "dist.bin1.lower",
+                  "upperId": "dist.bin1.upper",
+                  "countId": "dist.bin1.count",
+                  "lastClosed": false
+                },
+                {
+                  "entityId": "bin-2",
+                  "label": "$50–$60",
+                  "lowerId": "dist.bin2.lower",
+                  "upperId": "dist.bin2.upper",
+                  "countId": "dist.bin2.count",
+                  "lastClosed": false
+                },
+                {
+                  "entityId": "bin-3",
+                  "label": "$60–$70",
+                  "lowerId": "dist.bin3.lower",
+                  "upperId": "dist.bin3.upper",
+                  "countId": "dist.bin3.count",
+                  "lastClosed": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-4-growth-corridor",
+      "title": "Active users reached {{mau.2026-06.val|number}}, tracking securely within upper target corridor",
+      "question": "Did monthly active users and revenue performance track within operating targets?",
+      "takeaway": "MAU grew {{mau.growth.pct|percent}} over H1, beating target by {{mau.plan.gap|number}} users while ARR growth reached ${{sc.arr.val|number}}.",
+      "claimIds": [
+        "claim.scene4.corridor"
+      ],
+      "durationMs": 8500,
+      "alt": "Observed MAU time series chart with shaded target corridor band, paired with an H1 KPI scorecard.",
+      "narration": "Monthly active users reached {{mau.2026-06.val|number}} by June, tracking securely within the strategic upper corridor, with ARR growth beating plan by ${{sc.arr.gap|number}}.",
+      "caveats": [
+        "Target corridors are supplied synthetic planning boundaries, not confidence intervals or approved operating targets."
+      ],
+      "visual": {
+        "family": "composed",
+        "composition": "hero_with_panel",
+        "panels": [
+          {
+            "role": "hero",
+            "label": "MAU vs. Strategic Target Corridor (2026-01 to 2026-06)",
+            "visual": {
+              "source": "evidence",
+              "family": "line",
+              "context": "Monthly active users tracking against target corridor",
+              "rows": [
+                {
+                  "entityId": "mau-jan",
+                  "label": "Jan 2026",
+                  "period": "2026-01",
+                  "role": "value",
+                  "valueId": "mau.2026-01.val",
+                  "baselineId": "mau.2026-01.low",
+                  "secondaryId": "mau.2026-01.high"
+                },
+                {
+                  "entityId": "mau-feb",
+                  "label": "Feb 2026",
+                  "period": "2026-02",
+                  "role": "value",
+                  "valueId": "mau.2026-02.val",
+                  "baselineId": "mau.2026-02.low",
+                  "secondaryId": "mau.2026-02.high"
+                },
+                {
+                  "entityId": "mau-mar",
+                  "label": "Mar 2026",
+                  "period": "2026-03",
+                  "role": "value",
+                  "valueId": "mau.2026-03.val",
+                  "baselineId": "mau.2026-03.low",
+                  "secondaryId": "mau.2026-03.high"
+                },
+                {
+                  "entityId": "mau-apr",
+                  "label": "Apr 2026",
+                  "period": "2026-04",
+                  "role": "value",
+                  "valueId": "mau.2026-04.val",
+                  "baselineId": "mau.2026-04.low",
+                  "secondaryId": "mau.2026-04.high"
+                },
+                {
+                  "entityId": "mau-may",
+                  "label": "May 2026",
+                  "period": "2026-05",
+                  "role": "value",
+                  "valueId": "mau.2026-05.val",
+                  "baselineId": "mau.2026-05.low",
+                  "secondaryId": "mau.2026-05.high"
+                },
+                {
+                  "entityId": "mau-jun",
+                  "label": "Jun 2026",
+                  "period": "2026-06",
+                  "role": "value",
+                  "valueId": "mau.2026-06.val",
+                  "baselineId": "mau.2026-06.low",
+                  "secondaryId": "mau.2026-06.high"
+                }
+              ]
+            },
+            "annotations": [
+              {
+                "id": "ann-4-badge",
+                "placement": "badge",
+                "text": "+{{mau.growth.pct|percent}} H1 Growth",
+                "targetEvidenceId": "mau.growth.pct"
+              },
+              {
+                "id": "ann-4-callout",
+                "placement": "callout",
+                "text": "Tracking securely in top quartile of target corridor"
+              }
+            ]
+          },
+          {
+            "role": "supporting",
+            "label": "H1 Operating Performance Scorecard",
+            "visual": {
+              "source": "evidence",
+              "family": "scorecard",
+              "context": "H1 strategic metric achievement vs plan targets",
+              "rows": [
+                {
+                  "entityId": "sc-mau",
+                  "label": "Active Users (MAU)",
+                  "role": "value",
+                  "valueId": "mau.2026-06.val",
+                  "baselineId": "mau.plan.comp",
+                  "deltaId": "mau.plan.gap"
+                },
+                {
+                  "entityId": "sc-enterprise",
+                  "label": "Enterprise Accounts",
+                  "role": "value",
+                  "valueId": "sc.enterprise.val",
+                  "baselineId": "sc.enterprise.plan",
+                  "deltaId": "sc.enterprise.gap"
+                },
+                {
+                  "entityId": "sc-arr",
+                  "label": "Net ARR Growth",
+                  "role": "value",
+                  "valueId": "sc.arr.val",
+                  "baselineId": "sc.arr.plan",
+                  "deltaId": "sc.arr.gap"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scene-1-paired-comparison",
+      "to": "scene-2-retention-dynamics",
+      "relationship": "cut",
+      "retainedEntities": [],
+      "populationChange": "Retail store shoppers to subscriber accounts",
+      "unitChange": "Conversion rate to retention percentage",
+      "durationMs": 500,
+      "description": "Transitions from store conversion performance to customer cohort retention dynamics.",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "scene-2-retention-dynamics",
+      "to": "scene-3-unit-economics",
+      "relationship": "cut",
+      "retainedEntities": [],
+      "populationChange": "Subscriber cohorts to monthly customer transactions",
+      "unitChange": "Retention rate to order value and conversion",
+      "durationMs": 500,
+      "description": "Transitions from cohort retention to unit economics trajectory.",
+      "continuousInterpolation": false
+    },
+    {
+      "from": "scene-3-unit-economics",
+      "to": "scene-4-growth-corridor",
+      "relationship": "cut",
+      "retainedEntities": [],
+      "populationChange": "Customer transactions to monthly active user base",
+      "unitChange": "Transaction metrics to active user counts and ARR",
+      "durationMs": 500,
+      "description": "Transitions from unit economics to top-line active user growth against target corridor.",
+      "continuousInterpolation": false
+    }
+  ],
+  "narrative": {
+    "mainPath": [
+      "scene-1-paired-comparison",
+      "scene-2-retention-dynamics",
+      "scene-3-unit-economics",
+      "scene-4-growth-corridor"
+    ],
+    "branches": []
+  },
+  "modules": [
+    "A07",
+    "CONCEPT01",
+    "COMPOSITE01"
+  ],
+  "entityColors": {
+    "flagship": "#006454",
+    "downtown": "#2563eb",
+    "uptown": "#d97706",
+    "suburbs": "#7c3aed",
+    "cohort-2026-01": "#0284c7",
+    "cohort-2026-02": "#0d9488",
+    "cohort-2026-03": "#16a34a",
+    "cohort-2026-04": "#ca8a04",
+    "p1-jan": "#006454",
+    "p2-feb": "#0284c7",
+    "p3-mar": "#2563eb",
+    "p4-apr": "#7c3aed",
+    "p5-may": "#d97706",
+    "p6-jun": "#dc2626",
+    "bin-1": "#0284c7",
+    "bin-2": "#006454",
+    "bin-3": "#16a34a",
+    "mau-jan": "#006454",
+    "mau-feb": "#006454",
+    "mau-mar": "#006454",
+    "mau-apr": "#006454",
+    "mau-may": "#006454",
+    "mau-jun": "#006454",
+    "sc-mau": "#006454",
+    "sc-enterprise": "#2563eb",
+    "sc-arr": "#d97706"
+  },
+  "review": {
+    "numerical": "passed",
+    "visual": "not_checked",
+    "analytical": "needs_human_review"
+  }
+}

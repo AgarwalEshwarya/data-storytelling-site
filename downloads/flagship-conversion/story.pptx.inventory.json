@@ -1,0 +1,610 @@
+{
+  "format": "pptx",
+  "exportVersion": "0.1.0",
+  "storyId": "flagship-conversion-story",
+  "storyVersion": "1",
+  "schemaVersion": "0.5.0",
+  "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e",
+  "outputSha256": "e42d9bb08d5cb3e42e92b4f354f296f4c08e53f475103c79f4b3c196b8ad1360",
+  "slideCount": 22,
+  "slides": [
+    {
+      "slide": 1,
+      "kind": "overview",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Story overview",
+      "visibleText": [
+        "Conversion fell even though both segment rates held steady\n\nOverall conversion moved from 5.6% to 5.3% as the visitor mix shifted\ntoward the lower-converting 5% self-serve segment, while conversion\nrates within both segments remained completely unchanged.\n\nAudience: Product and Growth Analytics Leadership\n\nQuestion: How did conversion drop from 5.6% to 5.3% when neither\nsegment’s conversion rate changed?\n\nDecision: Direct analytics investigation to acquisition channel mix\nrather than onboarding checkout redesign"
+      ],
+      "evidenceIds": []
+    },
+    {
+      "slide": 2,
+      "kind": "scene-copy",
+      "sceneId": "scene-aggregate",
+      "continuation": 0,
+      "title": "Scene 1: explanation",
+      "visibleText": [
+        "Overall conversion fell -0.3 pp\n\nHow did overall conversion change between January and February?\n\nAggregate conversion moved from 5.6% in 2026-01 to 5.3% in 2026-02, a\nchange of -0.3 pp."
+      ],
+      "evidenceIds": [
+        "baseline.rate",
+        "comparison.rate",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 3,
+      "kind": "methods",
+      "sceneId": "scene-aggregate",
+      "continuation": 0,
+      "title": "Scene 1: interpretation limits",
+      "visibleText": [
+        "Synthetic example; these are not company results.\n\nDecomposition is arithmetic and does not establish causality."
+      ],
+      "evidenceIds": [
+        "baseline.rate",
+        "comparison.rate",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 4,
+      "kind": "chart",
+      "sceneId": "scene-aggregate",
+      "continuation": 0,
+      "title": "Overall conversion fell -0.3 pp",
+      "visibleText": [
+        "Overall conversion fell -0.3 pp"
+      ],
+      "accessibleDescription": "Aggregate conversion moved from 5.6% in 2026-01 to 5.3% in 2026-02, a change of -0.3 pp.",
+      "evidenceIds": [
+        "baseline.rate",
+        "comparison.rate",
+        "change.rate"
+      ],
+      "state": {
+        "timeMs": 7999,
+        "sceneId": "scene-aggregate",
+        "sceneIndex": 0,
+        "pathIndex": 0,
+        "localTimeMs": 7999,
+        "transitionProgress": 1,
+        "compositionProgress": 1,
+        "transitionNotice": null
+      },
+      "capture": {
+        "state": {
+          "timeMs": 7999,
+          "sceneId": "scene-aggregate",
+          "sceneIndex": 0,
+          "pathIndex": 0,
+          "localTimeMs": 7999,
+          "transitionProgress": 1,
+          "compositionProgress": 1,
+          "transitionNotice": null
+        },
+        "width": 946,
+        "height": 428,
+        "imageSha256": "befc191418b398be6295446798a53bbf267c85df1fd17f4b19c0b43d0b673983",
+        "scale": 1.110280373831776
+      }
+    },
+    {
+      "slide": 5,
+      "kind": "scene-copy",
+      "sceneId": "scene-segments",
+      "continuation": 0,
+      "title": "Scene 2: explanation",
+      "visibleText": [
+        "Both segment conversion rates held steady\n\nDid conversion deteriorate within the observed segments?\n\nNeither segment’s conversion rate changed: Enterprise remained at 8%\nand Self-serve remained at 5%."
+      ],
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate"
+      ]
+    },
+    {
+      "slide": 6,
+      "kind": "methods",
+      "sceneId": "scene-segments",
+      "continuation": 0,
+      "title": "Scene 2: interpretation limits",
+      "visibleText": [
+        "Synthetic example; these are not company results.\n\nDecomposition is arithmetic and does not establish causality."
+      ],
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate"
+      ]
+    },
+    {
+      "slide": 7,
+      "kind": "chart",
+      "sceneId": "scene-segments",
+      "continuation": 0,
+      "title": "Both segment conversion rates held steady",
+      "visibleText": [
+        "Both segment conversion rates held steady"
+      ],
+      "accessibleDescription": "Neither segment’s conversion rate changed: Enterprise remained at 8% and Self-serve remained at 5%.",
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate"
+      ],
+      "state": {
+        "timeMs": 15999,
+        "sceneId": "scene-segments",
+        "sceneIndex": 1,
+        "pathIndex": 1,
+        "localTimeMs": 7999,
+        "transitionProgress": 1,
+        "compositionProgress": 1,
+        "transitionNotice": null
+      },
+      "capture": {
+        "state": {
+          "timeMs": 15999,
+          "sceneId": "scene-segments",
+          "sceneIndex": 1,
+          "pathIndex": 1,
+          "localTimeMs": 7999,
+          "transitionProgress": 1,
+          "compositionProgress": 1,
+          "transitionNotice": null
+        },
+        "width": 946,
+        "height": 458,
+        "imageSha256": "ba621bf9ab05186d9fb06a44d21f90e7413f62724e50a5daeb95161dfb54cf3c",
+        "scale": 1.0375545851528385
+      }
+    },
+    {
+      "slide": 8,
+      "kind": "scene-copy",
+      "sceneId": "scene-composition",
+      "continuation": 0,
+      "title": "Scene 3: explanation",
+      "visibleText": [
+        "The lower-rate segment became a larger share\n\nWhat reconciles the aggregate drop with flat segment rates?\n\nSelf-serve visitors expanded from 80% to 90% of total traffic, shifting\nweight into the lower-converting 5% segment."
+      ],
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate",
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 9,
+      "kind": "methods",
+      "sceneId": "scene-composition",
+      "continuation": 0,
+      "title": "Scene 3: interpretation limits",
+      "visibleText": [
+        "Synthetic example; these are not company results.\n\nDecomposition is arithmetic and does not establish causality."
+      ],
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate",
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 10,
+      "kind": "chart",
+      "sceneId": "scene-composition",
+      "continuation": 0,
+      "title": "The lower-rate segment became a larger share",
+      "visibleText": [
+        "The lower-rate segment became a larger share",
+        "Enterprise",
+        "SelfServe"
+      ],
+      "accessibleDescription": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.",
+      "evidenceIds": [
+        "segment0.baseline.rate",
+        "segment0.comparison.rate",
+        "segment1.baseline.rate",
+        "segment1.comparison.rate",
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ],
+      "state": {
+        "timeMs": 23999,
+        "sceneId": "scene-composition",
+        "sceneIndex": 2,
+        "pathIndex": 2,
+        "localTimeMs": 7999,
+        "transitionProgress": 1,
+        "compositionProgress": 1,
+        "transitionNotice": null
+      },
+      "capture": {
+        "state": {
+          "timeMs": 23999,
+          "sceneId": "scene-composition",
+          "sceneIndex": 2,
+          "pathIndex": 2,
+          "localTimeMs": 7999,
+          "transitionProgress": 1,
+          "compositionProgress": 1,
+          "transitionNotice": null
+        },
+        "width": 946,
+        "height": 370,
+        "imageSha256": "4df1fe720f694579001edbc0bd4f19822612e64c18430aa5ae1d89f46fd9cfff",
+        "scale": 1.1156756756756756
+      }
+    },
+    {
+      "slide": 11,
+      "kind": "scene-copy",
+      "sceneId": "scene-bridge",
+      "continuation": 0,
+      "title": "Scene 4: explanation",
+      "visibleText": [
+        "Mix shift accounts for the full -0.3 pp decline\n\nHow much did each component contribute to the change?\n\nHolding each segment’s earlier conversion rate fixed, changing the\nvisitor mix accounts for -0.3 pp. Changes in segment rates account for 0\npp, weighted by the later visitor mix. Together, the change is -0.3 pp."
+      ],
+      "evidenceIds": [
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 12,
+      "kind": "methods",
+      "sceneId": "scene-bridge",
+      "continuation": 0,
+      "title": "Scene 4: interpretation limits",
+      "visibleText": [
+        "Synthetic example; these are not company results.\n\nDecomposition is arithmetic and does not establish causality."
+      ],
+      "evidenceIds": [
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ]
+    },
+    {
+      "slide": 13,
+      "kind": "chart",
+      "sceneId": "scene-bridge",
+      "continuation": 0,
+      "title": "Mix shift accounts for the full -0.3 pp decline",
+      "visibleText": [
+        "Mix shift accounts for the full -0.3 pp decline"
+      ],
+      "accessibleDescription": "Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.",
+      "evidenceIds": [
+        "change.mix",
+        "change.within",
+        "change.rate"
+      ],
+      "state": {
+        "timeMs": 31999,
+        "sceneId": "scene-bridge",
+        "sceneIndex": 3,
+        "pathIndex": 3,
+        "localTimeMs": 7999,
+        "transitionProgress": 1,
+        "compositionProgress": 1,
+        "transitionNotice": null
+      },
+      "capture": {
+        "state": {
+          "timeMs": 31999,
+          "sceneId": "scene-bridge",
+          "sceneIndex": 3,
+          "pathIndex": 3,
+          "localTimeMs": 7999,
+          "transitionProgress": 1,
+          "compositionProgress": 1,
+          "transitionNotice": null
+        },
+        "width": 946,
+        "height": 446,
+        "imageSha256": "dc20cff279d20a78b58bcff8179a7a794346f6f4e45a14f2657552996728a611",
+        "scale": 1.0654708520179372
+      }
+    },
+    {
+      "slide": 14,
+      "kind": "scene-copy",
+      "sceneId": "scene-limitation",
+      "continuation": 0,
+      "title": "Scene 5: explanation",
+      "visibleText": [
+        "Investigate mix drivers before choosing an intervention\n\nWhat action does this evidence support?\n\nArithmetic explanation is established: the visitor mix shifted toward\nself-serve. The underlying cause of the traffic shift and the impact of\ncheckout interventions remain unobserved."
+      ],
+      "evidenceIds": [
+        "evidence.limit"
+      ]
+    },
+    {
+      "slide": 15,
+      "kind": "methods",
+      "sceneId": "scene-limitation",
+      "continuation": 0,
+      "title": "Scene 5: interpretation limits",
+      "visibleText": [
+        "Synthetic example; these are not company results.\n\nDecomposition is arithmetic and does not establish causality.\n\nArithmetic decomposition does not establish causality or intervention\nimpact."
+      ],
+      "evidenceIds": [
+        "evidence.limit"
+      ]
+    },
+    {
+      "slide": 16,
+      "kind": "provenance",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Source and export scope",
+      "visibleText": [
+        "Story flagship-conversion-story, version 1, schema 0.5.0\n\nStory SHA-256:\n006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e\n\nSource showcase-funnel-mix-data:\nsupplied://examples/showcases/subscription-funnel-mix/data.csv\n\nSHA-256:\n8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb\n\nSnapshot: 2026-11-01T00:00:00Z\n\nScope: 2026-01, 2026-02. Visitors partitioned by segment. Timezone:"
+      ],
+      "evidenceIds": []
+    },
+    {
+      "slide": 17,
+      "kind": "provenance",
+      "sceneId": null,
+      "continuation": 1,
+      "title": "Source and export scope (continued 2)",
+      "visibleText": [
+        "UTC. Completeness: complete.\n\nFilters: None declared. Exclusions: None declared.\n\nReview: numerical passed, visual passed, analytical\nneeds_human_review. Numerical checks do not establish source\nauthenticity or analytical approval.\n\nCharts are embedded PNG images. Titles, scene copy, evidence tables and\nnotes are editable. Declared main sequence only.\n\nRaw input JSON/tables, parsed source payloads, interactive controls and\nsoftware source code are omitted. Notes embed evidence and source\nmetadata and are not a privacy boundary."
+      ],
+      "evidenceIds": []
+    },
+    {
+      "slide": 18,
+      "kind": "provenance",
+      "sceneId": null,
+      "continuation": 2,
+      "title": "Source and export scope (continued 3)",
+      "visibleText": [
+        "\nGeorgia headings and Arial body text use local fonts. The presentation\napp substitutes unavailable fonts. Microsoft PowerPoint and Keynote\ncompatibility require separate testing."
+      ],
+      "evidenceIds": []
+    },
+    {
+      "slide": 19,
+      "kind": "evidence",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Evidence appendix",
+      "visibleText": [
+        "baseline.visitors",
+        "100000",
+        "count",
+        "verified",
+        "baseline.conversions",
+        "5600",
+        "count",
+        "verified",
+        "baseline.rate",
+        "0.056",
+        "rate",
+        "verified",
+        "comparison.visitors",
+        "100000",
+        "count",
+        "verified",
+        "comparison.conversions",
+        "5300",
+        "count",
+        "verified",
+        "comparison.rate",
+        "0.053",
+        "rate",
+        "verified",
+        "segment0.baseline.rate",
+        "0.08",
+        "rate",
+        "verified",
+        "segment0.baseline.share",
+        "0.2",
+        "share",
+        "verified"
+      ],
+      "evidenceIds": [
+        "baseline.visitors",
+        "baseline.conversions",
+        "baseline.rate",
+        "comparison.visitors",
+        "comparison.conversions",
+        "comparison.rate",
+        "segment0.baseline.rate",
+        "segment0.baseline.share"
+      ]
+    },
+    {
+      "slide": 20,
+      "kind": "evidence",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Evidence appendix",
+      "visibleText": [
+        "segment0.comparison.rate",
+        "0.08",
+        "rate",
+        "verified",
+        "segment0.comparison.share",
+        "0.1",
+        "share",
+        "verified",
+        "segment0.mix",
+        "-0.008",
+        "rate_chan\nge",
+        "verified",
+        "segment0.within",
+        "0",
+        "rate_chan\nge",
+        "verified",
+        "segment1.baseline.rate",
+        "0.05",
+        "rate",
+        "verified",
+        "segment1.baseline.share",
+        "0.8",
+        "share",
+        "verified",
+        "segment1.comparison.rate",
+        "0.05",
+        "rate",
+        "verified"
+      ],
+      "evidenceIds": [
+        "segment0.comparison.rate",
+        "segment0.comparison.share",
+        "segment0.mix",
+        "segment0.within",
+        "segment1.baseline.rate",
+        "segment1.baseline.share",
+        "segment1.comparison.rate"
+      ]
+    },
+    {
+      "slide": 21,
+      "kind": "evidence",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Evidence appendix",
+      "visibleText": [
+        "segment1.comparison.share",
+        "0.9",
+        "share",
+        "verified",
+        "segment1.mix",
+        "0.004999999999999\n999",
+        "rate_chan\nge",
+        "verified",
+        "segment1.within",
+        "0",
+        "rate_chan\nge",
+        "verified",
+        "change.rate",
+        "-0.00300000000000\n00027",
+        "rate_chan\nge",
+        "verified",
+        "change.relative",
+        "-0.05357142857142\n862",
+        "relative_\nchange",
+        "verified",
+        "change.mix",
+        "-0.00300000000000\n0001",
+        "rate_chan\nge",
+        "verified"
+      ],
+      "evidenceIds": [
+        "segment1.comparison.share",
+        "segment1.mix",
+        "segment1.within",
+        "change.rate",
+        "change.relative",
+        "change.mix"
+      ]
+    },
+    {
+      "slide": 22,
+      "kind": "evidence",
+      "sceneId": null,
+      "continuation": 0,
+      "title": "Evidence appendix",
+      "visibleText": [
+        "change.within",
+        "0",
+        "rate_chan\nge",
+        "verified",
+        "change.residual",
+        "-1.73472347597680\n7e-18",
+        "rate_chan\nge",
+        "verified",
+        "evidence.limit",
+        "Arithmetic\ndecomposition\ndoes not identify\nwhy the population\nor segment rates\nchanged, or the\nimpact of an\nintervention.",
+        "text",
+        "verified"
+      ],
+      "evidenceIds": [
+        "change.within",
+        "change.residual",
+        "evidence.limit"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "showcase-funnel-mix-data",
+      "uri": "supplied://examples/showcases/subscription-funnel-mix/data.csv",
+      "sha256": "8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb",
+      "snapshotTime": "2026-11-01T00:00:00Z"
+    }
+  ],
+  "review": {
+    "numerical": "passed",
+    "visual": "passed",
+    "analytical": "needs_human_review"
+  },
+  "browserVersion": "156.0.8078.4",
+  "writer": {
+    "name": "PptxGenJS",
+    "version": "4.0.1"
+  },
+  "font": {
+    "requested": "Arial",
+    "embedded": false,
+    "verification": "Headings: Georgia. Body: Arial. Capture CSS: Arial, sans-serif. The presentation app substitutes unavailable fonts. Editor compatibility varies by host."
+  },
+  "included": [
+    "resolved story/scene titles, questions and takeaways",
+    "visible complete scene and source limitations",
+    "native evidence ID/value/unit/status tables",
+    "native notes with narration, alt text, claim types, evidence recipes/assumptions, scope, review and source hashes",
+    "same-clock scene-end-minus-one-millisecond 2D PNG chart snapshots"
+  ],
+  "omitted": [
+    "raw input tables/JSON",
+    "parsed source payloads",
+    "interactive controls and branches",
+    "software source code and font files"
+  ],
+  "rawSourceEmbedded": false,
+  "notesAreEmbedded": true,
+  "chartEditing": "raster PNG; not editable",
+  "branches": {
+    "selected": "main",
+    "omitted": []
+  },
+  "path": {
+    "selected": "main",
+    "sceneIds": [
+      "scene-aggregate",
+      "scene-segments",
+      "scene-composition",
+      "scene-bridge",
+      "scene-limitation"
+    ],
+    "durationMs": 40000,
+    "omittedBranches": []
+  },
+  "externalRequests": [],
+  "warnings": [
+    "Removed 21 unused nonexistent slide-master content-type declarations emitted by PptxGenJS 4.0.1."
+  ]
+}

@@ -1,0 +1,500 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Conversion fell even though both segment rates held steady</title><style>:root{--bg-page:#f4f3ed;--bg-card:#fffefa;--bg-surface:#edf2ec;--bg-hover:#e8f0e9;--text-main:#243630;--text-heading:#142723;--text-muted:#495f56;--text-caption:#52665d;--border-light:#d8e0d7;--border-btn:#b9c8bf;--border-strong:#78968a;--brand-blue:#006454;--focus-ring:#a05109;--chart-axis:#96ada2;--chart-measure:#445e53;--bar-value:#006454;--entity-label:#142723;--chart-grid:#dbe6de;--chart-cursor:#006454;--chart-bar-track:#eaf0ea;--action-fg:#fff;--bound-paper:#fffefa;--bound-ink:#142723;--bound-muted:#495f56;--bound-rule:#b9c8bf;--bound-grid:#dbe6de;--bound-signal:#087c68;--bound-gap:#a05109;--editorial-accent:#006454;--editorial-caution:#82501c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg-page:#101916;--bg-card:#182622;--bg-surface:#13201b;--bg-hover:#243b31;--text-main:#e5efe9;--text-heading:#f5faf6;--text-muted:#b1c8ba;--text-caption:#a8c2b5;--border-light:#344a40;--border-btn:#476458;--border-strong:#719686;--brand-blue:#9ae8c7;--focus-ring:#ffd181;--chart-axis:#749688;--chart-measure:#b1c8ba;--bar-value:#9ae8c7;--entity-label:#f5faf6;--chart-grid:#354c41;--chart-cursor:#9ae8c7;--chart-bar-track:#20382e;--action-fg:#102820;--bound-paper:#182622;--bound-ink:#f5faf6;--bound-muted:#b1c8ba;--bound-rule:#476458;--bound-grid:#354c41;--bound-signal:#9ae8c7;--bound-gap:#ffd181;--editorial-accent:#9ae8c7;--editorial-caution:#ffd181;--cohort-paper:#192922;--cohort-ink:#f0f7f2;--cohort-signal:#9ae8c7;--cohort-muted:#b1c8ba;--cohort-rule:#527362;--cohort-grid:#344a40;--cohort-unavailable-bg:#1d3027;--cohort-unavailable-stroke:#709282;--cohort-unavailable-pattern:#456254;--cohort-nobase-bg:#26372e;--cohort-nobase-pattern:#587162;--cohort-missing-bg:#422f1a;--cohort-missing-ink:#ffda98;--cohort-missing-stroke:#b98a49;color-scheme:dark}}
+:root[data-theme="dark"],body[data-theme="dark"],.story-player[data-theme="dark"]{--bg-page:#101916;--bg-card:#182622;--bg-surface:#13201b;--bg-hover:#243b31;--text-main:#e5efe9;--text-heading:#f5faf6;--text-muted:#b1c8ba;--text-caption:#a8c2b5;--border-light:#344a40;--border-btn:#476458;--border-strong:#719686;--brand-blue:#9ae8c7;--focus-ring:#ffd181;--chart-axis:#749688;--chart-measure:#b1c8ba;--bar-value:#9ae8c7;--entity-label:#f5faf6;--chart-grid:#354c41;--chart-cursor:#9ae8c7;--chart-bar-track:#20382e;--action-fg:#102820;--bound-paper:#182622;--bound-ink:#f5faf6;--bound-muted:#b1c8ba;--bound-rule:#476458;--bound-grid:#354c41;--bound-signal:#9ae8c7;--bound-gap:#ffd181;--editorial-accent:#9ae8c7;--editorial-caution:#ffd181;--cohort-paper:#192922;--cohort-ink:#f0f7f2;--cohort-signal:#9ae8c7;--cohort-muted:#b1c8ba;--cohort-rule:#527362;--cohort-grid:#344a40;--cohort-unavailable-bg:#1d3027;--cohort-unavailable-stroke:#709282;--cohort-unavailable-pattern:#456254;--cohort-nobase-bg:#26372e;--cohort-nobase-pattern:#587162;--cohort-missing-bg:#422f1a;--cohort-missing-ink:#ffda98;--cohort-missing-stroke:#b98a49;color-scheme:dark}
+:root[data-theme="light"],body[data-theme="light"],.story-player[data-theme="light"]{--bg-page:#f4f3ed;--bg-card:#fffefa;--bg-surface:#edf2ec;--bg-hover:#e8f0e9;--text-main:#243630;--text-heading:#142723;--text-muted:#495f56;--text-caption:#52665d;--border-light:#d8e0d7;--border-btn:#b9c8bf;--border-strong:#78968a;--brand-blue:#006454;--focus-ring:#a05109;--chart-axis:#96ada2;--chart-measure:#445e53;--bar-value:#006454;--entity-label:#142723;--chart-grid:#dbe6de;--chart-cursor:#006454;--chart-bar-track:#eaf0ea;--action-fg:#fff;--bound-paper:#fffefa;--bound-ink:#142723;--bound-muted:#495f56;--bound-rule:#b9c8bf;--bound-grid:#dbe6de;--bound-signal:#087c68;--bound-gap:#a05109;--editorial-accent:#006454;--editorial-caution:#82501c;color-scheme:light}
+:root{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-main);background:var(--bg-page);font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:var(--bg-page);color:var(--text-main)}button,input,select{font:inherit}button,summary,input[type=checkbox]{cursor:pointer}button{border:1px solid var(--border-btn);border-radius:8px;background:var(--bg-card);padding:.65rem .9rem;color:var(--text-heading);font-weight:600}button:hover{background:var(--bg-hover)}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}.story-player{max-width:1080px;margin:auto;padding:48px 36px;color:var(--text-main)}.story-header{max-width:830px;margin-bottom:28px}.eyebrow,.scene-count{color:var(--text-muted);font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.eyebrow{margin:0 0 12px}h1{font-size:clamp(2rem,4vw,3rem);font-weight:750;letter-spacing:-.045em;line-height:1.08;margin:0 0 18px;color:var(--text-heading)}h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;line-height:1.2;margin:10px 0 12px;color:var(--text-heading)}.story-summary{font-size:1.07rem;line-height:1.6;color:var(--text-muted)}.scene-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0 18px}.scene-nav button{text-align:left;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}.scene-nav button[aria-current=step]{background:var(--brand-blue);color:white;border-color:var(--brand-blue)}.interactive-view,.static-view,.evidence-drawer{background:var(--bg-card);border:1px solid var(--border-light);border-radius:16px;padding:30px;box-shadow:0 8px 30px #22365305}.scene-count{margin:0}.scene-question{color:var(--text-muted);font-size:.98rem;line-height:1.5}.scene-takeaway{font-size:1.23rem;line-height:1.45;font-weight:650;max-width:850px;margin:16px 0 22px;color:var(--text-heading)}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.legend-button{display:flex;align-items:center;gap:9px;max-width:100%;text-align:left;overflow-wrap:anywhere;font-size:.85rem;padding:.5rem .75rem;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-btn)}.legend-button[aria-pressed=true]{outline:2px solid var(--brand-blue);outline-offset:1px}.swatch{width:12px;height:12px;flex-shrink:0;border-radius:3px}.metric-context{color:var(--text-muted);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}.transition-cue{font-size:.82rem;line-height:1.5;padding:10px 13px;border-left:3px solid var(--border-strong);background:var(--bg-surface);margin-bottom:14px;overflow-wrap:anywhere}.chart-stage{display:grid;margin-top:10px}.chart-layer{grid-area:1/1;min-width:0}.chart-layer svg{display:block;overflow:visible}.chart-layer.outgoing{pointer-events:none}.chart-axis{font-size:12px;color:var(--text-caption)}.chart-axis .domain{stroke:var(--chart-axis)}.chart-axis .tick line{stroke:var(--chart-axis)}.chart-measure{font-size:12px;fill:var(--chart-measure);font-weight:600}.bar-period{font-size:13px;fill:var(--text-muted)}.bar-value{font-size:17px;font-weight:750;fill:var(--bar-value)}.entity-label{font-size:15px;font-weight:700;fill:var(--entity-label)}.stack-value{font-size:13px;font-weight:750;fill:#fff;paint-order:stroke;stroke:#1b2d4266;stroke-width:2px}.transition-chart-label{font-size:12px;fill:var(--chart-measure);font-weight:650}.scene-alt{font-size:.83rem;line-height:1.6;color:var(--text-caption);border-top:1px solid var(--border-light);padding-top:14px}.scene-caveats{padding-left:20px;color:#d97706;font-size:.83rem;line-height:1.5}.limitation-panel{border:1px solid var(--border-light);border-left:4px solid var(--border-strong);border-radius:10px;background:var(--bg-surface);padding:25px;line-height:1.7;margin:26px 0;min-height:190px}.limitation-panel>p:nth-child(2){font-size:1.14rem}.claim-line{font-size:.88rem;color:var(--text-muted)}.playback{padding:22px 0 6px}.button-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.button-row [data-action=play]{background:var(--brand-blue);color:#fff;min-width:85px}.speed-label{margin-left:auto;font-size:.85rem;color:var(--text-muted)}.speed-label select{border:1px solid var(--border-btn);padding:7px;border-radius:6px;background:var(--bg-card);color:var(--text-main)}.timeline-label{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-top:18px}.timeline{width:100%;accent-color:var(--brand-blue)}.keyboard-help{font-size:.75rem;color:var(--text-caption);margin-bottom:0}.view-options{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 24px;font-size:.85rem}.view-options label{display:flex;align-items:center;gap:6px}.view-options input{accent-color:var(--brand-blue)}.evidence-drawer{margin-top:24px;padding:20px 24px;box-shadow:none}.evidence-drawer summary{font-weight:650;color:var(--brand-blue)}.evidence-content{margin-top:24px;font-size:.85rem;line-height:1.55}.evidence-content h3{margin-top:30px}.table-scroll{max-width:100%;overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:.8rem;text-align:left}caption{text-align:left;font-weight:650;padding-bottom:10px;color:var(--text-muted)}th,td{border-bottom:1px solid var(--border-light);padding:10px;vertical-align:top;min-width:85px}th{background:var(--bg-surface);color:var(--brand-blue)}td{overflow-wrap:anywhere}.source-reference{font-size:.75rem;overflow-wrap:anywhere;color:var(--text-caption)}.readout-scene{padding:10px 0 24px;border-bottom:1px solid var(--border-light);margin-bottom:24px;line-height:1.6}.story-footer{font-size:.7rem;line-height:1.6;color:var(--text-caption);margin-top:28px;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:650px){.story-player{padding:26px 14px}.scene-nav{grid-template-columns:repeat(2,1fr)}.interactive-view,.static-view{padding:20px 14px}.scene-takeaway{font-size:1.08rem}.metric-context{font-size:.75rem}.speed-label{margin-left:0}.evidence-drawer{padding:18px 14px}.chart-measure,.transition-chart-label{font-size:10px}.chart-layer svg{min-width:0}.button-row button{padding:.55rem .7rem;font-size:.85rem}.transition-cue{font-size:.75rem}.legend-button{font-size:.8rem}.chart-craft-tooltip{max-width:calc(100vw - 32px);min-width:140px;font-size:.75rem}.chart-craft-tooltip .tooltip-row{gap:8px}.chart-reset-zoom{padding:6px 12px;font-size:.8rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}@media print{body{background:#fff}.story-player{max-width:none;padding:0}.interactive-view,.playback,.scene-nav,.view-options,.keyboard-help{display:none!important}.static-view{display:block!important;border:0;padding:0;box-shadow:none}.evidence-drawer{border:0}.story-footer{font-size:9pt}.readout-scene{break-inside:avoid}table{font-size:9pt}}
+
+.export-metadata{max-width:1080px;margin:0 auto 40px;padding:0 36px;color:#526780;font-size:.8rem;line-height:1.6}.export-metadata summary{cursor:pointer;font-weight:600}.export-metadata pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:16px;background:#fff;border:1px solid #dce2ec;border-radius:8px}@media(max-width:650px){.export-metadata{padding:0 14px;margin-bottom:26px}}
+.source-status{margin:0 0 22px;padding:16px 20px;border:1px solid var(--border-light,#d6dfed);border-left:4px solid var(--border-strong,#7188aa);border-radius:10px;background:var(--bg-surface,#f7f9fc);font-size:.8rem;line-height:1.55;color:var(--text-muted,#526780);overflow-wrap:anywhere}.source-status-heading{font-weight:700;color:var(--text-heading,#354b83);margin:0 0 7px}.source-status p:last-child,.source-status ul:last-child{margin-bottom:0}.source-status ul:empty{display:none}.source-snapshot{border-top:1px solid var(--border-light,#e2e7ef);margin-top:25px;padding-top:10px}.source-snapshot pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-surface,#f7f9fc);border:1px solid var(--border-light,#e2e7ef);border-radius:8px;padding:16px;max-height:560px;overflow:auto;font-size:.75rem;color:var(--text-main)}.bound-label{font-size:13px;fill:var(--text-main,#1b2d42)}.bound-card-title{font-size:14px;fill:var(--text-heading,#263e64);font-weight:700}.bound-card-value{font-size:27px;fill:var(--text-heading,#263e64);font-weight:750;letter-spacing:-.025em}.bound-card-value.small{font-size:19px}.bound-note{font-size:11px;fill:var(--text-muted,#526785)}.bound-axis-label{font-size:11px;fill:var(--text-muted,#526785)}.bound-point-value{font-size:12px;fill:var(--text-heading,#263e64);font-weight:700}.bound-unavailable{font-size:13px;fill:var(--focus-ring,#b96613)}@media(max-width:400px){.bound-label{font-size:12px}.bound-card-title{font-size:13px}.bound-note{font-size:10px}.bound-axis-label{font-size:10px}.source-status{padding:13px 14px}.scene-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story-player{overflow-wrap:anywhere}.scene-nav button,.legend-button{min-width:0}.chart-stage{min-width:0}
+.source-status{margin:0 0 20px;padding:11px 14px}.source-status-heading{margin-bottom:6px}.source-status summary,.scene-caveats-detail summary{cursor:pointer;color:#526780;font-size:.78rem}.source-limits-detail>p,.source-limits-detail>ul{font-size:.78rem}.source-issues{padding-left:18px;margin:8px 0}.scene-caveats-detail{margin:16px 0 4px;font-size:.8rem;color:#725a32;line-height:1.55}.scene-caveats-detail ul{padding-left:20px}.scene-caveats:empty{display:none}.static-view>.source-status{margin-bottom:25px}
+.model-note{margin:16px 0;border-left:3px solid #7188aa;padding:10px 14px;background:#f7f9fc;font-size:.8rem;line-height:1.5}.model-note .eyebrow{font-size:.7rem;letter-spacing:.06em}.model-note summary{cursor:pointer;color:#526780}.spatial-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.spatial-controls label{font-size:.8rem;display:flex;align-items:center;gap:6px;max-width:100%}.spatial-controls select{max-width:220px;padding:7px;background:white;border:1px solid #bcc7d8;border-radius:6px}.spatial-status,.model-animation-note{font-size:.78rem;line-height:1.5;color:#526780}.model-readout{font-size:.9rem;line-height:1.6;font-weight:600}.spatial-stage{width:100%;height:420px;background:#f7f9fd;border:1px solid #dce2ec;border-radius:12px;overflow:hidden}.spatial-canvas{width:100%;height:100%;display:block}.conceptual-static-chart{max-width:100%}@media(max-width:400px){.spatial-controls select{max-width:180px}}@media print{.spatial-stage,.spatial-controls{display:none!important}.conceptual-static-chart{break-inside:avoid}}
+.spatial-stage{height:auto;min-height:420px}.spatial-canvas{height:420px}.spatial-labels{display:grid;gap:12px;padding:14px 16px;border-top:1px solid #dce2ec;color:#405571;font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}.spatial-labels p{margin:5px 0 0}.spatial-labels strong{color:#263e64}.conceptual-quantities{font-size:.82rem;color:#526780;margin:16px 0;line-height:1.5}.conceptual-quantities summary{cursor:pointer}@media(max-width:400px){.spatial-labels{font-size:.67rem;gap:8px;padding:12px 9px}}
+@media(max-width:400px){.spatial-stage{min-height:280px}.spatial-canvas{height:280px}}
+.view-link{margin:0 0 22px;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}.permalink{color:#354b83;text-decoration:underline;cursor:pointer}.permalink[aria-disabled=true]{color:#64758b;cursor:default;text-decoration:none}.permalink:focus-visible{outline:3px solid #b96613;outline-offset:3px}.link-status{font-size:.78rem;color:#64758b;margin:7px 0 0}.link-status:empty{display:none}@media print{.view-link{display:none}}
+.analytical-label{font-size:12px;fill:var(--text-main,#1b2d42)}.analytical-title{font-size:13px;fill:var(--text-heading,#263e64);font-weight:700}.analytical-value{font-size:12px;fill:var(--text-heading,#263e64);font-weight:650}.analytical-note{font-size:11px;fill:var(--text-muted,#526785)}.analytical-cell{font-size:11px;font-weight:600}.analytical-unavailable{font-size:11px;fill:var(--focus-ring,#b96613)}.analytical-chart,.analytical-viewport,.analytical-static-chart{max-width:100%;min-width:0}.analytical-viewport:focus-visible{outline:3px solid #b96613;outline-offset:2px}.chart-scroll-hint,.selection-hint{font-size:.76rem;color:#526780;line-height:1.5}.legend-dense{max-height:150px;overflow:auto;padding:8px;border:1px solid #dce2ec;border-radius:8px}@media print{.analytical-viewport{max-height:none!important;overflow:visible!important}.analytical-viewport svg{max-width:100%;height:auto}.analytical-static-chart{break-inside:avoid}}
+
+.branch-controls{margin:1rem 0;padding:.85rem 1rem;border:1px solid #c6d3e3;border-radius:.5rem;background:#f4f7fb;min-width:0}.branch-context{margin:0 0 .65rem;font-size:.9rem;color:#34465e}.branch-choices{display:flex;flex-wrap:wrap;gap:.5rem}.branch-choices button{white-space:normal;overflow-wrap:anywhere;text-align:left;max-width:100%}.static-branch{margin:1.5rem 0;padding:1rem;border:1px solid #c6d3e3;border-radius:.5rem}.static-branch>summary{font-weight:700;overflow-wrap:anywhere;cursor:pointer}.static-route-note{padding:.8rem;background:#f4f7fb}.static-main,.static-branch{min-width:0}@media(max-width:420px){.branch-controls{padding:.7rem}.branch-choices{display:grid}.branch-choices button{width:100%}}
+
+/* Chart-Craft Upgrades */
+.chart-craft-tooltip{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.45;color:var(--text-main);box-shadow:0 10px 25px rgba(0,0,0,.15);max-width:320px;min-width:170px;pointer-events:none;transition:opacity .1s ease}
+.chart-craft-tooltip .tooltip-title{font-weight:700;color:var(--text-heading);font-size:.85rem;margin-bottom:3px}
+.chart-craft-tooltip .tooltip-subtitle{font-size:.72rem;color:var(--text-muted);margin-bottom:7px}
+.chart-craft-tooltip .tooltip-rows{display:grid;gap:4px;margin:6px 0;border-top:1px solid var(--border-light);padding-top:6px}
+.chart-craft-tooltip .tooltip-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chart-craft-tooltip .tooltip-label{color:var(--text-muted);font-size:.75rem}
+.chart-craft-tooltip .tooltip-value{font-weight:700;color:var(--text-heading);font-size:.8rem}
+.chart-craft-tooltip .tooltip-meta{display:flex;gap:6px;align-items:center;margin-top:6px;padding-top:5px;border-top:1px solid var(--border-light);font-size:.7rem}
+.chart-craft-tooltip .tooltip-status{padding:2px 6px;border-radius:4px;background:var(--bg-surface);font-weight:600;text-transform:capitalize}
+.chart-craft-tooltip .tooltip-status.status-verified,.chart-craft-tooltip .tooltip-status.status-observed{background:rgba(16,185,129,.15);color:#059669}
+.chart-craft-tooltip .tooltip-status.status-missing,.chart-craft-tooltip .tooltip-status.status-missing-data{background:rgba(239,68,68,.15);color:#dc2626}
+.chart-craft-tooltip .tooltip-status.status-not-mature{background:rgba(245,158,11,.15);color:#d97706}
+.chart-craft-tooltip .tooltip-evidence-id{font-family:monospace;color:var(--text-caption);margin-left:auto}
+.chart-craft-tooltip .tooltip-caveat{margin-top:5px;font-size:.7rem;color:#d97706;font-style:italic}
+.chart-cursor-line{stroke:var(--chart-cursor);stroke-width:1.5;stroke-dasharray:3 3;pointer-events:none}
+.chart-focus-circle{fill:var(--bg-card);stroke:var(--chart-cursor);stroke-width:2.5;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.chart-reset-zoom{position:absolute;top:8px;right:12px;z-index:20;font-size:.75rem;padding:4px 10px;border-radius:6px;background:var(--bg-card);border:1px solid var(--border-btn);color:var(--brand-blue);font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.chart-reset-zoom:hover{background:var(--bg-hover)}
+.chart-grid-line{stroke:var(--chart-grid);stroke-dasharray:2 3;stroke-opacity:.75}
+.chart-bar-track{fill:var(--chart-bar-track);rx:3px}
+.chart-brush .selection{fill:var(--brand-blue);fill-opacity:.18;stroke:var(--brand-blue);stroke-width:1;stroke-dasharray:2 2}
+.chart-interactive-mark{cursor:pointer;outline:none;transition:r .15s ease,stroke-width .15s ease,opacity .15s ease}
+.chart-interactive-mark:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cohort-cell-highlight{stroke:var(--focus-ring)!important;stroke-width:2px!important}
+.process-stage, .driver-node, .timeline-event, .paired-row, .interval-row, .histogram-bin{cursor:pointer;outline:none;transition:opacity .15s ease,stroke-width .15s ease}
+.process-stage:focus-visible rect, .driver-node:focus-visible rect, .timeline-event:focus-visible rect, .histogram-bin:focus-visible{stroke:var(--focus-ring)!important;stroke-width:2.5px!important}
+.paired-row:focus-visible line, .interval-row:focus-visible circle{stroke:var(--focus-ring)!important;stroke-width:3px!important}
+
+
+/* Report hierarchy. Chart and controls lead, with the interpretation and source notes below. */
+.story-header {
+  max-width: none;
+  margin: 0 0 24px;
+  padding: 16px 0 19px;
+  border-top: 3px solid var(--editorial-accent);
+  border-bottom: 1px solid var(--border-light);
+}
+.story-header .eyebrow { color: var(--editorial-accent); font-size: .68rem; letter-spacing: .18em; }
+.story-header h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.7vw, 3.85rem);
+  font-weight: 500;
+  letter-spacing: -.047em;
+  line-height: 1.03;
+  text-wrap: balance;
+  margin: 0;
+}
+.story-header .story-summary { font-size: .94rem; line-height: 1.55; margin: .85rem 0 0; max-width: 70ch; }
+@media (min-width: 900px) {
+  .story-header { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 30px; align-items: end; }
+  .story-header .eyebrow { grid-column: 1 / -1; }
+  .story-header .story-summary { border-left: 1px solid var(--border-light); padding-left: 19px; margin: 0; }
+}
+.scene-nav { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); margin: 0 0 12px; gap: 6px; }
+.scene-nav button {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .65rem .75rem;
+  border-radius: 5px;
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--border-light);
+  font-size: .79rem;
+}
+.scene-nav button:hover { background: var(--bg-hover); }
+.scene-nav button[aria-current=step] {
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  border-color: var(--border-light);
+  border-bottom-color: var(--editorial-accent);
+  box-shadow: inset 0 -1px var(--editorial-accent);
+}
+.scene-nav-index { flex: none; color: var(--editorial-accent); font: 700 .72rem ui-monospace, monospace; }
+.interactive-view { border-radius: 12px; padding-block: 24px 21px; box-shadow: 0 12px 36px #132e2010; }
+.scene-copy { margin-bottom: 13px; }
+.scene-count { color: var(--editorial-accent); font-size: .67rem; letter-spacing: .15em; }
+.scene-title { font-size: clamp(1.45rem, 2.8vw, 2.2rem); margin: .3rem 0 .35rem; }
+.scene-question { margin: 0; }
+.legend { margin: 0 0 8px; gap: 6px; }
+.legend-button { padding: .36rem .58rem; font-size: .76rem; border-radius: 5px; }
+.swatch { width: 9px; height: 9px; border-radius: 50%; }
+.metric-context { margin: .5rem 0 .75rem; }
+.transition-cue { margin: .6rem 0 0; padding: .44rem .68rem; color: var(--text-muted); }
+.playback { padding: 14px 0 10px; margin-top: 12px; border-top: 1px solid var(--border-light); }
+.playback button { border-radius: 5px; padding-block: .42rem; }
+.button-row [data-action=play] { color: var(--action-fg); }
+.timeline-label { margin-top: 11px; font-variant-numeric: tabular-nums; }
+.keyboard-help { margin-top: 7px; }
+.scene-finding { border-top: 1px solid var(--border-light); padding-top: 15px; margin: 10px 0 15px; }
+.finding-label { margin: 0 0 5px; color: var(--editorial-accent); font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.scene-finding .scene-takeaway { margin: 0; font-size: 1rem; font-weight: 550; line-height: 1.65; }
+.interactive-view .source-status { margin: 0 0 12px; }
+.source-status summary,.scene-caveats-detail summary { color: var(--text-muted); }
+.scene-caveats,.scene-caveats-detail { color: var(--editorial-caution); }
+@media (max-width: 650px) {
+  .story-player { padding-top: 19px; }
+  .story-header { padding: 12px 0 13px; margin-bottom: 12px; }
+  .story-header .story-summary { font-size: .86rem; }
+  .scene-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scene-nav button { padding: .5rem .4rem; gap: .4rem; }
+  .interactive-view { padding-block: 15px; }
+  .scene-finding .scene-takeaway { font-size: .94rem; }
+}
+
+.metric-breakdown {
+  margin: .8rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+.metric-breakdown > summary {
+  padding: .72rem .9rem;
+  color: var(--editorial-accent);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.metric-breakdown-content { padding: .85rem .9rem 1rem; border-top: 1px solid var(--border-light); }
+.metric-breakdown-content nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .7rem;
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+.metric-breakdown h3 { font-size: clamp(1.1rem, 2.4vw, 1.5rem); margin: 0; }
+.metric-breakdown p { font-size: .86rem; line-height: 1.5; margin: .3rem 0 .7rem; }
+.metric-breakdown .metric-breakdown-formula {
+  background: var(--bg-surface);
+  border-left: 3px solid var(--border-strong);
+  padding: .5rem .65rem;
+  color: var(--text-heading);
+  font-weight: 650;
+}
+.metric-breakdown-comparison {
+  display: grid;
+  gap: .3rem;
+  max-width: 30rem;
+  margin: .8rem 0 1rem;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+.metric-breakdown-comparison > div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+.metric-breakdown-track { position: relative; height: .5rem; background: var(--chart-bar-track); }
+.metric-breakdown-track::after {
+  position: absolute;
+  top: -.12rem;
+  bottom: -.12rem;
+  left: var(--breakdown-zero);
+  width: 1px;
+  background: var(--chart-measure);
+  content: '';
+}
+.metric-breakdown-track > span { position: absolute; height: 100%; background: var(--border-strong); }
+.metric-breakdown-comparison > div:last-child .metric-breakdown-track > span { background: var(--bound-signal); }
+.metric-breakdown table { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.metric-breakdown th, .metric-breakdown td { min-width: 0; padding: .46rem .55rem; }
+.metric-breakdown th:first-child { width: 42%; }
+.metric-breakdown tbody th { background: transparent; color: var(--text-heading); }
+.metric-breakdown small { display: block; font-size: .73rem; color: var(--text-muted); }
+.metric-breakdown button {
+  max-width: 100%;
+  border-radius: 5px;
+  padding: .36rem .5rem;
+  color: var(--editorial-accent);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.metric-breakdown :is(summary, button, h3):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.metric-breakdown .metric-breakdown-scope { color: var(--text-muted); font-size: .76rem; margin: .7rem 0 0; }
+@media (max-width: 420px) {
+  .metric-breakdown-content { padding-inline: .65rem; }
+  .metric-breakdown table { font-size: .75rem; }
+  .metric-breakdown th:first-child { width: 39%; }
+  .metric-breakdown th, .metric-breakdown td { padding-inline: .2rem; }
+  .metric-breakdown button { padding-inline: .32rem; }
+}
+
+/* ==========================================================================
+   Composed Visuals & Flagship Design Tokens (P2 / P3)
+   ========================================================================== */
+
+.chart-composed {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  margin-block: 8px;
+  box-sizing: border-box;
+}
+
+.chart-composed-hero_with_panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.chart-composed-two_up_aligned {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.chart-composed-annotated_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.composed-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.composed-panel-hero {
+  flex: 2;
+}
+
+.composed-panel-supporting {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.composed-panel-supporting .analytical-viewport {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.composed-panel-supporting svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.composed-panel-comparison {
+  flex: 1;
+  min-width: 0;
+}
+
+.composed-panel-label {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 10px 0;
+  padding: 0;
+}
+
+/* Annotated Hero Components */
+.annotated-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-kpi-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-kpi-period {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.hero-kpi-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--editorial-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-comparison-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.hero-comparison-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.annotated-hero-context {
+  font-size: 0.82rem;
+  color: var(--text-caption);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+.bar-period.baseline {
+  fill: var(--text-muted);
+  font-weight: 500;
+}
+
+.bar-period.comparison {
+  fill: var(--text-heading);
+  font-weight: 700;
+}
+
+/* Annotations: Badges and Callouts */
+.composed-annotations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.annotation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background: var(--bound-signal);
+  color: #ffffff;
+  width: fit-content;
+}
+
+.annotation-badge.negative,
+.annotation-badge[data-direction="negative"] {
+  background: var(--bound-gap);
+  color: #ffffff;
+}
+
+.annotation-badge[data-direction="flat"] {
+  background: var(--border-strong);
+  color: #ffffff;
+}
+
+.annotation-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 3px solid var(--editorial-accent);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.annotation-callout.negative {
+  border-left-color: var(--bound-gap);
+}
+
+.annotation-callout-icon {
+  color: var(--editorial-accent);
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.annotation-callout.negative .annotation-callout-icon {
+  color: var(--bound-gap);
+}
+
+.annotation-callout-text {
+  font-weight: 550;
+}
+
+/* Supporting Rates Panel */
+.supporting-rates-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.supporting-rate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.rate-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rate-card-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.rate-card-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-card-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.supporting-panel-footer {
+  font-size: 0.78rem;
+  color: var(--text-caption);
+  line-height: 1.35;
+  margin: 4px 0 0;
+}
+
+/* Observable D3 Gallery Craftsmanship */
+.chart-target-band {
+  fill: var(--signal-band, rgba(8, 124, 104, 0.12));
+  pointer-events: none;
+}
+
+[data-theme="dark"] .chart-target-band {
+  fill: var(--signal-band, rgba(154, 232, 199, 0.15));
+}
+
+.scatter-trajectory-line {
+  fill: none;
+  stroke: var(--editorial-accent, #006454);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .scatter-trajectory-line {
+  stroke: var(--editorial-accent, #9ae8c7);
+}
+
+/* Responsive Stacking & Mobile Behavior */
+@media (max-width: 680px) {
+  .chart-composed,
+  .chart-composed-hero_with_panel,
+  .chart-composed-two_up_aligned {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .composed-panel-supporting {
+    padding: 12px;
+  }
+  .hero-kpi-value {
+    font-size: 2.4rem;
+  }
+}
+
+
+@page{size:A4;margin:16mm 15mm 18mm}:root{background:#fff}body{background:#fff;font-family:Arial,sans-serif;font-size:10pt;line-height:1.45;color:#243630;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font:500 29pt/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.03em;color:#142723;margin:8px 0 10px}h2{font-size:19pt;color:#142723;margin:7px 0 9px}h3{font-size:13pt}p{overflow-wrap:anywhere}header{border-top:2.5pt solid #006454;border-bottom:1px solid #d8e0d7;padding:10px 0 8px;margin-bottom:17px}.print-scene{break-before:page;page-break-before:always}.print-scene:first-of-type{break-before:auto;page-break-before:auto}.eyebrow{font-size:7pt;color:#006454;letter-spacing:.13em}.question{font-size:10pt;color:#495f56}.takeaway{font-size:10.5pt;font-weight:550;line-height:1.5;border-left:2pt solid #087c68;padding:0 0 0 8pt}.print-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:9pt;margin-top:16px}.print-legend span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}.print-legend i{display:inline-block;flex-shrink:0;width:9px;height:9px}.print-chart{margin:11px 0;break-inside:avoid;page-break-inside:avoid}.print-chart svg{display:block;max-height:340px;width:100%;overflow:visible}.print-chart .chart-layer{display:block}.alt{font-size:9pt;color:#53637b}.boundary{font-size:8pt;color:#665232;border-top:1px solid #ddd;padding-top:10px}.appendix{break-before:page;page-break-before:always}.appendix ul{padding-left:18px}.appendix li{margin-bottom:7px}.provenance{font-size:8pt;overflow-wrap:anywhere}.evidence-table{table-layout:fixed;font-size:7pt;width:100%;border-collapse:collapse}.evidence-table th,.evidence-table td{min-width:0;overflow-wrap:anywhere;word-break:break-word;padding:6px;vertical-align:top;border-bottom:1px solid #ddd}.evidence-table th{font-size:7pt}.evidence-table th:nth-child(1){width:24%}.evidence-table th:nth-child(2){width:22%}.evidence-table th:nth-child(3){width:12%}.evidence-table th:nth-child(4){width:12%}.evidence-table th:nth-child(5){width:30%}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}code{font-family:monospace;font-size:8pt;overflow-wrap:anywhere}</style></head><body><header><p class="eyebrow">Synthetic teaching data · Saved story flagship-conversion-story</p><h1>Conversion fell even though both segment rates held steady</h1><p>Overall conversion moved from 5.6% to 5.3% as the visitor mix shifted toward the lower-converting 5% self-serve segment, while conversion rates within both segments remained completely unchanged.</p><p class="provenance">Version 1 · Story schema 0.5.0 · Numerical passed · Visual passed · Analytical needs_human_review<br>Audience: Product and Growth Analytics Leadership<br>Question: How did conversion drop from 5.6% to 5.3% when neither segment’s conversion rate changed?<br>Decision: Direct analytics investigation to acquisition channel mix rather than onboarding checkout redesign</p></header><section class="print-scene"><p class="eyebrow">Synthetic example · Scene 1 of 5</p><h2>Overall conversion fell -0.3 pp</h2><p class="question">How did overall conversion change between January and February?</p><div class="print-chart"><div class="chart-layer" style="position: relative;"><div class="annotated-hero-header"><div class="hero-kpi-group"><span class="hero-kpi-period">2026-02 · observed</span><span class="hero-kpi-value">5.3%</span></div><div class="hero-comparison-group"><span class="hero-comparison-label">vs. 2026-01 (5.6%)</span><span class="annotation-badge negative" data-direction="negative">−0.3 pp</span></div></div><div class="chart-craft-tooltip" role="status" aria-live="polite" style="display: none; position: absolute; pointer-events: none; z-index: 50;"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 240" width="100%" role="img" class="annotated-hero-svg" aria-labelledby="story-player-1-current-panel-0-title story-player-1-current-panel-0-desc"><title id="story-player-1-current-panel-0-title">Overall conversion fell -0.3 pp</title><desc id="story-player-1-current-panel-0-desc">Aggregate conversion moved from 5.6% in 2026-01 to 5.3% in 2026-02, a change of -0.3 pp.</desc><g class="chart-grid" aria-hidden="true"><line x1="24" x2="24" y1="20" y2="195" class="chart-grid-line"></line><line x1="214.5" x2="214.5" y1="20" y2="195" class="chart-grid-line"></line><line x1="405" x2="405" y1="20" y2="195" class="chart-grid-line"></line><line x1="595.5" x2="595.5" y1="20" y2="195" class="chart-grid-line"></line><line x1="786" x2="786" y1="20" y2="195" class="chart-grid-line"></line></g><g class="chart-axis" transform="translate(0,195)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="currentColor" d="M24.5,6V0.5H786.5V6"></path><g class="tick" opacity="1" transform="translate(24.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">0%</text></g><g class="tick" opacity="1" transform="translate(215,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2%</text></g><g class="tick" opacity="1" transform="translate(405.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">4%</text></g><g class="tick" opacity="1" transform="translate(596,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">6%</text></g><g class="tick" opacity="1" transform="translate(786.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">8%</text></g></g><text x="24" y="40" class="bar-period baseline">2026-01 (Baseline)</text><rect x="24" y="48" width="762" height="24" class="chart-bar-track" aria-hidden="true"></rect><rect x="24" y="48" width="533.4" height="24" rx="4" fill="var(--chart-axis, #749688)" opacity="0.7" stroke="var(--border-strong, #78968a)" stroke-dasharray="3 3" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="2026-01: 5.6%"><title>2026-01: 5.6%</title></rect><text x="567.4" y="66" class="bar-value baseline-val" style="font-weight: 600; fill: var(--text-muted, #495f56);">5.6%</text><text x="24" y="105" class="bar-period comparison">2026-02 (Comparison)</text><rect x="24" y="113" width="762" height="24" class="chart-bar-track" aria-hidden="true"></rect><rect x="24" y="113" width="504.82500000000005" height="24" rx="4" fill="var(--editorial-accent, #006454)" opacity="1" stroke="none" stroke-dasharray="none" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="2026-02: 5.3%"><title>2026-02: 5.3%</title></rect><text x="538.825" y="131" class="bar-value comparison-val" style="font-weight: 750; fill: var(--editorial-accent, #006454);">5.3%</text></svg><p class="annotated-hero-context">Equal 100,000-visitor snapshots in each period</p><div class="composed-annotations"><span class="annotation-badge negative" data-direction="negative" role="status" aria-label="Annotation: -0.3 pp">-0.3 pp</span><div class="annotation-callout"><span class="annotation-callout-icon" aria-hidden="true">▸</span><span class="annotation-callout-text">Equal 100,000 visitor snapshots in each period</span></div></div></div></div><p class="takeaway">Aggregate conversion moved from 5.6% in 2026-01 to 5.3% in 2026-02, a change of -0.3 pp.</p><p class="boundary">Numerical checks do not establish source authenticity, causal validity or analytical approval. Method limits and source metadata follow in the appendix.</p></section><section class="print-scene"><p class="eyebrow">Synthetic example · Scene 2 of 5</p><h2>Both segment conversion rates held steady</h2><p class="question">Did conversion deteriorate within the observed segments?</p><div class="print-legend" aria-label="Chart identities"><span><i aria-hidden="true" style="background:rgb(37, 99, 235)"></i>Enterprise</span><span><i aria-hidden="true" style="background:rgb(232, 121, 36)"></i>SelfServe</span></div><div class="print-chart"><div class="chart-layer" style="position: relative;"><div class="chart-craft-tooltip" role="status" aria-live="polite" style="display: none; position: absolute; pointer-events: none; z-index: 50;"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 458" width="100%" role="img" aria-labelledby="story-player-1-current-title story-player-1-current-desc"><title id="story-player-1-current-title">Both segment conversion rates held steady</title><desc id="story-player-1-current-desc">Neither segment’s conversion rate changed: Enterprise remained at 8% and Self-serve remained at 5%.</desc><text x="20" y="24" class="chart-measure">Rate · ratio of sums</text><text x="20" y="62" class="entity-label">Enterprise<title>Enterprise</title></text><text x="20" y="89" class="bar-period">2026-01</text><rect x="20" y="99" width="724" height="23" class="chart-bar-track" aria-hidden="true"></rect><rect x="20" y="99" width="724" height="23" rx="3" fill="#2563eb" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Enterprise 2026-01: 8%" data-entity="Enterprise" data-period="2026-01" data-value="0.08"></rect><text x="753" y="117" class="bar-value">8%</text><text x="20" y="161" class="bar-period">2026-02</text><rect x="20" y="171" width="724" height="23" class="chart-bar-track" aria-hidden="true"></rect><rect x="20" y="171" width="724" height="23" rx="3" fill="#2563eb" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Enterprise 2026-02: 8%" data-entity="Enterprise" data-period="2026-02" data-value="0.08"></rect><text x="753" y="189" class="bar-value">8%</text><text x="20" y="246" class="entity-label">SelfServe<title>SelfServe</title></text><text x="20" y="273" class="bar-period">2026-01</text><rect x="20" y="283" width="724" height="23" class="chart-bar-track" aria-hidden="true"></rect><rect x="20" y="283" width="452.5" height="23" rx="3" fill="#e87924" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="SelfServe 2026-01: 5%" data-entity="SelfServe" data-period="2026-01" data-value="0.05"></rect><text x="481.5" y="301" class="bar-value">5%</text><text x="20" y="345" class="bar-period">2026-02</text><rect x="20" y="355" width="724" height="23" class="chart-bar-track" aria-hidden="true"></rect><rect x="20" y="355" width="452.5" height="23" rx="3" fill="#e87924" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="SelfServe 2026-02: 5%" data-entity="SelfServe" data-period="2026-02" data-value="0.05"></rect><text x="481.5" y="373" class="bar-value">5%</text><g class="chart-grid" aria-hidden="true"><line x1="20" x2="20" y1="45" y2="428" class="chart-grid-line"></line><line x1="201" x2="201" y1="45" y2="428" class="chart-grid-line"></line><line x1="382" x2="382" y1="45" y2="428" class="chart-grid-line"></line><line x1="563" x2="563" y1="45" y2="428" class="chart-grid-line"></line><line x1="744" x2="744" y1="45" y2="428" class="chart-grid-line"></line></g><g class="chart-axis" transform="translate(0,428)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="currentColor" d="M20.5,6V0.5H744.5V6"></path><g class="tick" opacity="1" transform="translate(20.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">0%</text></g><g class="tick" opacity="1" transform="translate(201.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2%</text></g><g class="tick" opacity="1" transform="translate(382.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">4%</text></g><g class="tick" opacity="1" transform="translate(563.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">6%</text></g><g class="tick" opacity="1" transform="translate(744.5,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">8%</text></g></g></svg></div></div><p class="takeaway">Neither segment’s conversion rate changed: Enterprise remained at 8% and Self-serve remained at 5%.</p><p class="boundary">Numerical checks do not establish source authenticity, causal validity or analytical approval. Method limits and source metadata follow in the appendix.</p></section><section class="print-scene"><p class="eyebrow">Synthetic example · Scene 3 of 5</p><h2>The lower-rate segment became a larger share</h2><p class="question">What reconciles the aggregate drop with flat segment rates?</p><div class="print-chart"><div class="chart-layer"><div class="chart-composed chart-composed-hero_with_panel" role="region" aria-label="The lower-rate segment became a larger share"><div class="composed-panel composed-panel-hero"><h4 class="composed-panel-label">Visitor composition by segment</h4><div class="composed-panel-chart"><div class="chart-craft-tooltip" role="status" aria-live="polite" style="display: none; position: absolute; pointer-events: none; z-index: 50;"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="100%" role="img" aria-labelledby="story-player-1-current-panel-0-title story-player-1-current-panel-0-desc"><title id="story-player-1-current-panel-0-title">The lower-rate segment became a larger share</title><desc id="story-player-1-current-panel-0-desc">Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.</desc><text x="20" y="24" class="chart-measure">Population share · each period = 100%</text><text x="20" y="60" class="bar-period">2026-01 · 100,000 visitors<title>2026-01 · 100,000 visitors</title></text><g><rect x="20" y="74" width="144" height="34" fill="#2563eb" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Enterprise: 20%" data-entity="Enterprise" data-share="0.2"></rect><rect x="164" y="74" width="576" height="34" fill="#e87924" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="SelfServe: 80%" data-entity="SelfServe" data-share="0.8"></rect></g><text x="92" y="97" class="stack-value" text-anchor="middle" style="fill: rgb(255, 255, 255); stroke: none;">20%</text><text x="452.00000000000006" y="97" class="stack-value" text-anchor="middle" style="fill: rgb(23, 38, 60); stroke: none;">80%</text><text x="20" y="160" class="bar-period">2026-02 · 100,000 visitors<title>2026-02 · 100,000 visitors</title></text><g><rect x="20" y="174" width="72" height="34" fill="#2563eb" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Enterprise: 10%" data-entity="Enterprise" data-share="0.1"></rect><rect x="92" y="174" width="648" height="34" fill="#e87924" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="SelfServe: 90%" data-entity="SelfServe" data-share="0.9"></rect></g><text x="56" y="197" class="stack-value" text-anchor="middle" style="fill: rgb(255, 255, 255); stroke: none;">10%</text><text x="416.00000000000006" y="197" class="stack-value" text-anchor="middle" style="fill: rgb(23, 38, 60); stroke: none;">90%</text><text x="20" y="260" class="transition-chart-label">Illustrative reweighting · not an observed snapshot</text><g><rect x="20" y="274" width="72" height="34" fill="#2563eb" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Enterprise: 10%" data-entity="Enterprise" data-share="0.1"></rect><rect x="92" y="274" width="648" height="34" fill="#e87924" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="SelfServe: 90%" data-entity="SelfServe" data-share="0.9"></rect></g><text x="56" y="297" class="stack-value" text-anchor="middle" style="fill: rgb(255, 255, 255); stroke: none;">10%</text><text x="416.00000000000006" y="297" class="stack-value" text-anchor="middle" style="fill: rgb(23, 38, 60); stroke: none;">90%</text><text x="20" y="333" class="bar-period">2026-01 → 2026-02</text></svg></div><div class="composed-annotations"><div class="annotation-callout"><span class="annotation-callout-icon" aria-hidden="true">▸</span><span class="annotation-callout-text">More of the visitors are in the 5% segment (expanded from 80% to 90%)</span></div></div></div><div class="composed-panel composed-panel-supporting"><h4 class="composed-panel-label">Segment conversion rates · fixed</h4><div class="supporting-rates-panel"><div class="supporting-rate-card"><div class="rate-card-header"><span class="swatch" aria-hidden="true" style="background-color: rgb(37, 99, 235);"></span><span class="rate-card-name">Enterprise</span></div><div class="rate-card-value">8%</div><div class="rate-card-note">Fixed across both periods</div></div><div class="supporting-rate-card"><div class="rate-card-header"><span class="swatch" aria-hidden="true" style="background-color: rgb(232, 121, 36);"></span><span class="rate-card-name">SelfServe</span></div><div class="rate-card-value">5%</div><div class="rate-card-note">Fixed across both periods</div></div><p class="supporting-panel-footer">Both segment rates held constant while aggregate conversion fell.</p></div></div></div></div></div><p class="takeaway">Self-serve visitors expanded from 80% to 90% of total traffic, shifting weight into the lower-converting 5% segment.</p><p class="alt">Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.</p><p class="boundary">Numerical checks do not establish source authenticity, causal validity or analytical approval. Method limits and source metadata follow in the appendix.</p></section><section class="print-scene"><p class="eyebrow">Synthetic example · Scene 4 of 5</p><h2>Mix shift accounts for the full -0.3 pp decline</h2><p class="question">How much did each component contribute to the change?</p><div class="print-chart"><div class="chart-layer" style="position: relative;"><div class="chart-craft-tooltip" role="status" aria-live="polite" style="display: none; position: absolute; pointer-events: none; z-index: 50;"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 446" width="100%" role="img" data-family="scorecard" aria-labelledby="story-player-1-current-title story-player-1-current-desc"><title id="story-player-1-current-title">Mix shift accounts for the full -0.3 pp decline</title><desc id="story-player-1-current-desc">Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.</desc><rect x="0" y="0" width="405" height="198" rx="10" fill="var(--bg-card,#f7f9fd)" stroke="var(--border-light,#dce2ec)" stroke-width="1" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Visitor mix shift contribution: -0.3 pp"></rect><rect x="0" y="14" width="4" height="30" fill="#a05109"></rect><text x="17" y="30" class="bound-card-title">Visitor mix shift contribution<title>Visitor mix shift contribution</title></text><text x="17" y="70" class="bound-card-value" data-entity="mix" data-evidence-id="change.mix" data-value="-0.003000000000000001">-0.3 pp</text><text x="17" y="100" class="bound-label">Comparison not supplied<title>Comparison not supplied</title></text><text x="17" y="123" class="bound-label">Gap not supplied<title>Gap not supplied</title></text><text x="17" y="146" class="bound-label"><title></title></text><text x="17" y="169" class="bound-note">Value evidence: verified<title>Value evidence: verified</title></text><rect x="421" y="0" width="405" height="198" rx="10" fill="var(--bg-card,#f7f9fd)" stroke="var(--border-light,#dce2ec)" stroke-width="1" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Segment rate changes contribution: 0 pp"></rect><rect x="421" y="14" width="4" height="30" fill="#78968a"></rect><text x="438" y="30" class="bound-card-title">Segment rate changes contribution<title>Segment rate changes contribution</title></text><text x="438" y="70" class="bound-card-value" data-entity="within" data-evidence-id="change.within" data-value="0">0 pp</text><text x="438" y="100" class="bound-label">Comparison not supplied<title>Comparison not supplied</title></text><text x="438" y="123" class="bound-label">Gap not supplied<title>Gap not supplied</title></text><text x="438" y="146" class="bound-label"><title></title></text><text x="438" y="169" class="bound-note">Value evidence: verified<title>Value evidence: verified</title></text><rect x="0" y="215" width="405" height="198" rx="10" fill="var(--bg-card,#f7f9fd)" stroke="var(--border-light,#dce2ec)" stroke-width="1" opacity="1" class="chart-interactive-mark" tabindex="0" role="graphics-symbol" aria-label="Total aggregate change: -0.3 pp"></rect><rect x="0" y="229" width="4" height="30" fill="#354b83"></rect><text x="17" y="245" class="bound-card-title">Total aggregate change<title>Total aggregate change</title></text><text x="17" y="285" class="bound-card-value" data-entity="total" data-evidence-id="change.rate" data-value="-0.0030000000000000027">-0.3 pp</text><text x="17" y="315" class="bound-label">Comparison not supplied<title>Comparison not supplied</title></text><text x="17" y="338" class="bound-label">Gap not supplied<title>Gap not supplied</title></text><text x="17" y="361" class="bound-label"><title></title></text><text x="17" y="384" class="bound-note">Value evidence: verified<title>Value evidence: verified</title></text></svg></div></div><p class="takeaway">Holding each segment’s earlier conversion rate fixed, changing the visitor mix accounts for -0.3 pp. Changes in segment rates account for 0 pp, weighted by the later visitor mix. Together, the change is -0.3 pp.</p><p class="boundary">Numerical checks do not establish source authenticity, causal validity or analytical approval. Method limits and source metadata follow in the appendix.</p></section><section class="print-scene"><p class="eyebrow">Synthetic example · Scene 5 of 5</p><h2>Investigate mix drivers before choosing an intervention</h2><p class="question">What action does this evidence support?</p><div class="print-chart"><div class="chart-layer"></div></div><p class="takeaway">Arithmetic explanation is established: the visitor mix shifted toward self-serve. The underlying cause of the traffic shift and the impact of checkout interventions remain unobserved.</p><p class="alt">Investigate acquisition channels, eligibility rules, and marketing context before choosing an intervention. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.</p><p class="boundary">Numerical checks do not establish source authenticity, causal validity or analytical approval. Method limits and source metadata follow in the appendix.</p></section><section class="appendix"><h2>Method limits and provenance</h2><ul><li>Synthetic example; these are not company results.</li><li>Decomposition is arithmetic and does not establish causality.</li><li>Arithmetic decomposition does not establish causality or intervention impact.</li></ul><p class="provenance">Source showcase-funnel-mix-data: supplied://examples/showcases/subscription-funnel-mix/data.csv<br>SHA-256 8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb<br>Snapshot 2026-11-01T00:00:00Z</p><p class="provenance">Scope: 2026-01, 2026-02; Visitors partitioned by segment; timezone UTC; completeness complete.<br>Filters: None declared. Exclusions: None declared.</p><p>Raw input tables/JSON are omitted from this PDF. The numerical evidence, source references and caveats are included. Consult the saved story for reproducible raw inputs and software notices.</p></section><section class="appendix"><h2>Evidence appendix</h2><table class="evidence-table"><thead><tr><th>Evidence ID</th><th>Stored value</th><th>Unit</th><th>Status</th><th>Recipe</th></tr></thead><tbody><tr><td>baseline.visitors</td><td>100000</td><td>count</td><td>verified</td><td>sum(visitors) where period=2026-01</td></tr><tr><td>baseline.conversions</td><td>5600</td><td>count</td><td>verified</td><td>sum(conversions) where period=2026-01</td></tr><tr><td>baseline.rate</td><td>0.056</td><td>rate</td><td>verified</td><td>sum(conversions) / sum(visitors)</td></tr><tr><td>comparison.visitors</td><td>100000</td><td>count</td><td>verified</td><td>sum(visitors) where period=2026-02</td></tr><tr><td>comparison.conversions</td><td>5300</td><td>count</td><td>verified</td><td>sum(conversions) where period=2026-02</td></tr><tr><td>comparison.rate</td><td>0.053</td><td>rate</td><td>verified</td><td>sum(conversions) / sum(visitors)</td></tr><tr><td>segment0.baseline.rate</td><td>0.08</td><td>rate</td><td>verified</td><td>conversions / visitors where period=2026-01 and segment=&quot;Enterprise&quot;</td></tr><tr><td>segment0.baseline.share</td><td>0.2</td><td>share</td><td>verified</td><td>segment visitors / period visitors where period=2026-01 and segment=&quot;Enterprise&quot;</td></tr><tr><td>segment0.comparison.rate</td><td>0.08</td><td>rate</td><td>verified</td><td>conversions / visitors where period=2026-02 and segment=&quot;Enterprise&quot;</td></tr><tr><td>segment0.comparison.share</td><td>0.1</td><td>share</td><td>verified</td><td>segment visitors / period visitors where period=2026-02 and segment=&quot;Enterprise&quot;</td></tr><tr><td>segment0.mix</td><td>-0.008</td><td>rate_change</td><td>verified</td><td>(comparison share - baseline share) * baseline rate</td></tr><tr><td>segment0.within</td><td>0</td><td>rate_change</td><td>verified</td><td>comparison share * (comparison rate - baseline rate)</td></tr><tr><td>segment1.baseline.rate</td><td>0.05</td><td>rate</td><td>verified</td><td>conversions / visitors where period=2026-01 and segment=&quot;SelfServe&quot;</td></tr><tr><td>segment1.baseline.share</td><td>0.8</td><td>share</td><td>verified</td><td>segment visitors / period visitors where period=2026-01 and segment=&quot;SelfServe&quot;</td></tr><tr><td>segment1.comparison.rate</td><td>0.05</td><td>rate</td><td>verified</td><td>conversions / visitors where period=2026-02 and segment=&quot;SelfServe&quot;</td></tr><tr><td>segment1.comparison.share</td><td>0.9</td><td>share</td><td>verified</td><td>segment visitors / period visitors where period=2026-02 and segment=&quot;SelfServe&quot;</td></tr><tr><td>segment1.mix</td><td>0.004999999999999999</td><td>rate_change</td><td>verified</td><td>(comparison share - baseline share) * baseline rate</td></tr><tr><td>segment1.within</td><td>0</td><td>rate_change</td><td>verified</td><td>comparison share * (comparison rate - baseline rate)</td></tr><tr><td>change.rate</td><td>-0.0030000000000000027</td><td>rate_change</td><td>verified</td><td>comparison rate - baseline rate</td></tr><tr><td>change.relative</td><td>-0.05357142857142862</td><td>relative_change</td><td>verified</td><td>(comparison rate - baseline rate) / baseline rate</td></tr><tr><td>change.mix</td><td>-0.003000000000000001</td><td>rate_change</td><td>verified</td><td>sum(segment mix contributions)</td></tr><tr><td>change.within</td><td>0</td><td>rate_change</td><td>verified</td><td>sum(segment within contributions)</td></tr><tr><td>change.residual</td><td>-1.734723475976807e-18</td><td>rate_change</td><td>verified</td><td>observed change - mix contribution - within contribution</td></tr><tr><td>evidence.limit</td><td>Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.</td><td>text</td><td>verified</td><td>No causal design supplied</td></tr></tbody></table></section></body></html>

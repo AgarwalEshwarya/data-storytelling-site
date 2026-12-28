@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1",
+  "storyId": "flagship-conversion-story",
+  "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e",
+  "sourceSha256": "8e9af70cee771992cef41079b318512e7382051f6fd07adf38ebcdfa8c39f6eb",
+  "source": {
+    "path": "examples/showcases/subscription-funnel-mix/data.csv",
+    "bytes": 153,
+    "digestScope": "Original bytes of the single flagship CSV dataset"
+  },
+  "files": {
+    "html": {
+      "path": "downloads/flagship-conversion/index.html",
+      "bytes": 1318519,
+      "sha256": "2e6a15f6969b375ae8a05c0f8beeeb54eb05e05d1fddbe6a1eb340cc730b2541",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    },
+    "pdf": {
+      "path": "downloads/flagship-conversion/story.pdf",
+      "bytes": 585260,
+      "sha256": "a9de8e2965b3699d0cafa125b4a74b7204ec46c752c48866224aac448a13b5bd",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    },
+    "pptx": {
+      "path": "downloads/flagship-conversion/story.pptx",
+      "bytes": 243416,
+      "sha256": "e42d9bb08d5cb3e42e92b4f354f296f4c08e53f475103c79f4b3c196b8ad1360",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    },
+    "readout": {
+      "path": "downloads/flagship-conversion/readout.md",
+      "bytes": 4223,
+      "sha256": "4f9f03bfef461683278e4464dabb611c91ca17d81ea64a1f6575c0bb1b8bcbbe",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    },
+    "story": {
+      "path": "downloads/flagship-conversion/story.json",
+      "bytes": 45614,
+      "sha256": "ab247156cc14306e17f5d761a8b7d520a32c9a4a9cc81ab82cf32f0d760b6209",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    },
+    "storyboard": {
+      "path": "downloads/flagship-conversion/storyboard.md",
+      "bytes": 4870,
+      "sha256": "f7e359ca58c8874159abcd4da3440a86652e9b2f0601bfd63b9a21c1f497179d",
+      "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
+    }
+  },
+  "previews": {
+    "pdf": {
+      "path": "assets/previews/flagship-pdf.png",
+      "sha256": "ddc9c4fbb8c02bb665ce8a85dbd44026e5944a205688f0b64ff0dc5b39ff9f4f",
+      "bytes": 155596,
+      "page": 1,
+      "source": "downloads/flagship-conversion/story.pdf"
+    },
+    "pptx": {
+      "path": "assets/previews/flagship-pptx.png",
+      "sha256": "aa1f6f6a220ac0ff4a2dc328087429556827023ccd2d007fe3dbb9e93c95779a",
+      "bytes": 99138,
+      "page": 4,
+      "source": "downloads/flagship-conversion/story.pptx"
+    }
+  },
+  "renderers": {
+    "pdf": "156.0.8078.4",
+    "pptx": "156.0.8078.4"
+  },
+  "identity": "storySha256 hashes JSON.stringify(canonical story); file digests hash exact delivered bytes. Binary export metadata may vary between builds.",
+  "gallerySourceNote": "The canonical composed gallery is a separate synthetic fixture with its own dataset provenance. The export sourceSha256 refers only to the single flagship CSV.",
+  "previewWarnings": []
+}

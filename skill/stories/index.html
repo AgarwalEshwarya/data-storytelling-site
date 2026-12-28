@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive stories · Data Storytelling Toolkit</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="plots.css">
+</head><body>
+<header><div class="wrap head"><a class="brand" id="home" href="../index.html"><img alt="" width="37" height="37" src="mark.svg">Data Storytelling <span>Toolkit</span></a>
+<div class="links"><a id="cases" href="field.html">Real stories</a><a id="assignments" href="practice.html">On deadline</a><a id="atlas" href="atlas.html">Storytelling Atlas</a><button class="pill" id="upload">Use your CSV</button></div></div></header>
+<main class="wrap">
+<div id="choose" class="row">
+<nav id="books" aria-label="Choose a story"><button data-kind="mix">The missing 300</button><button data-kind="pool">The leaking bucket</button><button data-kind="compound">The power of 1%</button></nav>
+<label class="treatment">Read as <select id="style" aria-label="Story treatment"><option value="investigation">Investigation</option><option value="executive">Executive brief</option><option value="workshop">Workshop</option></select></label>
+</div>
+<section class="spread" aria-label="Current scene">
+<article>
+<div class="kicker" id="byline"></div>
+<div aria-live="polite" aria-atomic="true"><h1 id="title"></h1><p class="copy" id="copy"></p></div>
+<div id="interaction"></div>
+<p id="limit" class="note" hidden></p>
+</article>
+<figure><svg id="illustration" viewBox="0 0 600 420"></svg><figcaption id="caption"></figcaption></figure>
+</section>
+<div class="transport row">
+<button id="back" class="pill">← Back</button><div id="track" aria-label="Story progress" role="group"></div><button id="forward" class="pill primary">Continue →</button>
+</div>
+<div class="foot row">
+<div class="links"><button class="plain" id="inspect" aria-expanded="false">See the chart</button><button class="plain" id="proof">View evidence</button><a class="plain" id="why" href="atlas.html">Behind this scene</a></div>
+<div class="links"><button class="plain" id="brief">↓ Decision memo</button><button class="plain" id="board">↓ Storyboard</button><button class="plain" id="save">↓ Illustrated story</button></div>
+</div>
+<section id="graph" hidden></section></main>
+<dialog id="evidence"><div class="row"><h2>Check the evidence</h2><button aria-label="Close" class="close">×</button></div><div id="source"></div></dialog>
+<dialog id="input"><div class="row"><h2>Tell your conversion story</h2><button aria-label="Close" class="close">×</button></div>
+<p>Use two periods in chronological order and the same two non-overlapping groups in each. Include all visitors once per period. Each conversion must belong to a visitor. Rows stay in this browser. Downloads include the data. Reloading returns to the example.</p>
+<label>Choose a CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+<label>Or edit the four rows below<textarea id="csv" rows="7" spellcheck="false"></textarea></label>
+<label><input id="synthetic" type="checkbox"> My rows are illustrative or synthetic</label>
+<p id="error" role="alert"></p><div class="row"><button class="plain" id="example">Load sample</button><button class="pill primary" id="apply">Build story →</button></div></dialog>
+<script src="../atlas/d3.min.js"></script><script src="../atlas/core.js"></script><script src="../atlas/business.js"></script><script src="../atlas/trends.js"></script><script src="charts.js"></script><script src="facts.js"></script><script src="mechanisms.js"></script><script src="techniques.js"></script><script src="model.js"></script><script src="population.js"></script><script src="viewer.js"></script>
+</body></html>
