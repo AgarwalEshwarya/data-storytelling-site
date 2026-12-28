@@ -22,7 +22,7 @@ Holding each segment’s earlier conversion rate fixed, changing the visitor mix
 
 Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
 
-Investigate the changing visitor mix and business context before choosing an intervention. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
+Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix -0.3 pp; within 0 pp). Check why Enterprise’s share of visitors fell from 20% to 10% and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
 
 Review: numerical passed; visual not_checked; analytical needs_human_review
 

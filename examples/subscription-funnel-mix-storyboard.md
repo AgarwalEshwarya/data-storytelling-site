@@ -54,16 +54,16 @@ Segment conversion: Enterprise: 8% to 8%; SelfServe: 5% to 5%.
 
 Caveats: Synthetic example; these are not company results. Decomposition is arithmetic and does not establish causality.
 
-## 24–32s: Evidence boundary
+## 24–32s: Evidence boundary: Mix shift accounts for the entire fall
 
 Question: What remains unknown?
 
-Investigate the changing visitor mix and business context before choosing an intervention. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
+Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix -0.3 pp; within 0 pp). Check why Enterprise’s share of visitors fell from 20% to 10% and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
 
-Visual: limitation; evidence: evidence.limit
+Visual: limitation; evidence: evidence.limit, change.mix, change.within, segment0.baseline.share, segment0.comparison.share
 
-Narration: Investigate the changing visitor mix and business context before choosing an intervention. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
+Narration: Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix -0.3 pp; within 0 pp). Check why Enterprise’s share of visitors fell from 20% to 10% and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
 
-Alternative: Investigate the changing visitor mix and business context before choosing an intervention. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
+Alternative: Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix -0.3 pp; within 0 pp). Check why Enterprise’s share of visitors fell from 20% to 10% and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. Arithmetic decomposition does not identify why the population or segment rates changed, or the impact of an intervention.
 
 Caveats: Synthetic example; these are not company results. Decomposition is arithmetic and does not establish causality.

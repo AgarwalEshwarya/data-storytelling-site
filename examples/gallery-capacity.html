@@ -39160,7 +39160,8 @@ void main() {
     filters: Strings6(),
     exclusions: Strings6(),
     timezone: S13(),
-    completeness: Enum5(["complete", "partial", "unknown"])
+    completeness: Enum5(["complete", "partial", "unknown"]),
+    comparisonKind: Type.Optional(Enum5(["time_periods", "experiment_arms"]))
   });
   var BriefSchema = Obj13({
     schemaVersion: Type.Literal(CONTRACT_VERSION),

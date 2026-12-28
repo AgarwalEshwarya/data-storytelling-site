@@ -1157,9 +1157,13 @@
     {
       "id": "investigate-before-intervening",
       "type": "recommendation",
-      "text": "Investigate the changing visitor mix and business context before choosing an intervention. {{evidence.limit|text}}",
+      "text": "Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix {{change.mix|pp}}; within {{change.within|pp}}). Check why Enterprise’s share of visitors fell from {{segment0.baseline.share|percent}} to {{segment0.comparison.share|percent}} and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. {{evidence.limit|text}}",
       "evidenceIds": [
-        "evidence.limit"
+        "evidence.limit",
+        "change.mix",
+        "change.within",
+        "segment0.baseline.share",
+        "segment0.comparison.share"
       ],
       "scope": {
         "periods": [
@@ -1280,9 +1284,9 @@
     },
     {
       "id": "scene-limitation",
-      "title": "Evidence boundary",
+      "title": "Evidence boundary: Mix shift accounts for the entire fall",
       "question": "What remains unknown?",
-      "takeaway": "Investigate the changing visitor mix and business context before choosing an intervention. {{evidence.limit|text}}",
+      "takeaway": "Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix {{change.mix|pp}}; within {{change.within|pp}}). Check why Enterprise’s share of visitors fell from {{segment0.baseline.share|percent}} to {{segment0.comparison.share|percent}} and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. {{evidence.limit|text}}",
       "claimIds": [
         "limit",
         "investigate-before-intervening"
@@ -1291,7 +1295,11 @@
         "family": "limitation",
         "datasetId": "showcase-funnel-mix-data",
         "evidenceIds": [
-          "evidence.limit"
+          "evidence.limit",
+          "change.mix",
+          "change.within",
+          "segment0.baseline.share",
+          "segment0.comparison.share"
         ],
         "metricId": "conversion-rate",
         "entityField": "segment",
@@ -1300,8 +1308,8 @@
         "denominatorField": "visitors"
       },
       "durationMs": 8000,
-      "alt": "Investigate the changing visitor mix and business context before choosing an intervention. {{evidence.limit|text}}",
-      "narration": "Investigate the changing visitor mix and business context before choosing an intervention. {{evidence.limit|text}}",
+      "alt": "Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix {{change.mix|pp}}; within {{change.within|pp}}). Check why Enterprise’s share of visitors fell from {{segment0.baseline.share|percent}} to {{segment0.comparison.share|percent}} and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. {{evidence.limit|text}}",
+      "narration": "Hold funnel or product rollbacks on this headline alone—no segment’s own rate fell (mix {{change.mix|pp}}; within {{change.within|pp}}). Check why Enterprise’s share of visitors fell from {{segment0.baseline.share|percent}} to {{segment0.comparison.share|percent}} and verify traffic sources and tracking comparability before intervening. Revisit if a segment’s own rate falls or acquisition cost worsens at comparable tracking. {{evidence.limit|text}}",
       "caveats": [
         "Synthetic example; these are not company results.",
         "Decomposition is arithmetic and does not establish causality."
