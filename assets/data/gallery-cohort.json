@@ -13,7 +13,7 @@
   "title": "Cohort maturity and observed retention",
   "summary": "{{analysis.saas-retention-cohort.bWV0YS5tZXRyaWNEZWZpbml0aW9u|text}} uses fixed original denominators and {{analysis.saas-retention-cohort.bWV0YS5yZXRlbnRpb25EZXNjcmlwdGlvbg|text}}. As of the declared closed month {{analysis.saas-retention-cohort.bWV0YS5hc09m|text}}, {{analysis.saas-retention-cohort.b2JzZXJ2ZWREZWZpbmVkUmF0ZXM|number}} observed defined rates are available. Immature, mature-missing and zero-denominator cells remain distinct.",
   "synthetic": true,
-  "createdAt": "2026-12-28T14:09:37.289Z",
+  "createdAt": "2026-12-29T07:13:14.964Z",
   "brief": {
     "schemaVersion": "0.5.0",
     "id": "saas-retention-cohort-brief",
@@ -55,7 +55,7 @@
       "source": {
         "uri": "synthetic://saas-subscription-ledger/monthly-subscriber-retention",
         "sha256": "67090de0bdf1727381c2ed8628c0a9c68c07f832143edd0bccc65069ea37b0af",
-        "snapshotTime": "2026-12-28T14:09:37.289Z"
+        "snapshotTime": "2026-12-29T07:13:14.964Z"
       },
       "rawText": "{\"schemaVersion\":\"0.1.0\",\"id\":\"saas-retention-cohort\",\"kind\":\"cohort\",\"synthetic\":true,\"metricDefinition\":\"Active paying subscribers at monthly anniversary\",\"asOfClosedMonth\":\"2026-04\",\"maxAge\":3,\"retentionDefinition\":\"active_at_age\",\"scope\":{\"periods\":[\"2026-01\",\"2026-02\",\"2026-03\",\"2026-04\"],\"population\":\"Self-serve web signups in North America and EMEA\",\"filters\":[],\"exclusions\":[],\"timezone\":\"America/New_York\",\"completeness\":\"complete\"},\"source\":\"synthetic://saas-subscription-ledger/monthly-subscriber-retention\",\"limitations\":[\"Tabular intake; closed-period maturity and retention definitions supplied by analyst.\"],\"cohorts\":[{\"id\":\"cohort_2026-01\",\"label\":\"2026-01\",\"entryMonth\":\"2026-01\",\"initial\":1000,\"retained\":[1000,820,710,640]},{\"id\":\"cohort_2026-02\",\"label\":\"2026-02\",\"entryMonth\":\"2026-02\",\"initial\":1200,\"retained\":[1200,960,840,null]},{\"id\":\"cohort_2026-03\",\"label\":\"2026-03\",\"entryMonth\":\"2026-03\",\"initial\":800,\"retained\":[800,null,null,null]},{\"id\":\"cohort_2026-04\",\"label\":\"2026-04\",\"entryMonth\":\"2026-04\",\"initial\":1500,\"retained\":[1500,null,null,null]}]}",
       "payload": {
