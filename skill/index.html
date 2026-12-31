@@ -10,7 +10,7 @@
 <link rel="preload" as="font" type="font/woff" href="fonts/Lora_400Regular.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="stories/facts.js"></script><script defer src="stories/mechanisms.js"></script><script defer src="stories/model.js"></script><script defer src="stories/population.js"></script><script defer src="stories/art.js"></script><script defer src="stories/posters.js"></script><script defer src="stories/practice.js"></script><script defer src="stories/plates.js"></script><script defer src="covers.js"></script>
-<script type="module" src="landscape.js"></script>
+<script type="module" src="hero-reveal.js"></script>
 <script type="module" src="app.js"></script>
 <script defer src="atlas/d3.min.js"></script><script defer src="atlas/core.js"></script><script defer src="atlas/structures.js"></script><script defer src="atlas/trends.js"></script><script defer src="featured.js"></script>
 </head>
@@ -30,14 +30,29 @@
 <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav"><svg><path d="M2 6h16M2 13h16"/></svg></button>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-inner">
-<div class="hero-copy">
-<p class="eyebrow"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> An AI skill for analysts</p>
-<h1>Make the invisible<br><em>visible.</em></h1>
-<p class="lede">One set of airline records. Four ways into the story. Start with a traveler, follow the numbers or test your instinct before you decide.</p>
-<div class="actions"><a class="btn primary" href="stories/synthesis.html"><svg><use href="#play"/></svg>Try four openings</a><a class="btn outline" href="stories/synthesis.html?case=refunds">Test a rollout decision</a></div>
+<section class="hero mk-hero"><div class="wrap mk-hero-inner">
+<div class="mk-head">
+<p class="eyebrow"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> Synthetic proof · 10-second test</p>
+<h1>Conversion jumped from 8% to 15%. <em>Did checkout improve?</em></h1>
+<p class="mk-verdict" id="mk-verdict">Width = traffic share · Height = conversion rate · <strong>Area = purchases</strong>. Two synthetic periods of 1,000 visits each.</p>
+<div class="mk-actions">
+<button type="button" class="btn primary" id="mk-toggle" aria-pressed="false">Keep last month’s traffic mix</button>
+<a class="btn outline" href="data-storytelling-skill-0.1.0-alpha.10.zip" download>Download the skill and try your CSV</a>
 </div>
-<div class="art" aria-hidden="true"><canvas id="mountains"></canvas></div>
+</div>
+<div class="mk-grid" aria-live="polite">
+<figure class="mk-card">
+<figcaption><span class="mk-label">Last month (observed)</span><span class="mk-total"><strong>80</strong> purchases · <strong>8.0%</strong></span></figcaption>
+<svg id="mk-prev" class="mk-svg" role="img" aria-label="Last month Marimekko: 80 purchases (8.0%)"></svg>
+</figure>
+<figure class="mk-card">
+<figcaption><span class="mk-label" id="mk-curr-tag">This month (observed)</span><span class="mk-total" id="mk-curr-total"><strong>150</strong> purchases · <strong>15.0%</strong></span></figcaption>
+<div class="mk-pinned" id="mk-pinned" hidden>Observed pinned: <strong>150</strong> purchases (15.0%)</div>
+<svg id="mk-curr" class="mk-svg" role="img" aria-label="This month Marimekko: 150 purchases (15.0%)"></svg>
+</figure>
+</div>
+<div class="mk-sr" aria-live="polite" id="mk-live"></div>
+<noscript><div class="mk-noscript"><strong>JavaScript disabled — Exact figures (1,000 visits each):</strong> Last month: Returning 200×20%=40, New 800×5%=40 → <strong>80 (8.0%)</strong>. This month observed: Returning 800×18%=144, New 200×3%=6 → <strong>150 (15.0%)</strong>. Fixed last month’s mix with current rates: Returning 200×18%=36, New 800×3%=24 → <strong>60 (6.0%)</strong>. Both groups got worse (−2 pp each) while the headline jumped +7 pp.</div></noscript>
 </div></section>
 <section class="wrap collection atlas-home" id="features">
 <div class="section-title"><h2>Real stories. <em>Your call.</em></h2><span class="minor">Published data · Interactive decisions</span></div>
