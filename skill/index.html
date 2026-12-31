@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
 <title>Data Storytelling Toolkit — Find the story in your data</title>
-<meta name="description" content="Explore interactive data stories, test a question with your own CSV, and set up the Data Storytelling skill in your AI agent.">
+<meta name="description" content="A core data storytelling skill for clearer memos, reviews, and decks. Bring your data — it chooses the right narrative framework, picks the chart from Chart Atlas, and keeps every number verifiable.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff" href="fonts/Lora_400Regular.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -32,7 +32,7 @@
 <main id="main">
 <section class="hero mk-hero"><div class="wrap mk-hero-inner">
 <div class="mk-head">
-<p class="eyebrow"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> Synthetic proof · 10-second test</p>
+<p class="eyebrow"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> Data storytelling skill · Synthetic 10-second proof</p>
 <h1>Conversion jumped from 8% to 15%. <em>Did checkout improve?</em></h1>
 <p class="mk-verdict" id="mk-verdict">Width = traffic share · Height = conversion rate · <strong>Area = purchases</strong>. Two synthetic periods of 1,000 visits each.</p>
 <div class="mk-actions">
@@ -54,6 +54,34 @@
 <div class="mk-sr" aria-live="polite" id="mk-live"></div>
 <noscript><div class="mk-noscript"><strong>JavaScript disabled — Exact figures (1,000 visits each):</strong> Last month: Returning 200×20%=40, New 800×5%=40 → <strong>80 (8.0%)</strong>. This month observed: Returning 800×18%=144, New 200×3%=6 → <strong>150 (15.0%)</strong>. Fixed last month’s mix with current rates: Returning 200×18%=36, New 800×3%=24 → <strong>60 (6.0%)</strong>. Both groups got worse (−2 pp each) while the headline jumped +7 pp.</div></noscript>
 </div></section>
+<section class="wrap value-band" id="value" aria-labelledby="value-title">
+<div class="value-head">
+<p class="eyebrow">Why this skill exists</p>
+<h2 id="value-title">Bring your data. <em>Get the right story, framework, and chart.</em></h2>
+<p class="value-lead">A core skill for anything delivered with numbers — memos, business reviews, experiment readouts, deep dives, and decks. Instead of guessing prompts, it pairs consulting and newsroom best principles with Chart Atlas and code-checked math.</p>
+</div>
+<ol class="value-steps">
+<li class="value-card"><span class="vnum">01 · Your data</span><h3>Start with any table and decision.</h3><p>Give your agent a CSV, quarterly figures, or a review brief. It checks columns, periods, denominators, and missing values before drafting a headline — so missing never becomes zero and scope breaks stay visible.</p></li>
+<li class="value-card"><span class="vnum">02 · Right framework</span><h3>Pick the story structure first.</h3><p>Before touching a slide, the skill matches your question to a proven narrative structure (answer-first, overview-to-detail, options &amp; trade-offs, contradiction &amp; synthesis) and draws on <strong>12 business playbooks</strong>, <strong>16 analytical patterns</strong>, and <strong>10 simplification packs*</strong> so every delivery leads with the decision and what would reverse it.</p></li>
+<li class="value-card"><span class="vnum">03 · Chart Atlas</span><h3>Match the chart to the numbers.</h3><p><strong>Chart Atlas</strong> selects from <strong>54 D3 charts</strong> built for specific comparisons — Marimekko for mix shifts, dumbbells for paired gaps, waterfalls for bridges, cohort matrices for retention — instead of repeating plain bar charts. Code runs the math, and updates re-run cleanly when numbers change.</p></li>
+</ol>
+<p class="value-footnote">*32 storytelling techniques, 8 reading-path structures, and all 54 Chart Atlas charts ship in the lean skill ZIP. The 38-module knowledge library (12 playbooks, 16 patterns, 10 simplification packs), automatic <code>route()</code> engine, Studio UI, and PDF/PPTX/video exports ship in the full toolkit engine.</p>
+<div class="principles-box">
+<span class="principles-label">Best-practice principles built in</span>
+<ul class="principles-list">
+<li><strong>McKinsey</strong><span>Decision frame, driver trees, bottlenecks, feedback loops</span></li>
+<li><strong>FT Visual Vocabulary</strong><span>Comparison-first chart choice</span></li>
+<li><strong>The New York Times</strong><span>Question-led pacing</span></li>
+<li><strong>Gapminder</strong><span>Keep groups visible</span></li>
+<li><strong>Our World in Data</strong><span>Definitions &amp; limits nearby</span></li>
+<li><strong>The Pudding</strong><span>Human-scale analogies</span></li>
+<li><strong>3Blue1Brown</strong><span>Math taking shape</span></li>
+<li><strong>Apple Events</strong><span>One idea per beat</span></li>
+</ul>
+<div class="atlas-actions principles-foot"><span class="minor">Editorial inspiration — 32 original techniques. Not affiliated with or endorsed by these organisations.</span><span><a href="stories/atlas.html" class="text-link">Browse 32 techniques ↗</a> &nbsp; · &nbsp; <a href="atlas/index.html" class="text-link">Open Chart Atlas (54) ↗</a></span></div>
+</div>
+<p class="deliverables-strip"><span>Built for:</span> Weekly flash · Monthly &amp; quarterly business reviews · Funnel &amp; pricing deep dives · Experiment readouts · Executive memos · Revised second drafts</p>
+</section>
 <section class="wrap collection atlas-home" id="features">
 <div class="section-title"><h2>Real stories. <em>Your call.</em></h2><span class="minor">Published data · Interactive decisions</span></div>
 <div class="stories">
@@ -103,7 +131,7 @@
 <section class="wrap collection atlas-home" id="atlas">
 <div class="section-title"><h2>Chart <em>Atlas</em></h2><a href="atlas/index.html" class="text-link">Browse all 54 charts</a></div>
 <div id="atlas-strip"></div>
-<div class="atlas-actions"><span class="minor">Synthetic examples · Select any chart to explore it.</span><a href="atlas/index.html#build" class="text-link">Create a story from your CSV</a></div>
+<div class="atlas-actions"><span class="minor">Matched to your comparison — mix shifts, bridges, cohorts, and trade-offs each get a visual built for them. Synthetic examples.</span><span><a href="stories/atlas.html" class="text-link">32 storytelling techniques ↗</a> &nbsp; · &nbsp; <a href="atlas/index.html#build" class="text-link">Create a story from your CSV</a></span></div>
 </section>
 
 <section class="wrap collection" id="stories">
@@ -115,11 +143,12 @@
 </div>
 </section>
 <section class="how wrap" id="how">
-<div><p class="eyebrow">How it works</p><h2>From a question<br>to a <em>decision.</em></h2><p class="explain">Give your agent the data, the audience and the decision at stake. The skill guides the analysis and builds the story.</p></div>
+<div><p class="eyebrow">How it works</p><h2>From raw data<br>to a clear <em>decision.</em></h2><p class="explain">Give your agent the data, the audience, and the decision at stake. The skill chooses the story structure, matches the right chart, and keeps revisions safe.</p></div>
 <div class="steps">
-<details open><summary>Start with the question</summary><p>“Our conversion rate fell. Should we redesign checkout?” Tell the agent which file to use and how you define conversion. It checks the columns, time periods and denominators before comparing them.</p></details>
-<details><summary>Check what changed</summary><p>Local code calculates the result. Your agent drafts a storyboard using those figures. Review each claim, check the evidence and decide what’s still unknown.</p></details>
-<details><summary>Share the story</summary><p>Open the interactive HTML offline, take a PDF into a meeting or export a PowerPoint deck with editable text. A saved story plays without calling an AI model.</p></details>
+<details open><summary>1. Bring the data and the decision</summary><p>“Our conversion rate fell. Should we redesign checkout?” Supply a CSV, JSON, or review table and state who needs to decide. The skill checks columns, grain, periods, denominators, and missing values before comparing anything.</p></details>
+<details><summary>2. Choose the right framework automatically</summary><p>Instead of dumping metrics into a generic slide outline, one <code>route()</code> call selects the fitting narrative structure and relevant guidance — including McKinsey-inspired decision framing, driver trees, and reversal tests, across 8 structures, 12 playbooks, 16 analytical patterns, and 10 simplification packs in the full engine (with 32 storytelling techniques and 8 reading paths in the lean skill ZIP).</p></details>
+<details><summary>3. Pick the right chart with Chart Atlas</summary><p>Chart Atlas chooses from 54 D3 charts matched to what you need readers to see — or stops at a concise verified decision brief when a table doesn’t warrant slides. Local code runs every calculation and keeps observations separate from caveats and scenarios.</p></details>
+<details><summary>4. Revise safely when numbers change</summary><p>When a late correction or updated period arrives, re-run the story so counts, charts, caveats, and the verdict update together — no stale headline left behind. Saved stories play offline in HTML, PDF, or editable-text PPTX without calling an AI model.</p></details>
 </div>
 </section>
 <section class="install" id="install"><div class="wrap">

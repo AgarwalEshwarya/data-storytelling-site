@@ -257,3 +257,28 @@ svg.mk-svg{width:100%;height:auto;display:block;overflow:visible;stroke:none;fil
 .mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .mk-noscript{padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:.92rem}
 @media(max-width:740px){.mk-grid{grid-template-columns:1fr}.mk-hero{padding:24px 0 32px}.mk-actions .btn{flex:1 1 auto;text-align:center;justify-content:center}}
+
+/* Value pipeline & embedded principles band */
+.value-band{padding:52px 0 44px;border-bottom:1px solid var(--line)}
+.value-head{max-width:780px;margin-bottom:28px}
+.value-head h2{font-size:clamp(2rem,3.1vw,3rem);line-height:1.1;margin:12px 0 12px}
+.value-lead{font-size:1.08rem;line-height:1.55;color:#3d4e48;max-width:68ch}
+.value-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.value-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vnum{font:700 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+.value-card h3{font:400 clamp(1.32rem,1.65vw,1.58rem)/1.18 var(--serif);letter-spacing:-.035em;margin:0}
+.value-card p{font-size:.94rem;line-height:1.52;color:#40514b;margin:0}
+.value-footnote{font-size:.82rem;line-height:1.48;color:var(--muted);margin:14px 0 22px;max-width:96ch}
+.value-footnote code{font-family:var(--mono);font-size:.79rem}
+.principles-box{background:#f1f4ed;border:1px solid #d5ddd2;border-radius:16px;padding:18px 20px 16px}
+.principles-label{display:block;font:700 .73rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--green);margin-bottom:12px}
+.principles-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.principles-list li{background:#fff;border:1px solid #dde3d9;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.principles-list strong{font-size:.89rem;line-height:1.25;color:var(--ink)}
+.principles-list span{font-size:.8rem;line-height:1.35;color:var(--muted)}
+.principles-foot{margin-top:14px;padding-top:12px;border-top:1px solid #d5ddd2;gap:10px}
+.deliverables-strip{margin:18px 0 0;font-size:.88rem;line-height:1.5;color:#3d4e48}
+.deliverables-strip span{font:700 .73rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-right:8px}
+@media(max-width:980px){.principles-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.value-steps{grid-template-columns:1fr}.value-band{padding:38px 0 32px}}
+@media(max-width:520px){.principles-list{grid-template-columns:1fr}.principles-box{padding:16px}}
