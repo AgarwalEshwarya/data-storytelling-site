@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Three dashboards. One checkout question.</title>
+<style>
+:root{
+  --paper:#EDF1F0;--paper-2:#F8FAF9;--grid:rgba(20,70,80,.07);--grid-maj:rgba(20,70,80,.13);
+  --ink:#15212A;--muted:#52636D;--line:#95AAA7;--plate:#FFFFFF;
+  --gov:#0B7466;--gov-soft:#D5EDE8;--dec:#9A5B08;--dec-soft:#F4E3C6;--risk:#B23434;--risk-soft:#F7DCDA;
+  --code-bg:#15212A;--code-fg:#D9E5E2;--scrim:rgba(237,241,240,.92);
+  --f-disp:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#0A1620;--paper-2:#102231;--grid:rgba(120,190,220,.07);--grid-maj:rgba(120,190,220,.14);
+  --ink:#E2EBEE;--muted:#93A8B4;--line:#3E5A6D;--plate:#0F2130;
+  --gov:#4FC7B8;--gov-soft:#11302D;--dec:#E6AC55;--dec-soft:#3A2A14;--risk:#F27D7D;--risk-soft:#3D1D1F;
+  --code-bg:#050E16;--code-fg:#CFE0E6;--scrim:rgba(10,22,32,.9);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-disp)}
+body{overflow:hidden}
+body.read-all{overflow:auto}
+#gc-stage{position:fixed;inset:0;cursor:pointer}
+body.read-all #gc-stage,body.read-all #gc-head,body.read-all #gc-cover,body.read-all #gc-cap,body.read-all #gc-notes,body.read-all #gc-help{display:none!important}
+#gc-svg{width:100%;height:100%;display:block}
+.gc-bg{fill:var(--paper)}
+.gc-gmin{fill:none;stroke:var(--grid);stroke-width:1}
+.gc-gmaj{fill:none;stroke:var(--grid-maj);stroke-width:1.2}
+text{fill:var(--ink);font-family:var(--f-disp)}
+.gc-mono{font-family:var(--f-mono);letter-spacing:.03em}
+.gc-disp{font-weight:800;letter-spacing:-.02em}
+.gc-bold{font-weight:700}
+.gc-muted{fill:var(--muted)}
+.gc-t11{font-size:11px}.gc-t12{font-size:12px}.gc-t13{font-size:13px}.gc-t14{font-size:14px}
+.gc-t20{font-size:20px}.gc-t22{font-size:22px}.gc-t28{font-size:28px}.gc-t40{font-size:40px}.gc-t44{font-size:44px}
+.gc-card{fill:var(--paper-2);stroke:var(--line);stroke-width:1.7}
+.gc-divider{stroke:var(--line);stroke-width:1.1}
+.gc-pill{fill:var(--plate);stroke:var(--line);stroke-width:1.2}
+.gc-code-bg{fill:var(--code-bg)}
+.gc-code-title{fill:#91A8B0}.gc-code-line{fill:var(--code-fg)}.gc-code-comment{fill:#8BA3A9}
+.gc-hl{fill:var(--risk);opacity:.38}
+.gc-tone-risk .gc-card{fill:var(--risk-soft);stroke:var(--risk)}
+.gc-tone-risk .gc-val{fill:var(--risk)}
+.gc-tone-risk .gc-badge{fill:var(--risk)}
+.gc-tone-gov .gc-card{fill:var(--gov-soft);stroke:var(--gov);stroke-width:2}
+.gc-tone-gov .gc-val{fill:var(--gov)}
+.gc-tone-gov .gc-badge{fill:var(--gov)}
+.gc-tone-dec .gc-card{fill:var(--dec-soft);stroke:var(--dec)}
+.gc-tone-dec .gc-val{fill:var(--dec)}
+.gc-tone-dec .gc-badge{fill:var(--dec)}
+.gc-badge{fill:var(--ink)}.gc-badge-txt{fill:var(--paper)}
+.gc-bottleneck{stroke-width:3;stroke-dasharray:8 4}
+.gc-node{opacity:0;transition:opacity .35s ease}
+.gc-node.is-on{opacity:1}
+.gc-node.is-dim{opacity:.42}
+.gc-conn{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:0;transition:opacity .35s ease,stroke-dashoffset .55s ease}
+.gc-conn.is-on{opacity:1}
+.gc-conn.gc-tone-risk{stroke:var(--risk)}.gc-conn.gc-tone-gov{stroke:var(--gov)}.gc-conn.gc-tone-dec{stroke:var(--dec)}.gc-conn.gc-tone-neutral{stroke:var(--line)}
+.gc-ui{position:fixed;z-index:20}
+#gc-head{top:16px;left:18px;max-width:min(680px,74vw);pointer-events:none;background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:9px 14px 10px;border-radius:10px}
+#gc-kicker{font:700 11px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--gov)}
+#gc-headline{margin:4px 0 0;font-size:clamp(19px,2.35vw,30px);line-height:1.12;letter-spacing:-.025em}
+#gc-badge{top:16px;right:18px;z-index:25;font:700 10.5px/1 var(--f-mono);letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:var(--scrim);border:1px solid var(--line);color:var(--muted)}
+#gc-cover{inset:0;display:grid;place-items:center;background:var(--scrim);text-align:center;padding:24px;cursor:pointer}
+#gc-cover[hidden]{display:none}
+#gc-cover .by{font:700 11.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--gov);margin:0 0 12px}
+#gc-cover h1{font-size:clamp(34px,5.6vw,64px);line-height:1.04;letter-spacing:-.035em;margin:0 0 12px}
+#gc-cover .sub{font-size:clamp(16px,1.8vw,21px);color:var(--muted);margin:0 0 22px;max-width:60ch;margin-inline:auto}
+#gc-cover .go{font:700 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--gov)}
+#gc-cap{bottom:66px;left:50%;transform:translateX(-50%);max-width:min(760px,90vw);background:var(--scrim);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14.5px;line-height:1.45;text-align:center}
+#gc-notes{bottom:66px;left:20px;width:min(380px,88vw);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+#gc-notes .k{display:block;font:700 10px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--gov);margin:0 0 3px}
+#gc-notes .k.next{margin-top:10px;color:var(--muted)}
+#gc-help{bottom:60px;right:20px;text-align:right;font:500 10.5px/1.45 var(--f-mono);color:var(--muted);pointer-events:none}
+#gc-bar{left:0;right:0;bottom:0;height:3px;background:rgba(128,128,128,.16)}
+#gc-bar>i{display:block;height:100%;width:0;background:var(--gov);transition:width .3s ease}
+#gc-ctl{bottom:14px;right:18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--scrim);padding:5px 8px;border-radius:10px;border:1px solid var(--line)}
+#gc-count{font:600 11.5px/1 var(--f-mono);color:var(--muted);padding:0 6px}
+#gc-ctl button{min-height:30px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font:700 11.5px/1 var(--f-disp);cursor:pointer}
+#gc-ctl button[aria-pressed="true"]{background:var(--gov);border-color:var(--gov);color:#fff}
+#gc-ctl button:focus-visible{outline:3px solid var(--dec);outline-offset:2px}
+body.read-all #gc-ctl{top:14px;bottom:auto;right:16px;left:auto;z-index:30}
+body.read-all #gc-ctl #gc-count,body.read-all #gc-ctl #b-prev,body.read-all #gc-ctl #b-next,body.read-all #gc-ctl #b-over,body.read-all #gc-ctl #b-auto,body.read-all #gc-ctl #b-cap,body.read-all #gc-ctl #b-notes,body.read-all #gc-ctl #b-full,body.read-all #gc-badge{display:none!important}
+#gc-linear{display:none;max-width:960px;margin:0 auto;padding:68px 20px 64px}
+body.read-all #gc-linear{display:block}
+.gc-lin-head{border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.gc-lin-head h1{margin:6px 0 8px;font-size:clamp(28px,4vw,42px)}
+.gc-lin-step{padding:20px 0 26px;border-bottom:1px solid var(--line);break-inside:avoid}
+.gc-lin-meta{font:700 11px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gov)}
+.gc-lin-step h3{margin:6px 0 8px;font-size:22px}
+.gc-lin-note{margin:0 0 14px;color:var(--muted);line-height:1.5;max-width:74ch}
+.gc-lin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gc-lin-card{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gc-lin-card.tone-risk{background:var(--risk-soft);border-color:var(--risk)}
+.gc-lin-card.tone-gov{background:var(--gov-soft);border-color:var(--gov)}
+.gc-lin-tag{font:700 10.5px/1.3 var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.gc-lin-card h4{margin:4px 0 4px;font-size:15px}
+.gc-lin-val{font-size:24px;font-weight:800;margin:4px 0}
+.gc-lin-card p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.gc-lin-code{grid-column:1/-1;background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:12px 14px;overflow:auto}
+.gc-lin-code pre{margin:6px 0 0;font:12.5px/1.6 var(--f-mono)}
+.gc-lin-code .hl{background:rgba(178,52,52,.42);display:inline-block;width:100%;padding:0 4px}
+.gc-lin-callout{display:flex;gap:10px;align-items:flex-start;background:var(--risk-soft);border:1px solid var(--risk);border-radius:8px;padding:10px 12px;font-size:13px}
+.gc-noscript{max-width:760px;margin:24px auto;padding:20px;background:#fff;border:1px solid #999;border-radius:8px;color:#111}
+@media(prefers-reduced-motion:reduce){.gc-node,.gc-conn,#gc-bar>i{transition:none!important}}
+@media(max-width:680px){#gc-help{display:none}#gc-head{max-width:calc(100vw - 36px)}#gc-ctl{left:10px;right:10px;justify-content:center}}
+@media print{
+  body{overflow:auto!important;background:#fff;color:#111}
+  #gc-stage,#gc-head,#gc-cover,#gc-cap,#gc-notes,#gc-help,#gc-ctl,#gc-bar,#gc-badge{display:none!important}
+  #gc-linear{display:block!important;padding:16px 0}
+}
+</style>
+</head>
+<body>
+<div id="gc-stage" aria-label="Three dashboards. One checkout question.. Use arrow keys to step through or press R for linear reading mode.">
+<svg id="gc-svg" viewBox="43.5 -34.5 1833 1031" role="img" aria-labelledby="gc-svg-title">
+<title id="gc-svg-title">Three dashboards. One checkout question.</title>
+<defs>
+  <pattern id="gc-pmin" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="gc-gmin"/></pattern>
+  <pattern id="gc-pmaj" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" class="gc-gmaj"/></pattern>
+  <marker id="gc-arr-gov" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gov)"/></marker>
+  <marker id="gc-arr-risk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--risk)"/></marker>
+  <marker id="gc-arr-dec" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dec)"/></marker>
+  <marker id="gc-arr-neutral" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker>
+</defs>
+<rect class="gc-bg" x="-4000" y="-4000" width="12000" height="12000"/>
+<rect x="-4000" y="-4000" width="12000" height="12000" fill="url(#gc-pmin)"/>
+<rect x="-4000" y="-4000" width="12000" height="12000" fill="url(#gc-pmaj)"/>
+<path id="conn_co_1" data-conn="co_1" class="gc-conn gc-tone-risk" d="M1205 500 C1233 500 1233 500 1261 500"/>
+<path id="conn_co_2" data-conn="co_2" class="gc-conn gc-tone-risk" d="M1205 529 C1233 529 1233 580 1261 580"/>
+<path id="conn_co_3" data-conn="co_3" class="gc-conn gc-tone-risk" d="M1205 558 C1233 558 1233 660 1261 660"/>
+<path id="conn_fix_1" data-conn="f_ent" class="gc-conn gc-tone-gov" d="M749 820 L781 820" marker-end="url(#gc-arr-gov)"/>
+<path id="conn_fix_2" data-conn="f_net" class="gc-conn gc-tone-gov" d="M1135 820 L1167 820" marker-end="url(#gc-arr-gov)"/>
+<g id="node-c_mkt" class="gc-node gc-tone-neutral" data-node="c_mkt"><rect x="399" y="110" width="350" height="185" rx="12" class="gc-card"/><line x1="399" x2="749" y1="148" y2="148" class="gc-divider"/><text x="417" y="134" class="gc-mono gc-t12 gc-bold">CHANNEL SHEET</text><text x="731" y="134" text-anchor="end" class="gc-muted gc-t12">Growth</text><text x="417" y="174" class="gc-t14">Did checkout conversion</text><text x="417" y="195" class="gc-t14">improve last week?</text><text x="417" y="260" class="gc-disp gc-t40 gc-val">3.8%</text><text x="417" y="281" class="gc-muted gc-t12">Down 0.2 pp vs prior week</text></g>
+<g id="node-c_pm" class="gc-node gc-tone-neutral" data-node="c_pm"><rect x="785" y="110" width="350" height="185" rx="12" class="gc-card"/><line x1="785" x2="1135" y1="148" y2="148" class="gc-divider"/><text x="803" y="134" class="gc-mono gc-t12 gc-bold">AI NOTEBOOK</text><text x="1117" y="134" text-anchor="end" class="gc-muted gc-t12">Product</text><text x="803" y="174" class="gc-t14">Did checkout conversion</text><text x="803" y="195" class="gc-t14">improve last week?</text><text x="803" y="260" class="gc-disp gc-t40 gc-val">4.4%</text><text x="803" y="281" class="gc-muted gc-t12">Up 0.4 pp · generated in 4s</text></g>
+<g id="node-c_fin" class="gc-node gc-tone-risk" data-node="c_fin"><rect x="1171" y="110" width="350" height="185" rx="12" class="gc-card"/><line x1="1171" x2="1521" y1="148" y2="148" class="gc-divider"/><text x="1189" y="134" class="gc-mono gc-t12 gc-bold">BILLING EXPORT</text><text x="1503" y="134" text-anchor="end" class="gc-muted gc-t12">Finance</text><text x="1189" y="174" class="gc-t14">Did checkout conversion</text><text x="1189" y="195" class="gc-t14">improve last week?</text><text x="1189" y="260" class="gc-disp gc-t40 gc-val">5.2%</text><text x="1189" y="281" class="gc-muted gc-t12">Above target · refund lag ignored</text></g>
+<g id="node-d_stat" class="gc-node gc-tone-risk" data-node="d_stat"><rect x="329" y="359" width="300" height="185" rx="12" class="gc-card"/><text x="351" y="421" class="gc-disp gc-t44 gc-val">3 → 1</text><text x="351" y="453" class="gc-t14">Conflicting headlines</text><text x="351" y="473" class="gc-t14">collapse to one once three</text><text x="351" y="493" class="gc-t14">silent join rules are fixed.</text><text x="351" y="526" class="gc-mono gc-t11 gc-muted">SYNTHETIC WALKTHROUGH</text></g>
+<g id="node-d_sql" class="gc-node gc-tone-neutral" data-node="d_sql"><rect x="665" y="359" width="540" height="291" rx="12" class="gc-code-bg"/><text x="685" y="387" class="gc-mono gc-t12 gc-code-title">-- synthetic unreviewed query</text><text x="685" y="417" class="gc-mono gc-t14 gc-code-line">SELECT COUNT(DISTINCT p.order_id) * 1.0</text><text x="685" y="446" class="gc-mono gc-t14 gc-code-line">     / COUNT(DISTINCT e.session_id)</text><text x="685" y="475" class="gc-mono gc-t14 gc-code-line">FROM raw.checkout_events e</text><rect x="673" y="486" width="524" height="24" rx="4" class="gc-hl"/><text x="685" y="504" class="gc-mono gc-t14 gc-code-line">JOIN raw.payments p ON e.anon_id = p.acct_id</text><rect x="673" y="515" width="524" height="24" rx="4" class="gc-hl"/><text x="685" y="533" class="gc-mono gc-t14 gc-code-line">WHERE e.event = &#39;checkout_started&#39;</text><rect x="673" y="544" width="524" height="24" rx="4" class="gc-hl"/><text x="685" y="562" class="gc-mono gc-t14 gc-code-line">  AND p.status IN (&#39;paid&#39;, &#39;refunded&#39;)</text><text x="685" y="591" class="gc-mono gc-t14 gc-code-line">  AND e.week = &#39;2026-W48&#39;</text></g>
+<g id="node-co_1" class="gc-node gc-tone-risk" data-node="co_1"><rect x="1261" y="467" width="330" height="66" rx="10" class="gc-card"/><circle cx="1285" cy="500" r="12" class="gc-badge"/><text x="1285" y="504" text-anchor="middle" class="gc-badge-txt gc-t12 gc-bold">1</text><text x="1307" y="495" class="gc-t13">Mismatched ID keys double-count</text><text x="1307" y="513" class="gc-t13">returning visitors.</text></g>
+<g id="node-co_2" class="gc-node gc-tone-risk" data-node="co_2"><rect x="1261" y="547" width="330" height="66" rx="10" class="gc-card"/><circle cx="1285" cy="580" r="12" class="gc-badge"/><text x="1285" y="584" text-anchor="middle" class="gc-badge-txt gc-t12 gc-bold">2</text><text x="1307" y="575" class="gc-t13">Payment retries counted as fresh</text><text x="1307" y="593" class="gc-t13">checkout starts.</text></g>
+<g id="node-co_3" class="gc-node gc-tone-risk" data-node="co_3"><rect x="1261" y="627" width="330" height="66" rx="10" class="gc-card"/><circle cx="1285" cy="660" r="12" class="gc-badge"/><text x="1285" y="664" text-anchor="middle" class="gc-badge-txt gc-t12 gc-bold">3</text><text x="1307" y="655" class="gc-t13">Refunded orders left inside the</text><text x="1307" y="673" class="gc-t13">paid numerator.</text></g>
+<g id="node-f_id" class="gc-node gc-tone-gov" data-node="f_id"><rect x="399" y="759" width="350" height="122" rx="12" class="gc-card"/><text x="417" y="785" class="gc-mono gc-t11 gc-val gc-bold">RULE 1</text><text x="417" y="811" class="gc-disp gc-t20">One identity map</text><text x="417" y="835" class="gc-muted gc-t13">Resolve visitor and billing IDs once</text><text x="417" y="854" class="gc-muted gc-t13">before any metric join.</text></g>
+<g id="node-f_ent" class="gc-node gc-tone-gov" data-node="f_ent"><rect x="785" y="759" width="350" height="122" rx="12" class="gc-card"/><text x="803" y="785" class="gc-mono gc-t11 gc-val gc-bold">RULE 2</text><text x="803" y="811" class="gc-disp gc-t20">Deduplicated starts</text><text x="803" y="835" class="gc-muted gc-t13">Collapse retry loops inside a single</text><text x="803" y="854" class="gc-muted gc-t13">checkout attempt window.</text></g>
+<g id="node-f_net" class="gc-node gc-tone-gov" data-node="f_net"><rect x="1171" y="759" width="350" height="122" rx="12" class="gc-card"/><text x="1189" y="785" class="gc-mono gc-t11 gc-val gc-bold">RULE 3</text><text x="1189" y="811" class="gc-disp gc-t20">Net of refunds</text><text x="1189" y="835" class="gc-muted gc-t13">Report gross and refunded orders side by</text><text x="1189" y="854" class="gc-muted gc-t13">side with a 7-day lag note.</text></g>
+</svg>
+</div>
+<div class="gc-ui" id="gc-head"><div id="gc-kicker"></div><h2 id="gc-headline" aria-live="polite"></h2></div>
+<div class="gc-ui" id="gc-badge">SYNTHETIC DATA</div>
+<div class="gc-ui" id="gc-cover"><div><p class="by">Guided Canvas · Synthetic Demo</p><h1>Three dashboards. One checkout question.</h1><p class="sub">Why unreviewed queries disagree — and how a single governed definition keeps every report aligned.</p><p class="go">Press → or click to begin · R for linear read</p></div></div>
+<div class="gc-ui" id="gc-cap" hidden></div>
+<div class="gc-ui" id="gc-notes" hidden><span class="k">Speaker notes</span><div id="gc-notes-now"></div><span class="k next" id="gc-notes-next-k">Next</span><div id="gc-notes-next"></div></div>
+<div class="gc-ui" id="gc-help">→/← step · O overview · R read all · A auto · C captions · N notes · T theme · F full</div>
+<div class="gc-ui" id="gc-bar"><i></i></div>
+<div class="gc-ui" id="gc-ctl" role="toolbar" aria-label="Guided canvas controls">
+  <span id="gc-count">1 / 6</span>
+  <button id="b-prev" type="button" aria-label="Previous step">◀</button>
+  <button id="b-next" type="button" aria-label="Next step">▶</button>
+  <button id="b-over" type="button" aria-label="Overview">O</button>
+  <button id="b-read" type="button" aria-pressed="false" aria-label="Read all linear">Read All</button>
+  <button id="b-auto" type="button" aria-pressed="false" aria-label="Auto-play">Auto</button>
+  <button id="b-cap" type="button" aria-pressed="false" aria-label="Captions">CC</button>
+  <button id="b-notes" type="button" aria-pressed="false" aria-label="Speaker notes">Notes</button>
+  <button id="b-theme" type="button" aria-label="Toggle light or dark theme">◐</button>
+  <button id="b-full" type="button" aria-label="Full screen">⤢</button>
+</div>
+<main id="gc-linear">
+  <div class="gc-lin-head"><div class="gc-lin-meta">SYNTHETIC DATA · All numbers, SQL lines, and team labels are synthetic illustrations.</div><h1>Three dashboards. One checkout question.</h1><p class="gc-lin-note">Why unreviewed queries disagree — and how a single governed definition keeps every report aligned.</p></div>
+  <section class="gc-lin-step"><div class="gc-lin-meta">Act 1 · The conflict</div><h3>Three answers. All fast.</h3><p class="gc-lin-note">Three teams ask the same checkout question and get 3.8%, 4.4%, and 5.2%. The meeting shifts from the decision to arguing over spreadsheets.</p><div class="gc-lin-grid"><article class="gc-lin-card tone-neutral"><span class="gc-lin-tag">Growth</span><h4>Channel sheet</h4><div class="gc-lin-val">3.8%</div><p>Down 0.2 pp vs prior week</p></article><article class="gc-lin-card tone-neutral"><span class="gc-lin-tag">Product</span><h4>AI notebook</h4><div class="gc-lin-val">4.4%</div><p>Up 0.4 pp · generated in 4s</p></article><article class="gc-lin-card tone-risk"><span class="gc-lin-tag">Finance</span><h4>Billing export</h4><div class="gc-lin-val">5.2%</div><p>Above target · refund lag ignored</p></article></div></section>
+<section class="gc-lin-step"><div class="gc-lin-meta">Act 2 · Inside the query</div><h3>Nobody checked the join rules.</h3><p class="gc-lin-note">Open the query underneath: mismatched IDs, retry loops counted as fresh starts, and refunded orders left in the numerator.</p><div class="gc-lin-grid"><div class="gc-lin-code"><div class="gc-lin-tag">-- synthetic unreviewed query</div><pre><span class="">SELECT COUNT(DISTINCT p.order_id) * 1.0</span>
+<span class="">     / COUNT(DISTINCT e.session_id)</span>
+<span class="">FROM raw.checkout_events e</span>
+<span class="hl">JOIN raw.payments p ON e.anon_id = p.acct_id</span>
+<span class="hl">WHERE e.event = &#39;checkout_started&#39;</span>
+<span class="hl">  AND p.status IN (&#39;paid&#39;, &#39;refunded&#39;)</span>
+<span class="">  AND e.week = &#39;2026-W48&#39;</span></pre></div><div class="gc-lin-callout tone-risk"><b>1</b><span>Mismatched ID keys double-count returning visitors.</span></div><div class="gc-lin-callout tone-risk"><b>2</b><span>Payment retries counted as fresh checkout starts.</span></div><div class="gc-lin-callout tone-risk"><b>3</b><span>Refunded orders left inside the paid numerator.</span></div></div></section>
+<section class="gc-lin-step"><div class="gc-lin-meta">Act 2 · Inside the query</div><h3>Wrong answers look identical to right ones.</h3><p class="gc-lin-note">Nothing on the headline card flags which join rule broke — the summary looks crisp either way.</p><div class="gc-lin-grid"><article class="gc-lin-card tone-risk"><span class="gc-lin-tag">Risk / Defect</span><h4>Conflicting headlines collapse to one once three silent join rules are fixed.</h4><div class="gc-lin-val">3 → 1</div><p>SYNTHETIC WALKTHROUGH</p></article></div></section>
+<section class="gc-lin-step"><div class="gc-lin-meta">Act 3 · One governed spine</div><h3>Fix the three rules once.</h3><p class="gc-lin-note">Move identity mapping, retry deduplication, and refund treatment into one governed definition shared across every view.</p><div class="gc-lin-grid"><article class="gc-lin-card tone-gov"><span class="gc-lin-tag">Rule 1</span><h4>One identity map</h4><p>Resolve visitor and billing IDs once before any metric join.</p></article><article class="gc-lin-card tone-gov"><span class="gc-lin-tag">Rule 2</span><h4>Deduplicated starts</h4><p>Collapse retry loops inside a single checkout attempt window.</p></article><article class="gc-lin-card tone-gov"><span class="gc-lin-tag">Rule 3</span><h4>Net of refunds</h4><p>Report gross and refunded orders side by side with a 7-day lag note.</p></article></div></section>
+<section class="gc-lin-step"><div class="gc-lin-meta">Act 3 · One governed spine</div><h3>Fast and verifiable beats fast alone.</h3><p class="gc-lin-note">Press R for linear reading mode or print; press O any time to zoom back out to the full board.</p></section>
+</main>
+<noscript><div class="gc-noscript"><h1>Three dashboards. One checkout question.</h1><p><strong>SYNTHETIC DATA</strong> — All numbers, SQL lines, and team labels are synthetic illustrations.</p><section><h2>Three dashboards. One checkout question.</h2><p>Press the right arrow to walk through why three fast answers disagreed.</p></section><section><h2>Three answers. All fast.</h2><p>Three teams ask the same checkout question and get 3.8%, 4.4%, and 5.2%. The meeting shifts from the decision to arguing over spreadsheets.</p></section><section><h2>Nobody checked the join rules.</h2><p>Open the query underneath: mismatched IDs, retry loops counted as fresh starts, and refunded orders left in the numerator.</p></section><section><h2>Wrong answers look identical to right ones.</h2><p>Nothing on the headline card flags which join rule broke — the summary looks crisp either way.</p></section><section><h2>Fix the three rules once.</h2><p>Move identity mapping, retry deduplication, and refund treatment into one governed definition shared across every view.</p></section><section><h2>Fast and verifiable beats fast alone.</h2><p>Press R for linear reading mode or print; press O any time to zoom back out to the full board.</p></section></div></noscript>
+<script>
+(function(){
+'use strict';
+var DATA={"steps":[{"id":"s0","act":0,"kicker":"","cover":true,"isOverview":false,"headline":"Three dashboards. One checkout question.","note":"Press the right arrow to walk through why three fast answers disagreed.","cam":[960,481,1833],"visibleIds":[],"addedIds":[],"focusIds":[],"durationSec":7},{"id":"s1","act":1,"kicker":"Act 1","cover":false,"isOverview":false,"headline":"Three answers. All fast.","note":"Three teams ask the same checkout question and get 3.8%, 4.4%, and 5.2%. The meeting shifts from the decision to arguing over spreadsheets.","cam":[960,180,1312],"visibleIds":["c_mkt","c_pm","c_fin"],"addedIds":["c_mkt","c_pm","c_fin"],"focusIds":["c_mkt","c_pm","c_fin"],"durationSec":11},{"id":"s2","act":2,"kicker":"Act 2","cover":false,"isOverview":false,"headline":"Nobody checked the join rules.","note":"Open the query underneath: mismatched IDs, retry loops counted as fresh starts, and refunded orders left in the numerator.","cam":[1128,504,1118],"visibleIds":["c_mkt","c_pm","c_fin","d_sql","co_1","co_2","co_3"],"addedIds":["d_sql","co_1","co_2","co_3"],"focusIds":["d_sql","co_1","co_2","co_3"],"durationSec":9},{"id":"s3","act":2,"kicker":"Act 2","cover":false,"isOverview":false,"headline":"Wrong answers look identical to right ones.","note":"Nothing on the headline card flags which join rule broke — the summary looks crisp either way.","cam":[960,504,1452],"visibleIds":["c_mkt","c_pm","c_fin","d_sql","co_1","co_2","co_3","d_stat"],"addedIds":["d_stat"],"focusIds":["d_stat","d_sql","co_1","co_2","co_3"],"durationSec":9},{"id":"s4","act":3,"kicker":"Act 3","cover":false,"isOverview":false,"headline":"Fix the three rules once.","note":"Move identity mapping, retry deduplication, and refund treatment into one governed definition shared across every view.","cam":[960,798,1312],"visibleIds":["c_mkt","c_pm","c_fin","d_sql","co_1","co_2","co_3","d_stat","f_id","f_ent","f_net"],"addedIds":["f_id","f_ent","f_net"],"focusIds":["f_id","f_ent","f_net"],"durationSec":8},{"id":"s5","act":3,"kicker":"Act 3","cover":false,"isOverview":true,"headline":"Fast and verifiable beats fast alone.","note":"Press R for linear reading mode or print; press O any time to zoom back out to the full board.","cam":[960,481,1833],"visibleIds":["c_mkt","c_pm","c_fin","d_stat","d_sql","co_1","co_2","co_3","f_id","f_ent","f_net"],"addedIds":[],"focusIds":[],"durationSec":10}],"overviewCam":[960,481,1833],"actNames":{"1":"Act 1 · The conflict","2":"Act 2 · Inside the query","3":"Act 3 · One governed spine"},"audioUrl":null};
+var STEPS=DATA.steps, OVER=DATA.overviewCam, ACTS=DATA.actNames||{};
+var svg=document.getElementById('gc-svg');
+var head=document.getElementById('gc-head'), kicker=document.getElementById('gc-kicker'), headline=document.getElementById('gc-headline');
+var cover=document.getElementById('gc-cover'), cap=document.getElementById('gc-cap'), notes=document.getElementById('gc-notes');
+var nNow=document.getElementById('gc-notes-now'), nNext=document.getElementById('gc-notes-next'), nNextK=document.getElementById('gc-notes-next-k');
+var bar=document.querySelector('#gc-bar>i'), count=document.getElementById('gc-count');
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CUR=0, AUTO=false, CAPS=false, NOTES=false, READ=false, timer=null;
+var camCur=OVER.slice(), camFrom=OVER.slice(), camToVal=OVER.slice(), camT0=0, raf=null;
+
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function setVB(c){var w=c[2], h=w*9/16; svg.setAttribute('viewBox',(c[0]-w/2)+' '+(c[1]-h/2)+' '+w+' '+h);}
+function tick(now){
+  var t=Math.min(1,(now-camT0)/650), e=ease(t);
+  camCur=[camFrom[0]+(camToVal[0]-camFrom[0])*e, camFrom[1]+(camToVal[1]-camFrom[1])*e, camFrom[2]+(camToVal[2]-camFrom[2])*e];
+  setVB(camCur);
+  if(t<1) raf=requestAnimationFrame(tick); else raf=null;
+}
+function moveCam(c, instant){
+  if(raf){cancelAnimationFrame(raf);raf=null;}
+  if(RM||instant){camCur=c.slice();camToVal=c.slice();setVB(c);return;}
+  camFrom=camCur.slice(); camToVal=c.slice(); camT0=performance.now(); raf=requestAnimationFrame(tick);
+}
+function prepConnectors(){
+  document.querySelectorAll('.gc-conn').forEach(function(p){
+    var len=p.getTotalLength?p.getTotalLength():0;
+    p.dataset.len=String(len);
+    p.style.strokeDasharray=len?String(len):'none';
+    p.style.strokeDashoffset=RM?'0':(len?String(len):'0');
+  });
+}
+function go(k, opt){
+  opt=opt||{};
+  CUR=Math.max(0,Math.min(STEPS.length-1,k));
+  var s=STEPS[CUR];
+  cover.hidden=!s.cover;
+  head.hidden=!!s.cover;
+  kicker.textContent=ACTS[s.act]||s.kicker||'';
+  headline.textContent=s.headline||'';
+  count.textContent=(CUR+1)+' / '+STEPS.length;
+  bar.style.width=((CUR+1)/STEPS.length*100)+'%';
+  var vis={}; (s.visibleIds||[]).forEach(function(id){vis[id]=1;});
+  var foc={}; (s.focusIds||[]).forEach(function(id){foc[id]=1;});
+  var hasFocus=Object.keys(foc).length>0&&!s.cover;
+  document.querySelectorAll('.gc-node').forEach(function(el){
+    var id=el.dataset.node, on=!!vis[id];
+    el.classList.toggle('is-on',on);
+    el.classList.toggle('is-dim',on&&hasFocus&&!foc[id]&&STEPS[CUR].focusIds.length<STEPS[CUR].visibleIds.length);
+  });
+  document.querySelectorAll('.gc-conn').forEach(function(p){
+    var on=!!vis[p.dataset.conn];
+    p.classList.toggle('is-on',on);
+    var len=Number(p.dataset.len||0);
+    if(on){p.style.strokeDashoffset='0';}
+    else if(len&&!RM){p.style.strokeDashoffset=String(len);}
+  });
+  moveCam(opt.overview?OVER:s.cam, !!opt.instant);
+  cap.textContent=s.note||'';
+  cap.hidden=!CAPS||s.cover;
+  nNow.textContent=s.note||'';
+  var nxt=STEPS[CUR+1];
+  nNext.textContent=nxt?((nxt.headline?nxt.headline.replace(/[.s]+$/,'')+' — ':'')+nxt.note):'End of walkthrough.';
+  nNextK.hidden=!nxt;
+  clearTimeout(timer);
+  if(AUTO&&!READ&&CUR<STEPS.length-1){timer=setTimeout(function(){go(CUR+1);}, s.durationSec*1000);}
+}
+function setRead(v){
+  READ=v; document.body.classList.toggle('read-all',v);
+  var rb=document.getElementById('b-read');
+  rb.setAttribute('aria-pressed',String(v));
+  rb.textContent=v?'Canvas':'Read All';
+  if(v){clearTimeout(timer);AUTO=false;document.getElementById('b-auto').setAttribute('aria-pressed','false');}
+}
+function setAuto(v){
+  AUTO=v; document.getElementById('b-auto').setAttribute('aria-pressed',String(v));
+  if(v&&!CAPS){CAPS=true;document.getElementById('b-cap').setAttribute('aria-pressed','true');}
+  if(v&&READ) setRead(false);
+  clearTimeout(timer);
+  if(v){if(CUR===0)go(1);else go(CUR);}
+}
+function setCaps(v){CAPS=v;document.getElementById('b-cap').setAttribute('aria-pressed',String(v));cap.hidden=!v||STEPS[CUR].cover;}
+function setNotes(v){NOTES=v;notes.hidden=!v;document.getElementById('b-notes').setAttribute('aria-pressed',String(v));}
+function toggleTheme(){
+  var r=document.documentElement;
+  r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');
+}
+function toggleFull(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}catch(e){}}
+document.getElementById('b-prev').addEventListener('click',function(){go(CUR-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(CUR+1);});
+document.getElementById('b-over').addEventListener('click',function(){go(CUR,{overview:true});});
+document.getElementById('b-read').addEventListener('click',function(){setRead(!READ);});
+document.getElementById('b-auto').addEventListener('click',function(){setAuto(!AUTO);});
+document.getElementById('b-cap').addEventListener('click',function(){setCaps(!CAPS);});
+document.getElementById('b-notes').addEventListener('click',function(){setNotes(!NOTES);});
+document.getElementById('b-theme').addEventListener('click',toggleTheme);
+document.getElementById('b-full').addEventListener('click',toggleFull);
+document.getElementById('gc-stage').addEventListener('click',function(){if(!READ)go(CUR+1);});
+cover.addEventListener('click',function(){go(1);});
+window.addEventListener('keydown',function(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement&&document.activeElement.tagName))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '){e.preventDefault();if(!READ)go(CUR+1);}
+  else if(k==='ArrowLeft'){e.preventDefault();if(!READ)go(CUR-1);}
+  else if(k==='Home'){go(0);}
+  else if(k==='End'){go(STEPS.length-1);}
+  else if(k==='o'||k==='O'){go(CUR,{overview:true});}
+  else if(k==='r'||k==='R'){setRead(!READ);}
+  else if(k==='a'||k==='A'){setAuto(!AUTO);}
+  else if(k==='c'||k==='C'){setCaps(!CAPS);}
+  else if(k==='n'||k==='N'){setNotes(!NOTES);}
+  else if(k==='t'||k==='T'){toggleTheme();}
+  else if(k==='f'||k==='F'){toggleFull();}
+  else if(/^[1-9]$/.test(k)){
+    var act=Number(k);
+    var idx=STEPS.findIndex(function(s){return s.act===act;});
+    if(idx>=0) go(idx);
+  }
+});
+prepConnectors();
+go(0,{instant:true});
+})();
+</script>
+</body>
+</html>
