@@ -71,7 +71,7 @@ function segmented(common){
  const den='per '+fmt(v)+' '+src.unit;
  const claim='The overall rate '+move(rateDelta)+'.';
  const proof=a.label+' to '+b.label+' · '+src.metric+' went from '+fmt(a.count)+' to '+fmt(b.count)+'. The rate went from '+fmt(a.rate*v)+' to '+fmt(b.rate*v)+' '+den+'.';
- const method='Apply '+a.label+' rates to the '+b.label+' mix. That moves the rate by '+sign(mix*v)+' '+den+'. Updating each group’s rate then adds '+sign(within*v)+'. The split depends on this order.';
+ const method='Apply '+a.label+' rates to the '+b.label+' mix. That moves the rate by '+sign(mix*v)+' '+den+'. Updating each group’s rate then adds '+sign(within*v)+'. The split depends on this order. Display scale: raw fraction × '+fmtInt(v)+' ('+den+').';
  const graph={title:'Separate the two changes',unit:'Change '+den,ids:['waterfall','diverging-bar'],rows:[{label:'Mix',value:mix*v},{label:'Within',value:within*v}],why:'The waterfall reconciles both contributions to the total. Diverging bars compare their directions from zero.'};
  return {...common,data,claim,proof,method,graph,
   control:'Compare rates per',options:inputs.rate,format:fmtInt,
@@ -126,7 +126,7 @@ function model(config){
   const den='per '+fmt(v)+' '+unit;
   const claim=custom?'The count '+move(countDelta)+'. The rate '+move(rateDelta)+'.':'More bags went astray. The rate per bag fell.';
   const proof=a.label+' to '+b.label+' · '+metric+' went from '+fmt(a.count)+' to '+fmt(b.count)+' ('+sign(countDelta)+'). The rate went from '+fmt(a.rate)+' to '+fmt(b.rate)+' '+den+' ('+sign(rateDelta)+').';
-  const method='Hold the first rate fixed and change the base. That accounts for '+sign(volumeEffect,2)+' events. Apply the rate change to the new base for '+sign(rateEffect,2)+'. Together they explain the count change of '+sign(countDelta)+'. Components are rounded separately.';
+  const method='Hold the first rate fixed and change the base. That accounts for '+sign(volumeEffect,2)+' events. Apply the rate change to the new base for '+sign(rateEffect,2)+'. Together they explain the count change of '+sign(countDelta)+'. Components are rounded separately. Display scale: raw fraction × '+fmtInt(v)+' ('+den+').';
   const pieces=[{label:'Volume',value:volumeEffect},{label:'Rate',value:rateEffect}];
   const graph={title:'Where the extra cases came from',unit:metric+' · change in count',ids:['waterfall','diverging-bar'],rows:pieces,why:'A waterfall reconciles changes to the net total. Diverging bars put both components on the same zero line.'};
   if(countDelta<=0)graph.title='What changed the total?';

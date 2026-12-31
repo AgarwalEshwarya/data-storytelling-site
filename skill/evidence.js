@@ -31,6 +31,20 @@ function count(value, field, line) {
   return n;
 }
 
+function parseIsoPeriod(label) {
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(label);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (year < 1 || month < 1 || month > 12) return null;
+  if (match[3] === undefined) return { kind: 'month', key: year * 10000 + month * 100 };
+  const day = Number(match[3]);
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const maxDay = month === 2 ? (leap ? 29 : 28) : [4, 6, 9, 11].includes(month) ? 30 : 31;
+  if (day < 1 || day > maxDay) return null;
+  return { kind: 'day', key: year * 10000 + month * 100 + day };
+}
+
 // Labels remain plain text. Render them with textContent.
 export function analyze(csv) {
   if (typeof csv !== 'string' || !csv) throw new Error('Paste the CSV header and four data rows.');
@@ -70,6 +84,11 @@ export function analyze(csv) {
   }
   const names = [...groups[0].keys()];
   if (names.some(name => !groups[1].has(name))) throw new Error('Use the same two segment names in both periods.');
+  const p0 = parseIsoPeriod(periods[0]), p1 = parseIsoPeriod(periods[1]);
+  if (p0 && p1 && p0.kind === p1.kind && p0.key > p1.key) {
+    periods.reverse();
+    groups.reverse();
+  }
 
   const totals = groups.map(group => {
     const [a, b] = group.values();

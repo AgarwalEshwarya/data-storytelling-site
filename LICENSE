@@ -1,0 +1,53 @@
+Data Storytelling Toolkit — Evaluation-Only Licence
+Copyright (c) 2026 Eshwarya Agarwal. All rights reserved.
+
+1. Scope of Evaluation Grant
+Subject to this licence, the copyright holder grants you a limited,
+non-exclusive, non-transferable, revocable, royalty-free licence to download,
+install, run, and view the first-party code, skill files, documentation,
+templates, and example assets distributed in this preview solely for personal
+or internal non-commercial evaluation and feedback.
+
+2. Restrictions
+Except as expressly permitted above or by separate written agreement with the
+copyright holder, you may not:
+  - redistribute, publish, sublicense, rent, lease, or host the software or
+    skill files for third parties;
+  - use the software, skill files, or derivatives for commercial resale, paid
+    consulting deliverables, or as part of a commercial product or service; or
+  - remove or alter copyright, licence, or third-party notice files.
+
+3. Your Data and Generated Outputs
+Your own input datasets and conclusions derived solely from your own data
+remain yours. Note that default HTML exports embed their input data; use
+--summary-only when sharing aggregate views or keep full exports private.
+Do not submit confidential company data to unapproved tools.
+
+4. Third-Party Components and Public Company References
+Third-party libraries, map datasets, and bundled fonts remain governed by
+their respective licences documented in THIRD_PARTY_NOTICES.md (including
+D3 under ISC, PptxGenJS/JSZip/TypeBox/Ajv/Three.js under MIT, saxes under
+ISC, Natural Earth 1:110m in the public domain, and bundled fonts under the
+SIL Open Font License 1.1). Nothing in this file restricts rights granted by
+those third-party licences.
+
+Public company case studies cite factual figures from primary regulatory
+filings (e.g., SEC EDGAR and investor-relations releases) for analytical
+illustration only. This project is independent and is not affiliated with,
+sponsored by, or endorsed by Duolingo, Starbucks, Airbnb, Spotify, Shopify,
+Hindustan Unilever, NVIDIA, or any other cited company.
+
+5. No Warranty and Limitation of Liability
+THIS SOFTWARE AND ALL ACCOMPANYING MATERIALS ARE PROVIDED "AS IS", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY,
+AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. Future Licensing
+This evaluation licence governs preview distributions until replaced by a
+separate written agreement or a future published licence. For commercial
+licensing, team licensing, or redistribution inquiries, contact Eshwarya
+Agarwal.

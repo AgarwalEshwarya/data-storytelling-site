@@ -11,20 +11,20 @@
   "files": {
     "html": {
       "path": "downloads/flagship-conversion/index.html",
-      "bytes": 1319187,
-      "sha256": "abd11b06042744704682cb76bebcbd78a406b03db63d0f591c67d3391dd6624e",
+      "bytes": 1337107,
+      "sha256": "2c5ce2882fe20aab116eebdf327e0101bf24d6f54c3b66c9786c4975ad37d3e6",
       "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
     },
     "pdf": {
       "path": "downloads/flagship-conversion/story.pdf",
       "bytes": 585260,
-      "sha256": "5194f0f854460432e5f1781c44c57d41dda4c03434db70ff495454526be31a89",
+      "sha256": "5d7f4d24bffefc6d94539f1de857a0664e40e92b8d1090032fe064a7bceba5ed",
       "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
     },
     "pptx": {
       "path": "downloads/flagship-conversion/story.pptx",
-      "bytes": 243416,
-      "sha256": "99182160a7d9be84dd284b6a9b62495df12609591c9c15dd8881cb4e92493c0d",
+      "bytes": 243403,
+      "sha256": "9887805d58e1863a79755e7dec0c12ee812536b079f06b2aa613df2b2f0818bf",
       "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e"
     },
     "readout": {
@@ -56,8 +56,8 @@
     },
     "pptx": {
       "path": "assets/previews/flagship-pptx.png",
-      "sha256": "aa1f6f6a220ac0ff4a2dc328087429556827023ccd2d007fe3dbb9e93c95779a",
-      "bytes": 99138,
+      "sha256": "7eceeef0450c33c21cbb4766ab09b02001638dc1c7bea5a39f25f774c274633d",
+      "bytes": 99102,
       "page": 4,
       "source": "downloads/flagship-conversion/story.pptx"
     }

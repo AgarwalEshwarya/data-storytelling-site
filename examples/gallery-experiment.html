@@ -269,6 +269,9 @@
   min-width: 0;
 }
 
+.player-mode-bar { display: flex; justify-content: flex-end; margin: 14px 0 8px; }
+.read-all-btn { font-size: .78rem; padding: .38rem .72rem; border-radius: 5px; }
+.read-all-btn[aria-pressed="true"] { background: var(--editorial-accent); color: var(--action-fg); border-color: var(--editorial-accent); }
 .composed-panel-label {
   font-family: inherit;
   font-size: 0.8rem;
@@ -515,6 +518,7 @@ Variants in source order: Control (Standard Direct Mail) (baseline): n = 5,000; 
   &quot;storyVersion&quot;: &quot;1&quot;,
   &quot;schemaVersion&quot;: &quot;0.5.0&quot;,
   &quot;synthetic&quot;: true,
+  &quot;summaryOnly&quot;: false,
   &quot;granularity&quot;: [],
   &quot;sourceSnapshots&quot;: [
     {
@@ -542,7 +546,7 @@ Variants in source order: Control (Standard Direct Mail) (baseline): n = 5,000; 
   &quot;externalAssets&quot;: [],
   &quot;omittedBranches&quot;: [],
   &quot;redactions&quot;: [],
-  &quot;warning&quot;: &quot;Full embedded payload. Hidden data remains readable in the HTML source. Summary-only allowlists are not implemented in this alpha.&quot;
+  &quot;warning&quot;: &quot;Full embedded payload. Hidden data remains readable in the HTML source. Pass --summary-only to exclude raw rows and source snapshots.&quot;
 }</pre></details><details><summary>Bundled software licences</summary><pre># Bundled browser dependency notices
 
 Generated from the installed lockfile and retained bundle inputs. No upstream project implementations were copied.
@@ -10546,13 +10550,17 @@ SOFTWARE.</pre></details></footer>
   var PairedVisualSchema = Obj({ ...V, family: Type.Union([Type.Literal("dumbbell"), Type.Literal("slope")]), metricLabel: S(), unit: S(), periods: Type.Tuple([S(), S()]), rows: Type.Array(Obj({ entityId: Id(), label: S(), beforeId: Id(), afterId: Id(), deltaId: Id() }), { minItems: 1, maxItems: 100 }) });
   var CohortVisualSchema = Obj({ ...V, family: Type.Union([Type.Literal("cohort_matrix"), Type.Literal("retention")]), metricDefinition: S(), asOfClosedMonth: Month(), maxAge: Type.Integer({ minimum: 0, maximum: 24 }), retentionDefinition: Type.Union([Type.Literal("active_at_age"), Type.Literal("survival")]), rows: Type.Array(Obj({ entityId: Id(), label: S(), entryMonth: Month(), initialId: Id(), cells: Type.Array(Obj({ age: Type.Integer({ minimum: 0, maximum: 24 }), observationMonth: Month(), countId: Id(), rateId: Id(), availabilityId: Id() }), { minItems: 1, maxItems: 25 }) }), { minItems: 1, maxItems: 24 }) });
   var IntervalVisualSchema = Obj({ ...V, family: Type.Union([Type.Literal("interval"), Type.Literal("effect")]), metricLabel: S(), unit: S(), confidenceLevel: Type.Union([Type.Literal(0.9), Type.Literal(0.95), Type.Literal(0.99)]), baselineId: Id(), baselineLabel: S(), rows: Type.Array(Obj({ entityId: Id(), label: S(), sampleSizeId: Id(), estimateId: Id(), ciLowerId: Id(), ciUpperId: Id(), pValueId: Id(), isBaseline: Type.Boolean() }), { minItems: 2, maxItems: 20 }) });
-  var AnalyticalVisualSchema = Type.Union([DistributionVisualSchema, ScatterVisualSchema, PairedVisualSchema, CohortVisualSchema, IntervalVisualSchema]);
+  var MarimekkoVisualSchema = Obj({ ...V, family: Type.Literal("marimekko"), baseLabel: S(), baseUnit: S(), upliftLabel: S(), upliftUnit: S(), incrementalUnit: S(), items: Type.Array(Obj({ entityId: Id(), label: S(), baseId: Id(), upliftId: Id(), incrementalId: Id(), sublabel: Type.Optional(S()), color: Type.Optional(Type.String({ pattern: "^#[0-9a-fA-F]{6}$" })) }), { minItems: 1, maxItems: 20 }) });
+  var ProportionalFlowVisualSchema = Obj({ ...V, family: Type.Literal("proportional_flow"), unit: S(), disclaimer: S(), columns: Type.Array(Obj({ entityId: Id(), label: S(), totalId: Id() }), { minItems: 2, maxItems: 6 }), series: Type.Array(Obj({ key: Id(), label: S(), color: Type.Optional(Type.String({ pattern: "^#[0-9a-fA-F]{6}$" })) }), { minItems: 2, maxItems: 12 }), cells: Type.Array(Obj({ columnId: Id(), seriesKey: Id(), valueId: Id() }), { minItems: 2, maxItems: 72 }) });
+  var AnalyticalVisualSchema = Type.Union([DistributionVisualSchema, ScatterVisualSchema, PairedVisualSchema, CohortVisualSchema, IntervalVisualSchema, MarimekkoVisualSchema, ProportionalFlowVisualSchema]);
   var validate = new import_ajv.Ajv({ allErrors: true, strict: true }).compile(AnalyticalCaseSchema);
   function analyticalEvidenceIds(v) {
     if (v.family === "histogram" || v.family === "boxplot") return [...Object.values(v.summary), ...v.bins.flatMap((b) => [b.lowerId, b.upperId, b.countId])];
     if (v.family === "scatter") return [v.completePairsId, v.missingPairsId, ...v.points.flatMap((p) => [p.xId, p.yId])];
     if (v.family === "dumbbell" || v.family === "slope") return v.rows.flatMap((r) => [r.beforeId, r.afterId, r.deltaId]);
     if (v.family === "cohort_matrix" || v.family === "retention") return v.rows.flatMap((r) => [r.initialId, ...r.cells.flatMap((c) => [c.countId, c.rateId, c.availabilityId])]);
+    if (v.family === "marimekko") return v.items.flatMap((item) => [item.baseId, item.upliftId, item.incrementalId]);
+    if (v.family === "proportional_flow") return [...v.columns.map((c) => c.totalId), ...v.cells.map((c) => c.valueId)];
     return v.rows.flatMap((r) => [r.sampleSizeId, r.estimateId, r.ciLowerId, r.ciUpperId, r.pValueId]);
   }
   function analyticalEntities(v) {
@@ -10560,6 +10568,8 @@ SOFTWARE.</pre></details></footer>
     if (v.family === "scatter") return v.points;
     if (v.family === "dumbbell" || v.family === "slope") return v.rows;
     if (v.family === "cohort_matrix" || v.family === "retention") return v.rows;
+    if (v.family === "marimekko") return v.items;
+    if (v.family === "proportional_flow") return v.columns;
     return v.rows;
   }
 
@@ -11948,6 +11958,39 @@ SOFTWARE.</pre></details></footer>
     returnToSceneId: Id8()
   });
   var NarrativeSchema = Obj13({ mainPath: Type.Array(Id8(), { minItems: 1 }), branches: Type.Array(NarrativeBranchSchema, { maxItems: 16 }) });
+  var StoryAccountSchema = Obj13({
+    id: Id8(),
+    role: Enum5(["support", "challenge", "context"]),
+    label: S13(),
+    text: S13(),
+    source: S13(),
+    sourceUri: Type.Optional(S13()),
+    date: Type.Optional(S13()),
+    scope: S13(),
+    caveat: Type.Optional(S13())
+  });
+  var StoryObjectionSchema = Obj13({
+    text: S13(),
+    evidenceIds: Type.Array(Id8(), { minItems: 1 }),
+    status: Enum5(["open", "addressed", "unresolved"]),
+    response: Type.Optional(S13())
+  });
+  var StoryGateSchema = Obj13({
+    metric: S13(),
+    threshold: Type.Number(),
+    unit: S13(),
+    direction: Enum5(["gte", "lte", "gt", "lt"]),
+    rule: S13(),
+    reversalCondition: S13()
+  });
+  var StoryTargetSchema = Obj13({
+    id: Id8(),
+    label: S13(),
+    value: Type.Number(),
+    unit: S13(),
+    period: Type.Optional(S13()),
+    basis: Type.Optional(S13())
+  });
   var StorySchema = Obj13({
     schemaVersion: Type.Literal(CONTRACT_VERSION),
     id: Id8(),
@@ -11977,7 +12020,11 @@ SOFTWARE.</pre></details></footer>
     narrative: NarrativeSchema,
     modules: Strings6(),
     entityColors: Type.Record(Type.String(), Type.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
-    review: Obj13({ numerical: Enum5(["not_checked", "passed", "failed"]), visual: Enum5(["not_checked", "passed", "failed"]), analytical: Enum5(["needs_human_review", "reviewed"]) })
+    review: Obj13({ numerical: Enum5(["not_checked", "passed", "failed"]), visual: Enum5(["not_checked", "passed", "failed"]), analytical: Enum5(["needs_human_review", "reviewed"]) }),
+    account: Type.Optional(StoryAccountSchema),
+    objection: Type.Optional(StoryObjectionSchema),
+    gate: Type.Optional(StoryGateSchema),
+    targets: Type.Optional(Type.Array(StoryTargetSchema, { maxItems: 50 }))
   });
   var isBoundVisual = (visual) => "source" in visual && visual.source === "evidence" && !("representation" in visual);
   var isAnalyticalVisual = (visual) => "representation" in visual && visual.representation === "analytical";
@@ -22906,6 +22953,34 @@ SOFTWARE.</pre></details></footer>
         if (pv.unit !== "fraction" && pv.unit !== "p_value") throw new Error(`Analytical p-value unit mismatch: ${r.pValueId}`);
         if (typeof pv.value === "number" && (pv.value < 0 || pv.value > 1)) throw new Error("Analytical p-value must be between 0 and 1");
       }
+    } else if (v.family === "marimekko") {
+      const m = v;
+      for (const item of m.items) {
+        const base = numeric(item.baseId, m.baseUnit);
+        if (base.value !== null && Number(base.value) < 0) throw new Error("Marimekko baseline cannot be negative");
+        numeric(item.upliftId, m.upliftUnit);
+        numeric(item.incrementalId, m.incrementalUnit);
+      }
+    } else if (v.family === "proportional_flow") {
+      const f = v;
+      if (!f.disclaimer.trim()) throw new Error("Proportional flow requires a non-individual aggregate disclaimer");
+      const colIds = new Set(f.columns.map((c) => c.entityId));
+      const seriesKeys = new Set(f.series.map((s) => s.key));
+      if (seriesKeys.size !== f.series.length) throw new Error("Duplicate proportional flow series key");
+      for (const col of f.columns) {
+        const tot = numeric(col.totalId, f.unit);
+        if (tot.value !== null && Number(tot.value) < 0) throw new Error("Proportional flow column total cannot be negative");
+      }
+      const seen = /* @__PURE__ */ new Set();
+      for (const cell of f.cells) {
+        if (!colIds.has(cell.columnId)) throw new Error(`Unknown proportional flow column: ${cell.columnId}`);
+        if (!seriesKeys.has(cell.seriesKey)) throw new Error(`Unknown proportional flow series: ${cell.seriesKey}`);
+        const pairKey = `${cell.columnId}::${cell.seriesKey}`;
+        if (seen.has(pairKey)) throw new Error(`Duplicate proportional flow cell: ${pairKey}`);
+        seen.add(pairKey);
+        const val = numeric(cell.valueId, f.unit);
+        if (val.value !== null && Number(val.value) < 0) throw new Error("Proportional flow cell value cannot be negative");
+      }
     } else {
       const c = v;
       for (const r of c.rows) {
@@ -23074,6 +23149,16 @@ SOFTWARE.</pre></details></footer>
       }
       checkText(claim.text, claim.evidenceIds);
     }
+    if (story.objection) {
+      for (const id2 of story.objection.evidenceIds) if (!evidence.has(id2)) throw new Error(`Unknown objection evidence: ${id2}`);
+    }
+    if (story.targets) {
+      const targetIds = /* @__PURE__ */ new Set();
+      for (const t of story.targets) {
+        if (targetIds.has(t.id)) throw new Error(`Duplicate target ID: ${t.id}`);
+        targetIds.add(t.id);
+      }
+    }
     for (const scene of story.scenes) {
       for (const id2 of scene.claimIds) if (!claims.has(id2)) throw new Error(`Unknown scene claim: ${id2}`);
       let visualEvidence;
@@ -23082,7 +23167,8 @@ SOFTWARE.</pre></details></footer>
         visualEvidence = composedEvidenceIds(scene.visual);
       } else if (isAnalyticalVisual(scene.visual)) {
         const visual = scene.visual;
-        if (story.derivation?.kind !== "analytical" || visual.sourceId !== story.derivation.sourceId) throw new Error("Analytical visual source mismatch");
+        const validSource = story.derivation?.kind === "analytical" && visual.sourceId === story.derivation.sourceId || (visual.family === "marimekko" || visual.family === "proportional_flow") && (datasets.has(visual.sourceId) || Boolean(story.sourceSnapshots?.some((s) => s.id === visual.sourceId)));
+        if (!validSource) throw new Error("Analytical visual source mismatch");
         visualEvidence = analyticalEvidenceIds(visual);
         checkAnalyticalVisual(visual, evidence);
         resolveText(visual.context, story.evidence);
@@ -28020,6 +28106,21 @@ SOFTWARE.</pre></details></footer>
     if (v.family === "scatter") return { headers: ["Observation", v.xLabel, v.yLabel, "Pair availability"], rows: v.points.map((p) => [p.label, q(p.xId), q(p.yId), analyticalQuantity(model, p.xId).value !== null && analyticalQuantity(model, p.yId).value !== null ? "Complete pair" : "Unavailable pair"]) };
     if (v.family === "dumbbell" || v.family === "slope") return { headers: ["Entity", v.periods[0], v.periods[1], "After minus before"], rows: v.rows.map((row) => [row.label, q(row.beforeId), q(row.afterId), q(row.deltaId)]) };
     if (v.family === "interval" || v.family === "effect") return { headers: ["Variant", "Role", "Sample size", "Estimate", `${Math.round(v.confidenceLevel * 100)}% CI Lower`, `${Math.round(v.confidenceLevel * 100)}% CI Upper`, "p-value"], rows: v.rows.map((row) => [row.label, row.isBaseline ? "Baseline" : "Treatment", q(row.sampleSizeId), q(row.estimateId), q(row.ciLowerId), q(row.ciUpperId), q(row.pValueId)]) };
+    if (v.family === "marimekko") {
+      const m = v;
+      return { headers: ["Segment", m.baseLabel, m.upliftLabel, "Incremental"], rows: m.items.map((item) => [item.label, q(item.baseId), q(item.upliftId), q(item.incrementalId)]) };
+    }
+    if (v.family === "proportional_flow") {
+      const f = v;
+      return {
+        headers: ["Snapshot", "Series", "Value", "Column total"],
+        rows: f.cells.map((cell) => {
+          const col = f.columns.find((c) => c.entityId === cell.columnId);
+          const sr = f.series.find((s) => s.key === cell.seriesKey);
+          return [col.label, sr.label, q(cell.valueId), q(col.totalId)];
+        })
+      };
+    }
     return { headers: ["Cohort / entry", "Fixed denominator", "Age / observation month", "Retained count", "Rate", "Availability"], rows: v.rows.flatMap((row) => row.cells.map((cell) => [`${row.label} (${row.entryMonth})`, q(row.initialId), `${cell.age} / ${cell.observationMonth}`, q(cell.countId), q(cell.rateId), q(cell.availabilityId)])) };
   }
   function analyticalDomain(values, includeZero = false) {
@@ -28055,7 +28156,7 @@ SOFTWARE.</pre></details></footer>
     const matrixRowHeight = compactCohort ? 48 : 58;
     const width = v.family === "cohort_matrix" ? Math.max(availableWidth, matrixLeft + (v.maxAge + 1) * matrixMinCell + cohortInset) : availableWidth;
     const columns = width >= 400 ? 2 : 1;
-    const height = v.family === "dumbbell" ? 115 + v.rows.length * 88 : v.family === "slope" ? 55 + Math.ceil(v.rows.length / columns) * 220 : v.family === "cohort_matrix" ? 139 + v.rows.length * matrixRowHeight : v.family === "retention" ? compactCohort ? 328 : 382 : v.family === "interval" || v.family === "effect" ? 120 + v.rows.length * 68 : v.family === "boxplot" ? 420 : 410;
+    const height = v.family === "dumbbell" ? 115 + v.rows.length * 88 : v.family === "slope" ? 55 + Math.ceil(v.rows.length / columns) * 220 : v.family === "cohort_matrix" ? 139 + v.rows.length * matrixRowHeight : v.family === "retention" ? compactCohort ? 328 : 382 : v.family === "interval" || v.family === "effect" ? 120 + v.rows.length * 68 : v.family === "marimekko" ? 320 : v.family === "proportional_flow" ? 310 : v.family === "boxplot" ? 420 : 410;
     const scrolling = width > availableWidth || height > 680;
     if (scrolling) {
       const hint = document.createElement("p");
@@ -28086,7 +28187,7 @@ SOFTWARE.</pre></details></footer>
       return node;
     };
     const number6 = (value2) => new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4, ...Math.abs(value2) >= 1e6 || value2 !== 0 && Math.abs(value2) < 1e-4 ? { notation: "scientific" } : {} }).format(value2);
-    const tick = (value2, unit2) => ["rate", "share", "fraction"].includes(unit2) ? `${number6(value2 * 100)}%` : number6(value2);
+    const tick = (value2, unit2) => ["rate", "share", "fraction", "relative_change"].includes(unit2) ? `${number6(value2 * 100)}%` : number6(value2);
     const rule2 = (x1, y1, x2, y2, stroke = "#8496ae", width2 = 1.5) => svg.append("line").attr("x1", x1).attr("y1", y1).attr("x2", x2).attr("y2", y2).attr("stroke", stroke).attr("stroke-width", width2);
     const marker = (parent, x2, y2, id2, evidenceId, hollow = false, radius = 5) => select_default2(parent).append("circle").attr("cx", x2).attr("cy", y2).attr("r", radius).attr("fill", hollow ? "#fff" : color2(id2)).attr("stroke", color2(id2)).attr("stroke-width", 2).attr("opacity", alpha(id2)).attr("data-entity", id2).attr("data-evidence-id", evidenceId).attr("data-value", val(evidenceId)).append("title").text(q(evidenceId).text);
     const xAxis = (scale, y2, unit2) => svg.append("g").attr("class", "chart-axis").attr("transform", `translate(0,${y2})`).call(axisBottom(scale).ticks(width < 400 ? 3 : 5).tickFormat((d) => tick(Number(d), unit2)));
@@ -28315,11 +28416,22 @@ SOFTWARE.</pre></details></footer>
           const g = svg.append("g").attr("class", "paired-row chart-interactive-mark").attr("data-entity", row.entityId).attr("tabindex", "0").attr("role", "graphics-symbol").attr("aria-label", `${row.label}: ${q(row.beforeId).text} to ${q(row.afterId).text}; change ${q(row.deltaId).text}`);
           let lineEl = null;
           if (before !== null && after !== null) {
-            lineEl = g.append("line").attr("x1", x2(before)).attr("y1", y2 + 23).attr("x2", x2(after)).attr("y2", y2 + 23).attr("stroke", color2(row.entityId)).attr("stroke-width", 2).attr("opacity", alpha(row.entityId));
+            const gap = Math.abs(x2(before) - x2(after));
+            if (gap < 4) {
+              g.append("circle").attr("cx", x2(before)).attr("cy", y2 + 23).attr("r", 8.5).attr("fill", "none").attr("stroke", color2(row.entityId)).attr("stroke-width", 2.4).attr("opacity", alpha(row.entityId)).attr("class", "paired-equal-ring");
+              g.append("circle").attr("cx", x2(after)).attr("cy", y2 + 23).attr("r", 4.5).attr("fill", color2(row.entityId)).attr("opacity", alpha(row.entityId));
+              label2(18, y2 + 55, `${q(row.beforeId).text} = ${q(row.afterId).text} (converged; \u0394 ${q(row.deltaId).text})`);
+            } else {
+              lineEl = g.append("line").attr("x1", x2(before)).attr("y1", y2 + 23).attr("x2", x2(after)).attr("y2", y2 + 23).attr("stroke", color2(row.entityId)).attr("stroke-width", 2).attr("opacity", alpha(row.entityId));
+              marker(g.node(), x2(before), y2 + 23, row.entityId, row.beforeId, true);
+              marker(g.node(), x2(after), y2 + 23, row.entityId, row.afterId);
+              label2(18, y2 + 55, `${q(row.beforeId).text} \u2192 ${q(row.afterId).text}; change ${q(row.deltaId).text}`);
+            }
+          } else {
+            if (before !== null) marker(g.node(), x2(before), y2 + 23, row.entityId, row.beforeId, true);
+            if (after !== null) marker(g.node(), x2(after), y2 + 23, row.entityId, row.afterId);
+            label2(18, y2 + 55, `${q(row.beforeId).text} \u2192 ${q(row.afterId).text}; change ${q(row.deltaId).text}`);
           }
-          if (before !== null) marker(g.node(), x2(before), y2 + 23, row.entityId, row.beforeId, true);
-          if (after !== null) marker(g.node(), x2(after), y2 + 23, row.entityId, row.afterId);
-          label2(18, y2 + 55, `${q(row.beforeId).text} \u2192 ${q(row.afterId).text}; change ${q(row.deltaId).text}`);
           const showDumbbellTooltip = (cx, cy) => {
             if (lineEl) lineEl.attr("stroke-width", 4);
             svg.selectAll(".paired-row").attr("opacity", (_, idx) => idx === index ? 1 : 0.25);
@@ -28405,6 +28517,124 @@ SOFTWARE.</pre></details></footer>
           }
         });
       }
+      return;
+    }
+    if (v.family === "marimekko") {
+      const m = v;
+      const ml = 62, mr = 20, mt = 36, mb = 78, cw = width - ml - mr, ch = height - mt - mb;
+      const palette2 = ["#087c68", "#c26a19", "#354b83", "#7c3aed", "#0f766e", "#b91c1c"];
+      const totalBase = m.items.reduce((s, d) => s + Math.max(0, val(d.baseId) ?? 0), 0) || 1;
+      const uplifts = m.items.map((d) => val(d.upliftId) ?? 0);
+      const minY = Math.min(0, ...uplifts);
+      const maxY = Math.max(0, ...uplifts);
+      const span = Math.max(0.05, maxY - minY);
+      const y2 = linear2().domain([minY < 0 ? minY - span * 0.14 : 0, maxY + span * 0.18]).range([mt + ch, mt]);
+      const y0 = y2(0);
+      y2.ticks(5).forEach((t) => {
+        svg.append("line").attr("x1", ml).attr("x2", width - mr).attr("y1", y2(t)).attr("y2", y2(t)).attr("stroke", cohortGrid).attr("stroke-dasharray", t === 0 ? null : "3 3");
+        svg.append("text").attr("x", ml - 8).attr("y", y2(t) + 4).attr("text-anchor", "end").attr("font-size", 10.5).attr("fill", cohortMuted).text(tick(t, m.upliftUnit));
+      });
+      let cx = ml;
+      m.items.forEach((item, i) => {
+        const baseV = val(item.baseId);
+        const upliftV = val(item.upliftId);
+        const incV = val(item.incrementalId);
+        const pw = baseV !== null && baseV > 0 ? baseV / totalBase * cw : 0;
+        const fill = item.color ?? story.entityColors[item.entityId] ?? palette2[i % palette2.length];
+        if (baseV !== null && upliftV !== null && pw > 0) {
+          const yTop = Math.min(y2(upliftV), y0);
+          const ph = Math.max(3, Math.abs(y0 - y2(upliftV)));
+          const g = svg.append("g").attr("class", "marimekko-col chart-interactive-mark").attr("data-entity", item.entityId).attr("opacity", alpha(item.entityId)).attr("tabindex", 0).attr("role", "graphics-symbol").attr("aria-label", `${item.label}: ${m.baseLabel} ${q(item.baseId).text}, ${m.upliftLabel} ${q(item.upliftId).text}, incremental ${q(item.incrementalId).text}`);
+          g.append("rect").attr("x", cx + 2).attr("y", yTop).attr("width", Math.max(4, pw - 4)).attr("height", ph).attr("fill", fill).attr("fill-opacity", 0.86).attr("rx", 3);
+          const mid = cx + pw / 2;
+          const labelSize = Math.min(13, Math.max(9.5, (pw - 8) / Math.max(4, item.label.length * 0.62)));
+          const upliftY = upliftV >= 0 ? yTop - 8 : yTop + ph + 13;
+          g.append("text").attr("x", mid).attr("y", upliftY).attr("text-anchor", "middle").attr("font-size", 11).attr("font-weight", 750).attr("fill", fill).text(q(item.upliftId).text);
+          const incText = incV !== null ? q(item.incrementalId).text : "";
+          const showInnerLabel = pw >= Math.max(54, item.label.length * 6.4 + 10) && ph >= 28;
+          const showInnerInc = showInnerLabel && ph >= 44 && incV !== null && pw >= Math.max(76, incText.length * 5.9 + 10);
+          if (showInnerLabel) {
+            const innerInk = "#ffffff";
+            g.append("text").attr("x", mid).attr("y", yTop + ph / 2 - (showInnerInc ? 3 : -4)).attr("text-anchor", "middle").attr("font-size", labelSize.toFixed(1)).attr("font-weight", 750).attr("fill", innerInk).text(item.label);
+            if (showInnerInc) g.append("text").attr("x", mid).attr("y", yTop + ph / 2 + 12).attr("text-anchor", "middle").attr("font-size", Math.max(8.5, labelSize - 1.5).toFixed(1)).attr("font-weight", 600).attr("fill", innerInk).text(incText);
+          } else {
+            g.append("text").attr("x", mid).attr("y", mt + ch + 46).attr("text-anchor", "middle").attr("font-size", 9.5).attr("font-weight", 700).attr("fill", cohortInk).text(item.label);
+          }
+          g.append("text").attr("x", mid).attr("y", mt + ch + 18).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", cohortMuted).text(q(item.baseId).text);
+          if (item.sublabel) g.append("text").attr("x", mid).attr("y", mt + ch + 32).attr("text-anchor", "middle").attr("font-size", 9.5).attr("fill", cohortMuted).text(item.sublabel);
+          const show = (ev) => {
+            const content = { title: item.label, subtitle: `Width = ${m.baseLabel} \xB7 Height = ${m.upliftLabel}`, rows: [{ label: m.baseLabel, value: q(item.baseId).text }, { label: m.upliftLabel, value: q(item.upliftId).text }, { label: "Incremental", value: q(item.incrementalId).text }], evidenceId: item.incrementalId, status: q(item.incrementalId).status };
+            if (ev) tooltip.show(content, ev.clientX, ev.clientY);
+            else tooltip.showAt(content, mid, yTop);
+          };
+          const hide = () => tooltip.hide();
+          g.on("pointerenter", (e) => show(e)).on("pointermove", (e) => show(e)).on("pointerleave", hide).on("focus", () => show()).on("blur", hide);
+        }
+        cx += pw;
+      });
+      label2(18, height - 10, `Area = incremental contribution \xB7 Width proportional to ${m.baseLabel}.`, width - 36, "analytical-note");
+      return;
+    }
+    if (v.family === "proportional_flow") {
+      const f = v;
+      const palette2 = ["#354b83", "#7c3aed", "#087c68", "#c26a19", "#64748b", "#b91c1c"];
+      const mt = 36, mb = 58, chartH = height - mt - mb;
+      const cellMap = new Map(f.cells.map((c) => [`${c.columnId}::${c.seriesKey}`, c]));
+      const maxTot = Math.max(1, ...f.columns.map((col) => val(col.totalId) ?? f.series.reduce((s, sr) => s + (val(cellMap.get(`${col.entityId}::${sr.key}`)?.valueId ?? "") ?? 0), 0)));
+      const bw = Math.min(126, Math.floor((width - 40) / (f.columns.length * 2.1)));
+      const span = width - bw * f.columns.length;
+      const gap = f.columns.length > 1 ? span / (f.columns.length + 1) : span / 2;
+      const xs = f.columns.map((_, i) => gap + i * (bw + gap));
+      const seriesColor = (sr, idx) => sr.color ?? story.entityColors[sr.key] ?? palette2[idx % palette2.length];
+      const offsets = f.columns.map((col) => {
+        let yCur = mt;
+        const map2 = {};
+        f.series.forEach((sr) => {
+          const cell = cellMap.get(`${col.entityId}::${sr.key}`);
+          const value2 = cell ? val(cell.valueId) : null;
+          const h = value2 !== null && value2 > 0 ? value2 / maxTot * chartH : 0;
+          map2[sr.key] = { y: yCur, h, v: value2, id: cell?.valueId };
+          yCur += h;
+        });
+        return map2;
+      });
+      for (let i = 0; i < f.columns.length - 1; i++) {
+        const x1 = xs[i] + bw, x2 = xs[i + 1], mid = (x1 + x2) / 2;
+        f.series.forEach((sr, si) => {
+          const a = offsets[i][sr.key], b = offsets[i + 1][sr.key];
+          if (a.h <= 0 && b.h <= 0) return;
+          svg.append("path").attr("d", `M${x1},${a.y} C${mid},${a.y} ${mid},${b.y} ${x2},${b.y} L${x2},${b.y + b.h} C${mid},${b.y + b.h} ${mid},${a.y + a.h} ${x1},${a.y + a.h} Z`).attr("fill", seriesColor(sr, si)).attr("fill-opacity", 0.24).attr("class", "flow-ribbon");
+        });
+      }
+      f.columns.forEach((col, i) => {
+        const xPos = xs[i];
+        const colTot = val(col.totalId) ?? 1;
+        svg.append("text").attr("x", xPos + bw / 2).attr("y", mt - 12).attr("text-anchor", "middle").attr("font-size", 11.5).attr("font-weight", 750).attr("fill", cohortInk).text(col.label);
+        f.series.forEach((sr, si) => {
+          const seg = offsets[i][sr.key];
+          if (seg.h <= 0 || !seg.id) return;
+          const colFill = seriesColor(sr, si);
+          const g = svg.append("g").attr("class", "flow-segment chart-interactive-mark").attr("data-entity", col.entityId).attr("tabindex", 0).attr("role", "graphics-symbol").attr("opacity", alpha(col.entityId)).attr("aria-label", `${col.label}, ${sr.label}: ${q(seg.id).text}`);
+          g.append("rect").attr("x", xPos).attr("y", seg.y).attr("width", bw).attr("height", seg.h).attr("fill", colFill).attr("rx", 2);
+          if (seg.h >= 20 && seg.v !== null) {
+            g.append("text").attr("x", xPos + bw / 2).attr("y", seg.y + seg.h / 2 + 4).attr("text-anchor", "middle").attr("font-size", 9.5).attr("font-weight", 700).attr("fill", "#ffffff").text(`${number6(seg.v)} (${(seg.v / colTot * 100).toFixed(1)}%)`);
+          }
+          const show = (ev) => {
+            const content = { title: `${col.label} \xB7 ${sr.label}`, subtitle: "Aggregate snapshot share", rows: [{ label: "Value", value: q(seg.id).text }, { label: "Column total", value: q(col.totalId).text }, { label: "Share", value: seg.v !== null ? `${(seg.v / colTot * 100).toFixed(1)}%` : "Unavailable" }], evidenceId: seg.id, status: q(seg.id).status };
+            if (ev) tooltip.show(content, ev.clientX, ev.clientY);
+            else tooltip.showAt(content, xPos + bw / 2, seg.y + seg.h / 2);
+          };
+          g.on("pointerenter", (e) => show(e)).on("pointermove", (e) => show(e)).on("pointerleave", () => tooltip.hide()).on("focus", () => show()).on("blur", () => tooltip.hide());
+        });
+        svg.append("text").attr("x", xPos + bw / 2).attr("y", mt + chartH + 16).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", cohortMuted).text(`Total: ${q(col.totalId).text}`);
+      });
+      const legendText = svg.append("text").attr("x", 18).attr("y", height - 24).attr("font-size", 10.5).attr("fill", cohortInk);
+      f.series.forEach((sr, si) => {
+        if (si > 0) legendText.append("tspan").text("   ");
+        legendText.append("tspan").attr("fill", seriesColor(sr, si)).text("\u25A0 ");
+        legendText.append("tspan").text(sr.label);
+      });
+      label2(18, height - 8, f.disclaimer, width - 36, "analytical-note");
       return;
     }
     if (v.family === "interval" || v.family === "effect") {
@@ -29311,7 +29541,7 @@ SOFTWARE.</pre></details></footer>
     grid.setAttribute("aria-label", resolveText(scene.title, story.evidence));
     const heroEl = document.createElement("div");
     heroEl.className = "composed-panel composed-panel-hero";
-    const heroLabel = document.createElement("h4");
+    const heroLabel = document.createElement("h3");
     heroLabel.className = "composed-panel-label";
     heroLabel.textContent = heroPanel.label ? resolveText(heroPanel.label, story.evidence) : "Visitor composition \xB7 each period = 100%";
     heroEl.append(heroLabel);
@@ -29324,7 +29554,7 @@ SOFTWARE.</pre></details></footer>
     }
     const supportEl = document.createElement("div");
     supportEl.className = "composed-panel composed-panel-supporting";
-    const supportLabel = document.createElement("h4");
+    const supportLabel = document.createElement("h3");
     supportLabel.className = "composed-panel-label";
     supportLabel.textContent = supportingPanel.label ? resolveText(supportingPanel.label, story.evidence) : "Segment conversion rates \xB7 fixed";
     supportEl.append(supportLabel);
@@ -29414,7 +29644,7 @@ SOFTWARE.</pre></details></footer>
         panelEl.style.flex = String(panel.widthWeight);
       }
       if (panel.label) {
-        const label2 = document.createElement("h4");
+        const label2 = document.createElement("h3");
         label2.className = "composed-panel-label";
         label2.textContent = resolveText(panel.label, story.evidence);
         panelEl.append(label2);
@@ -30024,6 +30254,7 @@ SOFTWARE.</pre></details></footer>
     root3.classList.add("story-player");
     root3.tabIndex = -1;
     root3.innerHTML = `<header class="story-header"><p class="eyebrow"></p><h1></h1><p class="story-summary"></p></header>
+    <div class="player-mode-bar"><button type="button" class="read-all-btn" data-action="read-all" aria-pressed="false">Read all scenes</button></div>
     <nav class="scene-nav" aria-label="Story scenes"></nav>
     <section class="interactive-view" aria-label="Interactive story"><div class="scene-copy"><p class="scene-count"></p><h2 class="scene-title" tabindex="-1"></h2><p class="scene-question"></p></div><section class="branch-controls" aria-label="Optional story details" hidden></section>
     <p class="selection-hint" hidden></p><div class="legend" role="group" aria-label="Highlight entities"></div><p class="metric-context"></p>
@@ -30048,6 +30279,7 @@ SOFTWARE.</pre></details></footer>
     const motionToggle = $(".motion-toggle");
     motionToggle.checked = reducedMotion;
     const staticToggle = $(".static-toggle");
+    const readAllBtn = $(".read-all-btn");
     const metricBreakdown = $(".metric-breakdown-slot");
     let navButtons = [];
     function buildNavigation() {
@@ -30191,6 +30423,15 @@ SOFTWARE.</pre></details></footer>
       source.append(raw);
       evidenceContent.append(source);
     }
+    if (story.account || story.objection || story.gate || story.targets?.length) {
+      const ctx = el("section", void 0, "decision-context");
+      ctx.append(el("h3", "Decision & synthesis context"));
+      if (story.gate) ctx.append(el("p", `Decision gate (${story.gate.metric} ${story.gate.direction} ${story.gate.threshold} ${story.gate.unit}): ${resolved(story.gate.rule)} \u2014 Reversal: ${resolved(story.gate.reversalCondition)}`));
+      if (story.targets?.length) addTable(ctx, ["Target", "Value", "Period", "Basis"], story.targets.map((t) => [t.label, `${t.value} ${t.unit}`, t.period ?? "\u2014", t.basis ?? "\u2014"]), "Declared plan / decision targets");
+      if (story.objection) ctx.append(el("p", `Strongest objection [${story.objection.status}]: ${resolved(story.objection.text)}${story.objection.response ? ` Response: ${resolved(story.objection.response)}` : ""}`));
+      if (story.account) ctx.append(el("p", `Account (${story.account.role} \xB7 ${story.account.label}): ${story.account.text} \u2014 Source: ${story.account.source}; Scope: ${story.account.scope}${story.account.caveat ? ` Caveat: ${story.account.caveat}` : ""}`));
+      evidenceContent.append(ctx);
+    }
     function getState() {
       return { ...stateOnPath(story, timeMs, path2), playing, selectedEntityIds: [...selectedEntityIds], reducedMotion, staticMode, spatialMode, spatialPreset, intervalIndex };
     }
@@ -30262,6 +30503,8 @@ SOFTWARE.</pre></details></footer>
       $(".playback").hidden = staticMode;
       staticToggle.checked = staticMode;
       motionToggle.checked = reducedMotion;
+      readAllBtn.setAttribute("aria-pressed", String(staticMode));
+      readAllBtn.textContent = staticMode ? "Back to step view" : "Read all scenes";
       navButtons.forEach((button2, i) => {
         button2.setAttribute("aria-current", i === state.pathIndex ? "step" : "false");
       });
@@ -30619,6 +30862,12 @@ SOFTWARE.</pre></details></footer>
       const enabled = staticToggle.checked;
       pause();
       staticMode = enabled;
+      render();
+      commitView();
+    });
+    readAllBtn.addEventListener("click", () => {
+      pause();
+      staticMode = !staticMode;
       render();
       commitView();
     });

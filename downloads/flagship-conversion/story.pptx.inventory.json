@@ -5,7 +5,7 @@
   "storyVersion": "1",
   "schemaVersion": "0.5.0",
   "storySha256": "006ee5b5df81a3073f53fa27e0ee0979503c16f01cbe8fb4c04af0adfc3e3f8e",
-  "outputSha256": "99182160a7d9be84dd284b6a9b62495df12609591c9c15dd8881cb4e92493c0d",
+  "outputSha256": "9887805d58e1863a79755e7dec0c12ee812536b079f06b2aa613df2b2f0818bf",
   "slideCount": 22,
   "slides": [
     {
@@ -87,7 +87,7 @@
         },
         "width": 946,
         "height": 428,
-        "imageSha256": "befc191418b398be6295446798a53bbf267c85df1fd17f4b19c0b43d0b673983",
+        "imageSha256": "3cafddc51ccf8dbd6a1f612071f80bf4b176c375cd954f395098e35e74a724d4",
         "scale": 1.110280373831776
       }
     },
